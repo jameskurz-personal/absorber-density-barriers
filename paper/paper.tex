@@ -1,0 +1,1240 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{placeins}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\arabic{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\dabs}{d_{\mathrm{abs}}}
+\newcommand{\dabsr}[1]{d_{\mathrm{abs}}^{[#1]}}
+\newcommand{\dabspart}{d_{\mathrm{abs}}^{\mathrm{part}}}
+\newcommand{\Ddeg}{D_{\mathrm{deg}}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\lk}{\operatorname{lk}}
+
+\title{\Large\bfseries How Sparse Can an Absorber Be?\\[3pt]
+Exact Thresholds, Rooted Degeneracy, and Hypergraph Barriers}
+
+\author{James Kurz\thanks{Independent Researcher. Email: \texttt{james.kurz@gmail.com}. ORCID: \href{https://orcid.org/0009-0005-1784-7675}{0009-0005-1784-7675}. MSC 2020: 05C70 (primary); 05C65, 05B07, 52C25 (secondary). Code and deterministic verification suite: \url{https://github.com/jameskurz-personal/absorber-density-barriers}.}}
+
+\date{December 2026}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\allowdisplaybreaks
+\emergencystretch=1.8em
+\raggedbottom
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+How sparse can an $F$-absorber be? For a graph or $r$-uniform hypergraph $F$, an absorber for a divisible leave $L$ is a hypergraph $A$ with $V(L)$ independent in $A$ such that both $A$ and $A \cup L$ decompose into edge-disjoint copies of $F$. Extending the absorber density parameter of Delcourt, Kelly, and Postle (\texttt{arXiv:2402.17857}) to general motifs and uniformities, we establish a structural dichotomy alongside exact thresholds, rooted degeneracy formulas, and hypergraph trade barriers.
+
+Whenever $F$ ($r \ge 2$, $e(F) \ge 2$, no isolates) has a pendant edge meeting another edge, $\dabsr{r}(F) = m_r(F)$, attained once $m_r(F) > 1/(r - 1)$ (while linear hypertrees equal $1/(r - 1)$, unattained). Beyond pendant edges, trades raise the threshold: we prove exact unattained values $\dabs(C_\ell) = \ell/(\ell - 2)$ (linear order for $\ell \ge 4$), $\dabsr{r}(C_\ell^{(r),\mathrm{loose}}) = \ell/(\ell(r - 1) - 2)$, and $\dabs(K_{2,t}) = 2$ ($t \ge 2$). We show $\dabs(K_{s,t}) \le s$ yet refute $\dabs(K_{s,s}) = s$ for all $s \ge 3$ ($\frac{2s^2}{3s - 1} \le \dabs(K_{s,s}) < s$, $K_{3,3} \in [\frac{9}{4}, \frac{318}{109}]$), and prove $2 \le \dabs(K_4^-) \le 3$ and the exact all-$q$ $K_q$ mixed-trade gap. For $r$-uniform cliques ($r \ge 3$), we determine $\dabsr{r}(K_q^{(r)}) = (2/r! + o_r(1))q^{2r - 3}$, strength-$t$ trade volume $(2 + o_t(1))k^{t - 1}$, rooted degeneracy $\Ddeg(K_q^{(r)}) = (2/(r - 1)! + o_r(1))q^{2r - 3}$ (answering Henderson and Postle, \texttt{arXiv:2512.04071}), exact $\Ddeg(K_{r+1}^{(r)}) = r \cdot 2^{r - 1}$, and $\frac{66}{5} \le \dabsr{3}(K_5^{(3)}) \le \frac{230}{13}$ ($\frac{66}{5}$ inadmissible). For simplices ($d = r + 1$), we establish the asymptotically exact unrestricted threshold $\frac{d}{d + 11.71}2^r \le \dabsr{r}(K_{r+1}^{(r)}) \le 2^r - 1$ (and exact balanced partite equality $2^r - 1$), and raise the unrestricted tetrahedron barrier to $\dabsr{3}(K_4^{(3)}) \ge \frac{1087}{164}$ ($K_5^{(4)} \ge \frac{3589}{328}$), both endpoints inadmissible. For unpinched nonadjacent singularities, we prove $e \ge \frac{62}{9}v - 24$ (and $e \ge \frac{104}{15}v - 24$ for $\R P^2$ links), with exact slope~$7$ when $\rho \le 2B$; for separated singularities with pairwise disjoint closed neighbourhoods, exact slope~$7$ holds under hypothesis~(H).
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+The absorption method (introduced in design theory by Keevash~\cite{Keevash2026} and Glock, K\"uhn, Lo, and Osthus~\cite{GKLO2023}, and sharpened via refined absorption by Delcourt and Postle~\cite{DelcourtPostle2024}) reduces the decomposition of a graph or hypergraph into copies of a fixed motif $F$ to covering an irregular, divisible leftover $L$ inside a sparse reserve. To quantify how sparse a random host $G(n, p)$ or $G^{(r)}(n, p)$ can be while still containing bounded-size absorbers at prescribed independent roots, Delcourt, Kelly, and Postle~\cite{DKP2024} introduced the \emph{$K_q$-absorber density threshold} $\dabs(K_q)$, proved $\dabs(K_3) \le 3$, $\dabs(K_q) \le q + \frac{1}{2}$, and $\dabs(K_q) \ge q - 1$, conjectured $\dabs(K_q) = q$ for all $q \ge 3$ (Conjecture~11.3), and raised in their concluding remarks the corresponding problems for other graphs (particularly cycles) and $r$-uniform hypergraph cliques $K_q^{(r)}$.
+
+In companion work~\cite{Kurz2026}, we resolved Conjecture~11.3 completely, establishing $\dabs(K_q) = q$ for every $q \ge 3$ (endpoint inadmissible; formalized unconditionally in Lean~4). Meanwhile, finite $F$-absorbers with independent roots exist by Barber--K\"uhn--Lo--Osthus~\cite{BKLO2016} (graphs; note that~\cite[Lemma~8.8]{BKLO2016} implicitly yielded $\dabs(C_\ell) \le 6$), Glock--K\"uhn--Lo--Osthus~\cite{GKLO2023} (general $r$-graphs), and Keevash~\cite{Keevash2026}, with a short self-contained proof for $K_q^{(r)}$ in Delcourt--Kelly--Postle~\cite{DKP2024b}, none of which determined optimal hypergraph density thresholds. On the degeneracy side, Henderson and Postle~\cite[Section~1.4]{HendersonPostle2025} noted that the sparsest known $K_q^{(r)}$-absorbers had rooted degeneracy $\Theta_r(q^{2r-2})$, and remarked that there were reasons to believe $q^{2r-3}$ is at least on the order of the true limit. Recent advances on fractional clique decompositions of random hypergraphs~\cite{MahabadugeSimkin2025,JoosSmith2026,Tran2026} operate at sparser scales; our results govern exact integral absorbers and imply no fractional corollary.
+
+In this paper we extend the absorber-density parameter $\dabsr{r}(F)$ to general graphs and $r$-uniform hypergraphs (Definitions~\ref{def:graph-absorber}--\ref{def:hyper-absorber}) and introduce the companion rooted degeneracy threshold $\Ddeg(K_q^{(r)})$ (Definition~\ref{def:rooted-deg}). Three structural principles emerge:
+\begin{enumerate}[label=(\roman*),nosep]
+\item \emph{Pendant-edge collapse:} whenever $F$ has a pendant edge meeting another edge, $\dabsr{r}(F)$ drops all the way to the trivial copy-containment lower bound $m_r(F)$, and is even \emph{attained} once $m_r(F) > \frac{1}{r - 1}$ (showing that strict non-attainment is not universal).
+\item \emph{Trade-driven barriers beyond pendant edges:} once every edge is locked into higher-degree structure, hidden closed trades (or binary cycle-space systems) push $\dabsr{r}(F)$ strictly above $m_r(F)$, determining exact thresholds for $C_\ell$, loose $r$-cycles $C_\ell^{(r)}$, and $K_{2,t}$, as well as the leading hypergraph clique scaling $\bigl(\frac{2}{r!} + o_r(1)\bigr)q^{2r - 3}$ (matching $q(1 + o(1))$ at $r = 2$) and exact unrestricted simplex degeneracy $r \cdot 2^{r - 1}$.
+\item \emph{No universal formula in $m_2(F)$ or minimum degree:} balanced complete bipartite graphs $K_{s,s}$ ($s \ge 3$) satisfy $\dabs(K_{s,s}) < s$ (refuting both $2m_2(F) - 1$ and the natural guess $\dabs(K_{s,s}) = s$), while sparse $K_{3,3}$-trades of slope $\frac{18}{7}$ show that trade slope alone differs from rooted hereditary absorber density.
+\end{enumerate}
+Table~\ref{tab:summary} summarizes all thresholds established here alongside the $r = 2$ clique baseline.
+
+\begin{table}[ht]
+\centering
+\caption{Absorber density and rooted degeneracy thresholds. ``Inadm.'' means no finite absorber attains the displayed lower endpoint on an explicit finite $F$-free divisible leave; ``att.'' means exact attainment holds.}
+\label{tab:summary}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Target $F$ & Lower bound & Upper bound & Status / Reference \\
+\midrule
+Pendant-edge $F$ ($m_r > \frac{1}{r-1}$) & $m_r(F)$ (att.) & $m_r(F)$ & Exact (attained); Thm.~\ref{thm:main-pendant} (\S\ref{sec:pendant-cycles}) \\
+Linear $r$-hypertree ($e \ge 2$) & $1/(r - 1)$ (inadm.) & $1/(r - 1)$ & Exact; Thm.~\ref{thm:main-pendant} (\S\ref{sec:pendant-cycles}) \\
+$K_q$ ($q \ge 3$) & $q$ (inadm.) & $q$ & Exact~\cite{Kurz2026}; mixed gap Thm.~\ref{thm:main-mixed} \\
+$C_\ell$ ($\ell \ge 3$) & $\ell/(\ell - 2)$ (inadm.) & $\ell/(\ell - 2)$ (lin.\ $\ell \ge 4$) & Exact; Thm.~\ref{thm:main-cycles}(1) (\S\ref{sec:pendant-cycles}) \\
+Loose $C_\ell^{(r)}$ ($\ell, r \ge 3$) & $\ell/(\ell(r - 1) - 2)$ (inadm.) & $\ell/(\ell(r - 1) - 2)$ & Exact; Thm.~\ref{thm:main-cycles}(2) (\S\ref{sec:pendant-cycles}) \\
+$K_{2,t}$ ($t \ge 2$, all $t$) & $2$ (inadm.) & $2$ & Exact; Thm.~\ref{thm:main-bipartite}(1) (\S\ref{sec:bipartite-diamond}) \\
+$K_{s,t}$ ($t \ge s \ge 2$) & $(st - 1)/(s + t - 2)$ & $s$ & $\to s$ as $t \to \infty$; Thm.~\ref{thm:main-bipartite}(2) \\
+$K_{s,s}$ ($s \ge 3$) & $2s^2/(3s - 1)$ & $< s$ ($K_{3,3} \le 318/109$) & Refutes $= s$; Thm.~\ref{thm:main-bipartite}(3) \\
+Diamond $K_4^-$ & $2$ & $3$ & Interval; Thm.~\ref{thm:main-bipartite}(4) (\S\ref{sec:bipartite-diamond}) \\
+$K_q^{(r)}$ ($r \ge 3$, $q \to \infty$) & $(2/r! - o_r(1))q^{2r-3}$ & $(2/r! + o_r(1))q^{2r-3}$ & Asympt.\ exact; Thm.~\ref{thm:main-hyper}(1) (\S\ref{sec:hyper-asymp}) \\
+$K_5^{(3)}$ (unrestricted) & $66/5$ (inadm.) & $230/13$ & Interval; Thm.~\ref{thm:main-hyper}(3) (\S\ref{sec:hyper-asymp}) \\
+$\Ddeg(K_q^{(r)})$ ($r \ge 3$) & $(2/(r-1)! - o_r(1))q^{2r-3}$ & $(2/(r-1)! + o_r(1))q^{2r-3}$ & Asympt.\ exact; Thm.~\ref{thm:main-deg} (\S\ref{sec:degeneracy}) \\
+$\Ddeg(K_{r+1}^{(r)})$ ($r \ge 2$) & $r \cdot 2^{r-1}$ & $r \cdot 2^{r-1}$ & Exact (unrestr.); Thm.~\ref{thm:main-deg} (\S\ref{sec:degeneracy}) \\
+$K_{r+1}^{(r)}$ (bal.\ $(r+1)$-part.) & $2^r - 1$ (inadm.) & $2^r - 1$ & Exact; Thm.~\ref{thm:main-simplex}(2) (\S\ref{sec:simplex}) \\
+$K_4^{(3)}$ (unrestricted) & $1087/164$ (inadm.) & $7$ & $\ge 6.62805$; Thm.~\ref{thm:main-k43}(1) (\S\ref{sec:k43}) \\
+$K_5^{(4)}$ (unrestricted) & $3589/328$ (inadm.) & $15$ & $\ge 10.94207$; Thm.~\ref{thm:main-simplex}(3) \\
+$K_{r+1}^{(r)}$ ($r \ge 5$, unrestr.) & $\frac{r+1}{r+12.71}\,2^r$ (inadm.) & $2^r - 1$ & $(1 - O(1/r))(2^r - 1)$; Thm.~\ref{thm:main-simplex}(3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Headline Theorems}
+
+\begin{maintheorem}[Universal Pendant-Edge Dichotomy]\label{thm:main-pendant}
+Let $r \ge 2$, and let $F$ be any finite simple $r$-uniform hypergraph with no isolated vertices, $e(F) \ge 2$, and a \emph{pendant edge} $p \in E(F)$, meaning an edge containing exactly one vertex $w$ of degree greater than $1$ in $F$ (so $p$ meets at least one other edge of $F$). Then
+\[
+\dabsr{r}(F) \;=\; m_r(F) \;:=\; \max_{\substack{H \subseteq F\\ v(H) > r}} \frac{e(H) - 1}{v(H) - r}.
+\]
+Moreover:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item Whenever $m_r(F) > \frac{1}{r - 1}$, the threshold $m_r(F)$ is \emph{attained}: every finite $F$-divisible $r$-graph $L$ admits an $F$-absorber $A$ with $V(L)$ independent and $m_r(A, V(L)) \le m_r(F)$ (for example, the paw graph attains $\dabs = 2$).
+\item Whenever $F$ is a linear $r$-uniform hypertree with $e(F) \ge 2$, we have $\dabsr{r}(F) = \frac{1}{r - 1}$, and no finite absorber attains $\frac{1}{r - 1}$ on a matching leave of $e(F)$ disjoint edges.
+\end{enumerate}
+\end{maintheorem}
+
+For graphs ($r = 2$), Theorem~\ref{thm:main-pendant} settles $\dabs(F)$ for every $F$ having a degree-$1$ vertex whose incident edge meets another edge (note that an isolated edge, as in $K_3 \sqcup K_2$, is excluded because its edge meets no other edge). Thus the absorber-density problem is genuinely nontrivial only when every component's edges lie in minimum-degree-$\ge 2$ structure.
+
+\begin{maintheorem}[Exact Graph and Loose Hypergraph Cycle Thresholds]\label{thm:main-cycles}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{(Graph cycles.)} For every integer $\ell \ge 3$,
+\[
+\dabs(C_\ell) \;=\; \frac{\ell}{\ell - 2},
+\]
+and no finite absorber attains $\frac{\ell}{\ell - 2}$ on any cycle leave $C_m$ with $\ell \mid m$ and $m \ge 2\ell$. Moreover, for every $\ell \ge 4$ and $\varepsilon > 0$, every $C_\ell$-divisible $m$-edge leave admits a $C_\ell$-absorber with $m_2(A, V(L)) \le \frac{\ell}{\ell - 2} + \varepsilon$ and $O_\ell(m(1 + 1/\varepsilon))$ nonroot vertices, which is optimal up to constant factors in both $m$ and $\varepsilon$ on $C_m$ ($0 < \varepsilon \le 1$).
+\item \emph{(Loose $r$-uniform cycles.)} For every $\ell \ge 3$ and $r \ge 3$, let $C_\ell^{(r),\mathrm{loose}}$ be the $r$-uniform loose $\ell$-cycle ($\ell$ edges cyclically sharing single vertices, $\ell(r - 1)$ vertices total). Then
+\[
+\dabsr{r}\bigl(C_\ell^{(r),\mathrm{loose}}\bigr) \;=\; \frac{\ell}{\ell(r - 1) - 2},
+\]
+and no finite absorber attains $\frac{\ell}{\ell(r - 1) - 2}$ on a matching leave of $\ell$ disjoint $r$-edges.
+\end{enumerate}
+\end{maintheorem}
+
+The formula $2m_2(F) - 1$ matches both cliques ($m_2(K_q) = \frac{q + 1}{2}$) and cycles ($m_2(C_\ell) = \frac{\ell - 1}{\ell - 2}$). Our next theorem solves $K_{2,t}$ exactly, shows $d_{\mathrm{abs}}(K_{s,t}) \to s$ as $t \to \infty$, \emph{refutes} the natural expectation $\dabs(K_{s,s}) = s$ for every $s \ge 3$, and tightens the diamond $K_4^-$ to $[2, 3]$.
+
+\begin{maintheorem}[Complete Bipartite Classification, Refutation of $\dabs(K_{s,s}) = s$, and Diamond $K_4^-$]\label{thm:main-bipartite}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{(Exact $K_{2,t}$.)} For every integer $t \ge 2$ (both even and odd), $\dabs(K_{2,t}) = 2$, and no finite absorber attains $2$ on $C_{4t}$. In particular, $K_{2,t}$ is edge-transitive and strictly $2$-balanced with $m_2(K_{2,t}) = 2 - \frac{1}{t}$, yet $2m_2(K_{2,t}) - 1 = 3 - \frac{2}{t} > 2 = \dabs(K_{2,t})$ for every $t \ge 3$.
+\item \emph{(General $K_{s,t}$.)} For all integers $t \ge s \ge 2$,
+\[
+\frac{st - 1}{s + t - 2} \;=\; m_2(K_{s,t}) \;\le\; \dabs(K_{s,t}) \;\le\; s,
+\]
+and in particular $\lim_{t \to \infty} \dabs(K_{s,t}) = s$ for every fixed $s \ge 2$.
+\item \emph{(Balanced $K_{s,s}$ strictly below $s$.)} For every integer $s \ge 3$,
+\[
+\frac{2s^2}{3s - 1} \;\le\; \dabs(K_{s,s}) \;<\; s,
+\]
+refuting $\dabs(K_{s,s}) = s$ for all $s \ge 3$. Explicitly,
+\[
+\frac{9}{4} \;\le\; \dabs(K_{3,3}) \;\le\; \frac{318}{109} \;<\; 3,
+\qquad
+\dabs(K_{4,4}) \;\le\; \frac{53}{14},
+\qquad
+\dabs(K_{5,5}) \;\le\; \frac{227}{49}.
+\]
+\item \emph{(Diamond $K_4^-$.)} $2 \le \dabs(K_4^-) \le 3$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Hypergraph Clique Density, Steiner Trade Volume, and Tightened $K_5^{(3)}$ Bounds]\label{thm:main-hyper}
+Fix an integer uniformity $r \ge 3$.
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{(Asymptotically exact absorber density.)} As $q \to \infty$ (with $r$ fixed),
+\[
+\dabsr{r}(K_q^{(r)}) \;=\; \Bigl(\frac{2}{r!} + o_r(1)\Bigr) q^{2r - 3}.
+\]
+The same leading asymptotic holds for the infimum of $e(G)/v(G)$ over simple closed $K_q^{(r)}$-trades (even restricted to ridge-connected trades).
+\item \emph{(Minimum strength-$t$ Steiner trade volume.)} For every fixed strength $t \ge 3$, the minimum volume $\nu_t(k)$ (number of blocks per sign) of a nonempty simple closed strength-$t$ Steiner trade of block size $k$ satisfies
+\[
+\nu_t(k) \;=\; (2 + o_t(1)) k^{t - 1} \qquad (k \to \infty),
+\]
+sharpening the prior $t \ge 3$ lower bounds $2^t$~\cite{Hwang1986,FranklPach1983} and $(t - 1)2^t + 2$ ($k > t + 1$)~\cite{HoorfarKhosrovshahi2005} asymptotically.
+\item \emph{(Prime-power bound and sharpened $K_5^{(3)}$ interval.)} For every $r \ge 3$, $k := q - 1 \ge \max(4, r)$, and prime power $P \ge k$,
+\[
+\dabsr{r}(K_{k + 1}^{(r)}) \;\le\; D_{\mathrm{sus}}(q, r, P) \;:=\; \frac{(2P^{r - 1} - 1)\binom{k + 1}{r}}{kP - k + 1},
+\]
+and for $r = 3$, $\dabsr{3}(K_{k + 1}^{(3)}) \ge \binom{k + 1}{3}\bigl(\frac{k}{2k - 2} + \frac{1}{(k - 1)^2}\bigr)^{-1}$ (endpoint inadmissible). For $K_5^{(3)}$, a sharper $\F_2^2 \times \F_2^2$ line-vs-coset suspension and omitted-point charging improve $[\frac{90}{7}, \frac{310}{13}]$ on both ends to
+\[
+\frac{66}{5} \;\le\; \dabsr{3}(K_5^{(3)}) \;\le\; \frac{230}{13},
+\]
+with no finite absorber attaining $\frac{66}{5}$ on the complete tripartite $K_5^{(3)}$-divisible leave.
+\end{enumerate}
+\end{maintheorem}
+
+Answering the rooted-degeneracy scaling question of Henderson and Postle~\cite[Section~1.4]{HendersonPostle2025}, we determine $\Ddeg(K_q^{(r)})$ to leading order for every fixed $r \ge 3$ and \emph{exactly} (with no partite restriction) for every simplex $K_{r+1}^{(r)}$.
+
+\begin{maintheorem}[Hypergraph Rooted Degeneracy and Exact Unrestricted Simplex Degeneracy]\label{thm:main-deg}
+Let $q > r \ge 2$, and let $\Ddeg(K_q^{(r)})$ be the least integer $d$ such that every finite $K_q^{(r)}$-divisible $r$-graph $L$ admits a $K_q^{(r)}$-absorber $A$ (with $V(L)$ independent) of rooted degeneracy at most $d$. Then:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\Ddeg(K_q^{(r)}) \ge \binom{q - 1}{r - 1}\nu_{r - 1}(q - 1)$.
+\item For every $r \ge 3$ and every prime power $p \ge q - 1$, $\Ddeg(K_q^{(r)}) \le 2p^{r - 2}\binom{q - 1}{r - 1}$.
+\item For fixed $r \ge 3$, as $q \to \infty$,
+\[
+\Ddeg(K_q^{(r)}) \;=\; \Bigl(\frac{2}{(r - 1)!} + o_r(1)\Bigr) q^{2r - 3}.
+\]
+\item For every $r \ge 2$ (with no partite restriction),
+\[
+\Ddeg(K_{r + 1}^{(r)}) \;=\; r \cdot 2^{r - 1}.
+\]
+\end{enumerate}
+\end{maintheorem}
+
+Notice that Theorem~\ref{thm:main-deg}(3) explains the leading constant in Theorem~\ref{thm:main-hyper}(1): to leading order $\dabsr{r}(K_q^{(r)}) = \Ddeg(K_q^{(r)})/r$, reflecting the factor $r$ from counting each $r$-edge at its $r$ vertices. For simplex \emph{density}, we solve the balanced $(r + 1)$-partite threshold completely and determine the \emph{unrestricted} threshold asymptotically across all uniformities $r \to \infty$ up to a $1 - O(1/r)$ factor.
+
+\begin{maintheorem}[Simplex Density: Balanced Partite Equality and Asymptotically Exact Unrestricted Threshold]\label{thm:main-simplex}
+Fix an integer $r \ge 2$, and put $d := r + 1$.
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{(Universal upper bound.)} $\dabsr{r}(K_{r + 1}^{(r)}) \le 2^r - 1$.
+\item \emph{(Exact balanced $(r + 1)$-partite threshold.)} Among finite balanced $(r + 1)$-partite leaves with a prescribed $(r + 1)$-partition, and absorbers whose two decompositions respect that partition,
+\[
+\dabspart(K_{r + 1}^{(r)}) \;=\; 2^r - 1,
+\]
+and no finite balanced partite absorber attains $2^r - 1$ on the stacked-sphere leave $\nabla K_{r + 1}^{(r)}$. Without balance, ordinary $K_{r + 1}^{(r)}$-divisibility plus $(r + 1)$-partiteness admits leaves (already $K_{2,6}$ at $r = 2$) with no compatible partite absorber of any density.
+\item \emph{(Asymptotically exact unrestricted lower bound.)} For $d = r + 1 \ge 4$, write $d - 2 = 16(m - 1) + j$ ($0 \le j < 16$) and define
+\[
+H_d \;:=\; 2 + 16\sum_{p = 2}^{m} \frac{1}{2^p - 1} + \frac{j}{2^{m + 1} - 1} \;<\; 11.71.
+\]
+Set $s_3^* := \frac{1087}{164}$ (Theorem~\ref{thm:main-k43}) and, for $r \ge 4$,
+\[
+s_r \;:=\; \max\left\{ 1 + \frac{r + 2}{r}\, s_{r - 1},\;\; \frac{d}{d + H_d}\, 2^r \right\}.
+\]
+Then every nonempty ridge-connected simple closed $K_{r + 1}^{(r)}$-trade satisfies $e \ge d + s_r(v - d)$, and hence
+\[
+\frac{d}{d + 11.71}\,2^r \;<\; s_r \;\le\; \dabsr{r}(K_{r + 1}^{(r)}) \;\le\; 2^r - 1,
+\qquad\text{so}\qquad
+\dabsr{r}(K_{r + 1}^{(r)}) \;=\; \bigl(1 - O(1/r)\bigr)(2^r - 1),
+\]
+with no finite absorber attaining $s_r$ on $\nabla K_{r + 1}^{(r)}$. Specifically, $s_4 = \frac{3589}{328} \approx 10.94207$; for $4 \le d \le 18$ ($3 \le r \le 17$), $H_d = 2 + (d - 2)/3$ gives $\frac{d}{d + H_d}\,2^r = \frac{3d}{2(d + 1)}\,2^{r - 1}$ (beating link recursion from $r = 5$: $s_5 = \frac{144}{7}, s_6 = 42, s_{10} = 704$); from $r \ge 18$ onward the finite formula strictly improves on the $\frac{3}{2}$ factor, exceeding $\frac{7}{8}\,2^r$ for all $r \ge 79$ and $\frac{15}{16}\,2^r$ for all $r \ge 175$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Unrestricted $K_4^{(3)}$ Barrier $\frac{1087}{164}$ and Nonadjacent-Singularity Barriers]\label{thm:main-k43}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{(Unrestricted $K_4^{(3)}$ barrier.)} Every nonempty ridge-connected simple closed $K_4^{(3)}$-trade (including pinched trades) satisfies
+\[
+e \;\ge\; 4 + \frac{1087}{164}(v - 4),
+\qquad
+\frac{1087}{164} \;=\; 6 + \frac{103}{164} \;\approx\; 6.628049.
+\]
+Consequently, $\frac{1087}{164} \le \dabsr{3}(K_4^{(3)}) \le 7$, and no finite absorber attains $\frac{1087}{164}$ on $\nabla K_4^{(3)}$.
+\item \emph{(Separated singularities under seam-edge hypothesis~(H).)} Suppose every vertex link of a ridge-connected simple closed $K_4^{(3)}$-trade is a connected closed surface, $Y$ is a set of singular vertices ($\chi_w < 2$) with pairwise disjoint closed neighbourhoods whose neighbours all have sphere links, and the following hypothesis holds:
+\begin{quote}
+\textbf{(H)} \emph{Every adjacent pair inside $N(Y)$ is an edge of some vertex link $S_w$ ($w \in Y$).}
+\end{quote}
+Then, writing $B_0 := \sum_{u \notin Y}(2 - \chi_u)$ and $L_0 := \sum_{u \notin Y}(3 - o_u)$ (where $o_u \in \{1, 2, 3\}$ is the number of local colour orbits at $u$),
+\begin{align*}
+\varphi \;:=\; e - 7v + 24 &\;\ge\; B_0 - 3L_0 + \frac{1}{2}\sum_{w \in Y}\bigl(s_w - 14 - 8\chi_w + 6(1 + o_w)\bigr) \\
+&\;\ge\; B_0 - 3L_0 + \frac{3}{2}\#\{w \in Y : \chi_w = 1\} + \frac{5}{2}\#\{w \in Y : \chi_w \le 0\}.
+\end{align*}
+In particular, if $Y$ contains all singular vertices and satisfies~(H), then $e \ge 7v - 24 + \frac{3}{2}\#\{\chi_w = 1\} + \frac{5}{2}\#\{\chi_w \le 0\}$.
+\item \emph{(Nonadjacent singularities via bipartite rigidity.)} Suppose every vertex link is a connected closed surface (no pinches) and all singular vertices ($\beta_w := 2 - \chi_w > 0$) are pairwise nonadjacent (their neighbourhoods may overlap). For each singular piece $w$, let $\rho_w$ be the generic $3$-stress dimension of the subgraph of edge slots also belonging to at least one other singular piece, and set $\rho := \sum_w \rho_w$. Then
+\[
+\varphi \;=\; e - 7v + 24 \;\ge\; 4B - 3L - \frac{\rho}{2} \;\ge\; B - \frac{\rho}{2},
+\]
+and unconditionally
+\[
+e \;\ge\; \frac{62}{9}v - 24,
+\qquad\text{and}\qquad
+e \;\ge\; \frac{104}{15}v - 24 \quad\text{if all singular links are }\R P^2.
+\]
+In particular, exact slope~$7$ holds whenever $\rho \le 2B$ (for example, whenever each shared-slot subgraph is $3$-degenerate, or each singular vertex shares at most $4$ neighbours with all other singularities combined).
+\end{enumerate}
+\end{maintheorem}
+
+Finally, complementing our companion resolution $\dabs(K_q) = q$~\cite{Kurz2026} (which established the mixed-trade gap at $q = 6, 7, 8$), we establish the exact mixed-trade stability gap for \emph{every} $q \ge 4$.
+
+\begin{maintheorem}[Exact All-$q$ Mixed-Trade Stability Gap for Graph Cliques]\label{thm:main-mixed}
+Fix an integer $q \ge 4$. Let $G = (V, E)$ be a simple edge-connected closed $K_q$-trade, and let $b$ be the number of positive blocks sharing fewer than $q - 1$ vertices with every opposite block. Whenever $b > 0$,
+\[
+2e(G) - 2qv(G) \;\ge\; q(q - 7),
+\]
+and for every $q \ge 4$ equality is attained by an explicit $b = 1$ parametric family on $v = q + 2 + 2(q - 1)(q - 2)$ vertices and $e = (4q - 5)\binom{q}{2}$ edges. Consequently, every simple edge-connected closed $K_q$-trade ($q \ge 4$) attaining $e(G) = q(v(G) - 2)$ is purely twin-paired ($b = 0$).
+\end{maintheorem}
+
+\section{Preliminaries, Ridge-Connectivity, and General Reductions}\label{sec:prelim}
+
+All graphs and $r$-uniform hypergraphs ($r$-graphs) are finite and simple, except where multiset trades or signed integer arrays are explicitly treated in Sections~\ref{sec:simplex} and~\ref{sec:mixed-gap}. Write $v(G) := |V(G)|$ and $e(G) := |E(G)|$. A \emph{nonempty leave} has $e(L) > 0$.
+
+\subsection{Absorber Density and Rooted Degeneracy}
+
+\begin{definition}[$F$-Absorbers and Rooted $r$-Density; extending~\cite{DKP2024}]\label{def:graph-absorber}\label{def:hyper-absorber}
+Fix an integer $r \ge 2$ and a finite simple $r$-graph $F$ with $e(F) \ge 1$ and no isolated vertices. For $0 \le i < r$, set $g_i(F) := \gcd\{\deg_F(S) : S \in \binom{V(F)}{i}\}$ (so $g_0(F) = e(F)$; for $F = K_q^{(r)}$, $g_i(F) = \binom{q - i}{r - i}$). A finite simple $r$-graph $L$ is \emph{$F$-divisible} if $g_i(F) \mid \deg_L(S)$ for every $0 \le i < r$ and every $i$-set $S \subseteq V(L)$. An \emph{$F$-absorber} for $L$ is an $r$-graph $A$ with $V(L) \subseteq V(A)$ such that $V(L)$ is independent in $A$ (hence $E(A) \cap E(L) = \emptyset$) and both $A$ and $A \cup L$ admit edge-disjoint decompositions into copies of $F$ (specified by edge sets).
+
+For an $r$-graph $A$ and root set $R \subseteq V(A)$, set (with $\max\emptyset := 0$)
+\[
+m(A, R) := \max_{\substack{H \subseteq A\\ V(H) \setminus R \neq \emptyset}} \frac{e(H)}{|V(H) \setminus R|},
+\qquad
+m_r(A, R) := \max\Bigl\{ m(A, R),\; \max_{\substack{H \subseteq A\\ v(H) > r}} \frac{e(H) - 1}{v(H) - r} \Bigr\},
+\]
+and write $m_r(F) := \max_{H \subseteq F,\, v(H) > r} \frac{e(H) - 1}{v(H) - r}$ (the ordinary $r$-density of $F$ alone). Thus $m_r(A, R) \le d$ if and only if $e_A(W) \le d|W \setminus R|$ for every $W \subseteq V(A)$ (\emph{rooted test}) and $e_A(W) - 1 \le d(|W| - r)$ for every $W$ with $|W| \ge r$ (\emph{ordinary test}). Define $\dabsr{r}(F)$ (written $\dabs(F)$ at $r = 2$) as the infimum of reals $d > 0$ such that for every $k \ge 1$ there exists $N = N(F, d, k)$ for which every $F$-divisible $r$-graph $L$ with $v(L) \le k$ admits an $F$-absorber $A$ with $v(A) \le N$ and $m_r(A, V(L)) \le d$. Since a matching of $e(F)$ disjoint edges is $F$-free whenever $e(F) \ge 2$ and $F$ is not a matching (forcing any nonempty absorber to contain a copy of $F$), $\dabsr{r}(F) \ge m_r(F)$ always.
+\end{definition}
+
+\begin{definition}[Rooted Degeneracy Threshold]\label{def:rooted-deg}
+For an $r$-graph $A$ and root set $R \subseteq V(A)$, the \emph{rooted degeneracy} of $(A, R)$ is the least integer $d$ for which the vertices of $V(A) \setminus R$ can be ordered $v_1, \dots, v_u$ so that each $v_i$ belongs to at most $d$ edges of $A$ contained in $R \cup \{v_1, \dots, v_i\}$. Let $\Ddeg(K_q^{(r)})$ be the least integer $d$ such that every finite $K_q^{(r)}$-divisible $r$-graph $L$ admits a $K_q^{(r)}$-absorber $A$ (with $V(L)$ independent) of rooted degeneracy at most $d$.
+\end{definition}
+
+\begin{remark}[Concatenation and First-Layer Rule]\label{rem:concat}
+Delcourt--Kelly--Postle~\cite[Lemma~5.1]{DKP2024} holds verbatim in every uniformity $r \ge 2$: if $G_1$ satisfies both rooted and ordinary $r$-density bounds at $d > 0$ relative to $R$, and an edge-disjoint $G_2$ satisfies both bounds at $d$ relative to $R \cup V(G_1)$, then $G_1 \cup G_2$ satisfies both bounds at $d$ relative to $R$. Specifically, for the ordinary test on any subset $W$ spanning at least one edge, apply $e - 1 \le d(v - r)$ (which holds with equality on a single $r$-edge at $v = r$) to the \emph{first} layer containing a selected edge in $W$, and apply the rooted bound $e_{\mathrm{new}} \le d|W_{\mathrm{new}}|$ to every subsequent layer; these later new vertices are disjoint from the first layer's vertices, so both rooted and ordinary inequalities add cleanly even when layers share multiple old vertices.
+\end{remark}
+
+\subsection{Ridge-Connected Closed Trades, Amplification, and Doubling}
+
+\begin{definition}[Simple Closed Trades and Ridge-Connectivity]\label{def:trade}
+Let $q > r \ge 2$. A \emph{simple closed $K_q^{(r)}$-trade} (or \emph{strength-$r$ Steiner trade} of block size $q$) is a pair $(\calT_1, \calT_2)$ of nonempty disjoint families of $q$-subsets (\emph{blocks}) of a finite vertex set $V$ whose $r$-shadows coincide with multiplicity~$1$ on every $r$-edge (\emph{ridge}):
+\[
+E \;=\; \bigsqcup_{Q \in \calT_1} \binom{Q}{r} \;=\; \bigsqcup_{Q \in \calT_2} \binom{Q}{r},
+\qquad V = \bigcup_{e \in E} e.
+\]
+Its \emph{volume} is $|\calT_1| = |\calT_2|$ (blocks per sign). The \emph{dual graph} has vertex set $\calT_1 \sqcup \calT_2$, joining $Q_1 \in \calT_1$ to $Q_2 \in \calT_2$ whenever they share an $r$-edge ($|Q_1 \cap Q_2| \ge r$). A trade is \emph{ridge-connected} (\emph{edge-connected} at $r = 2$) if its dual graph is connected. Because each $r$-edge lies in exactly one block of each side, any nonempty mod-$2$ subcycle propagates across every ridge; thus a trade is ridge-connected if and only if it is minimal (and for $q = r + 1$, forms a minimal mod-$2$ $r$-cycle).
+\end{definition}
+
+\begin{remark}[Necessity of Ridge-Connectivity]\label{rem:ridge-conn}
+Vertex-shadow connectivity does not suffice for $r \ge 3$: gluing two $4$-dimensional cross-polytope $K_4^{(3)}$-trades at one vertex yields a simple $4$-partite vertex-connected trade with $v = 15, e = 64$, violating $e \ge 6v - 20 = 70$, $20e \ge 129v - 436$ ($1280 < 1499$), and $e \ge 7v - 24 = 81$, because its dual graph has two components.
+\end{remark}
+
+\begin{lemma}[Facet-Sum Amplification for Simplex Trades]\label{lem:amplification}
+Fix $r \ge 2$ and $s > 0$. Suppose there exists a constant $C$ such that every nonempty ridge-connected simple closed $K_{r+1}^{(r)}$-trade satisfies $e \ge sv - C$. Then every such trade satisfies
+\begin{equation}\label{eq:amplified}
+e \;\ge\; s(v - r - 1) + (r + 1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Given a ridge-connected trade $G$ on $(v, e)$, join $m \ge 2$ disjoint copies in a chain by identifying one block $b_1$ of copy $i$ with one block $b_2$ of copy $i + 1$ of opposite sign and deleting both matched blocks (reversing signs of a copy if needed). Exactly $r + 1$ ridges coalesce with opposite signs, and every remaining block has a vertex outside the seam, so simplicity is preserved. Moreover, each punctured dual graph stays connected: the dual graph is $(r + 1)$-regular, simple, and bipartite; deleting one vertex $b$ leaves every component with $a$ blocks on $b$'s side and $c$ on the opposite side receiving $(r + 1)(c - a)$ edges from $b$ (a positive multiple of $r + 1$ by bipartiteness), whereas $b$ has only $r + 1$ incident edges, forcing a single component. The seam joins consecutive copies into one ridge-connected trade with $v_m = mv - (m - 1)(r + 1)$ vertices and $e_m = me - (m - 1)(r + 1)$ ridges. Applying $e_m \ge sv_m - C$, dividing by $m$, and letting $m \to \infty$ gives~\eqref{eq:amplified}.
+\end{proof}
+
+\begin{theorem}[Unified Doubling Reduction and Endpoint Inadmissibility]\label{thm:doubling}
+Fix $q > r \ge 2$. Suppose every ridge-connected simple closed $K_q^{(r)}$-trade in a class closed under doubling across an independent root set satisfies $e(G) \ge s \cdot v(G) - C$, and let $L$ be any nonempty $K_q^{(r)}$-free $K_q^{(r)}$-divisible $r$-graph on $V_L$ with no proper nonempty $K_q^{(r)}$-divisible subleave. Then every $K_q^{(r)}$-absorber $A$ for $L$ (in that class) contains an active sub-$r$-graph $H \subseteq A$ with $U := V(H) \setminus V_L \neq \emptyset$ satisfying
+\begin{equation}\label{eq:doubling-general}
+\frac{e(H)}{|U|} \;\ge\; s + \frac{s|V_L| - C - e(L)}{2|U|}.
+\end{equation}
+Whenever $s|V_L| - C - e(L) > 0$, we obtain $\dabsr{r}(K_q^{(r)}) \ge s$, and no finite absorber attains $m_r(A, V_L) \le s$ on $L$ (the endpoint $s$ is inadmissible; note that~\eqref{eq:doubling-general} alone does not rule out a sequence of absorbers with $|U| \to \infty$ approaching $s$).
+
+For $q = r + 1$, the \emph{stacked-sphere leave} $\nabla K_{r+1}^{(r)}$ (formed from an $(r+1)$-set $Q$ by attaching a fresh vertex $x_f$ to each $r$-face $f \subset Q$ and keeping all $r$-faces of $f \cup \{x_f\}$ other than $f$) is a $K_{r+1}^{(r)}$-free balanced $(r+1)$-partite $r$-graph on $|V_L| = 2(r + 1)$ vertices and $e(L) = r(r + 1)$ edges with no proper nonempty $K_{r+1}^{(r)}$-divisible subleave. Substituting~\eqref{eq:amplified} ($C = (r + 1)(s - 1)$) into~\eqref{eq:doubling-general} on $\nabla K_{r+1}^{(r)}$ gives
+\begin{equation}\label{eq:doubling-simplex}
+\frac{e(H)}{|U|} \;\ge\; s + \frac{(r + 1)(s + 1 - r)}{2|U|}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Cancel common blocks $\calB_1 \cap \calB_2$ from the decompositions of $A$ and $A \cup L$, and take the dual components of $\calT_1 \cup \calT_2$ across shared absorber edges. Each component's share of $L$ is $K_q^{(r)}$-divisible by subtracting its two block sums, so a unique component carries all of $L$, with absorber edges $H \subseteq A$ and nonroot vertices $U := V(H) \setminus V_L \neq \emptyset$ (by root independence and $K_q^{(r)}$-freeness). Doubling this component across $V_L$ and swapping sides on the second copy yields a simple ridge-connected closed $K_q^{(r)}$-trade on $2|U| + |V_L|$ vertices and $2e(H) + e(L)$ ridges, giving~\eqref{eq:doubling-general}. For $\nabla K_{r+1}^{(r)}$, its indicator equals $\sum_{f \subset Q} \mathbf{1}_{f \cup \{x_f\}} - \mathbf{1}_Q$, giving divisibility and balance (colouring $x_f$ by $Q \setminus f$); no $(r+1)$-clique exists since no edge joins two fresh vertices and every base ridge $f \subset Q$ is absent; and every $(r-1)$-face lies in two edges forming a connected mod-$2$ cycle, forcing indivisibility. Plugging $|V_L| = 2(r+1)$, $e(L) = r(r+1)$, and $C = (r+1)(s-1)$ into~\eqref{eq:doubling-general} gives~\eqref{eq:doubling-simplex}.
+\end{proof}
+
+\subsection{The Bidirectional Hinge-Chain Transfer Lemma}
+
+\begin{lemma}[Bidirectional Hinge-Chain Transfer Lemma]\label{lem:hinge-chain}
+Let $q > r \ge 2$ and $D > 0$. Suppose $(\calT_1, \calT_2)$ is a simple closed $K_q^{(r)}$-trade with shadow $E_T$ containing a distinguished pair of opposite blocks $P \in \calT_1$ and $P' \in \calT_2$ intersecting in exactly one $r$-edge $f := P \cap P'$. Suppose that deleting the $r$-edges of $P$ (resp.\ $P'$) yields a \emph{booster} $E_T \setminus \binom{P}{r}$ (resp.\ $E_T \setminus \binom{P'}{r}$) satisfying both rooted and ordinary $r$-density bounds at $D$ relative to root set $P$ (resp.\ $P'$).
+
+Then for any two prescribed $q$-blocks $S_0, S_m$ sharing exactly $f$ and every integer $m \ge 2$, there exists a simple $r$-graph $H$ with $S_0 \cup S_m$ independent in $H$ such that:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $H \cup \bigl(\binom{S_0}{r} \setminus \{f\}\bigr)$ and $H \cup \bigl(\binom{S_m}{r} \setminus \{f\}\bigr)$ both admit $K_q^{(r)}$-decompositions;
+\item $m_r(H, S_0 \cup S_m) \le D + \frac{2(r + 1)D(q - r)}{m}$;
+\item when $q = r + 1$ and $D \ge r$, setting $\delta := D - r \ge 0$, we have $m_r(H, S_0 \cup S_m) \le D + \frac{\delta}{m - 1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Introduce $m - 1$ intermediate $q$-blocks $S_1, \dots, S_{m-1}$ sharing $f$ and otherwise pairwise disjoint and disjoint from $S_0 \cup S_m$. For each $i = 1, \dots, m$, place a fresh copy $(\calT_1^{(i)}, \calT_2^{(i)})$ identifying $(P, P')$ with $(S_{i-1}, S_i)$, omit $S_{i-1}$ from $\calT_1^{(i)}$ and $S_i$ from $\calT_2^{(i)}$, let $H_i$ be the edges of copy $i$ outside $\binom{S_{i-1}}{r} \cup \binom{S_i}{r}$, and set $H := \bigl(\bigcup_{i=1}^m H_i\bigr) \cup \bigl(\bigcup_{i=1}^{m-1} (\binom{S_i}{r} \setminus \{f\})\bigr)$. Since $m \ge 2$, every edge of $H$ contains a fresh vertex outside $S_0 \cup S_m$, so $S_0 \cup S_m$ is independent in $H$. Choosing $\calT_2^{(i)} \setminus \{S_i\}$ across all $i$ covers $H \cup (\binom{S_0}{r} \setminus \{f\})$, and choosing $\calT_1^{(i)} \setminus \{S_{i-1}\}$ covers $H \cup (\binom{S_m}{r} \setminus \{f\})$.
+
+For (2), fix $W \subseteq V(H)$, treating $S_0 \cup S_m$ as old throughout, and set $u := |W \setminus (S_0 \cup S_m)|$. For each step $j \in \{1, \dots, m\}$, define its \emph{step-$j$ loss} $\Lambda_j(W) := \max\bigl(0,\; e_{H_j}(W) - D|W \cap (V(H_j) \setminus (S_{j-1} \cup S_j))|\bigr)$ relative to treating both $S_{j-1}, S_j$ as old. Ordering steps inward from both ends toward step $j$ adds directional layers $H_i \cup (\binom{S_i}{r} \setminus \{f\})$ (from the left) and $H_i \cup (\binom{S_{i-1}}{r} \setminus \{f\})$ (from the right), each a rooted booster at $D$, followed by $H_j$ alone (which also satisfies the ordinary bound at $D$). Including $S_j \setminus f$ in the tested set relative to $S_{j-1}$ gives $\Lambda_j(W) \le D(q - r)$, while $\Lambda_j(W) = 0$ if $W$ contains no fresh vertex of $V(H_j) \setminus (S_0 \cup S_m)$ (by independence of $S_0 \cup S_m$). Since each fresh vertex outside $S_0 \cup S_m$ lies in at most two steps, some $j$ satisfies $\Lambda_j(W) \le \frac{2D(q - r)u}{m}$. Applying Remark~\ref{rem:concat} in this $W$-dependent proof order gives the rooted bound at $D + \frac{2D(q-r)}{m}$, and using $u \le |W| \le (r+1)(|W| - r)$ for $|W| > r$ gives the ordinary bound at $D + \frac{2(r+1)D(q-r)}{m}$.
+
+For (3) ($q = r + 1$), assign each edge of $H$ to its first copy. If $W$ misses $S_i \setminus f$ for some $1 \le i \le m - 1$, splitting into left ($1 \dots i$) and right ($i+1 \dots m$) segments yields zero excess; otherwise $u \ge m - 1$, copies $1 \dots m - 1$ have zero excess, and copy $m$ (including $S_m \setminus f$ and deducting the $r$ absent edges of $\binom{S_m}{r} \setminus \{f\}$) has excess at most $D - r = \delta$, giving $m_r(H, S_0 \cup S_m) \le D + \frac{\delta}{m - 1}$.
+\end{proof}
+
+\section{Pendant Edges, Graph Cycles, and Loose Hypergraph Cycles}\label{sec:pendant-cycles}
+
+This section proves Theorems~\ref{thm:main-pendant} and~\ref{thm:main-cycles}.
+
+\subsection{Universal Pendant-Edge Dichotomy}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-pendant}]
+Let $F$ be an $r$-graph ($r \ge 2$) with no isolated vertices, $b := e(F) \ge 2$, and a pendant edge $p \in E(F)$ containing exactly one vertex $w$ of degree $> 1$ in $F$. For every $1 \le i \le r - 1$, any $i$-subset of $p \setminus \{w\}$ lies in exactly one edge of $F$, so $g_i(F) = 1$ for all $1 \le i < r$, and $L$ is $F$-divisible if and only if $b \mid e(L)$. Since $p$ meets another edge of $F$ at $w$, those two edges span at most $2r - 1$ vertices, so $m := m_r(F) \ge \frac{1}{r - 1}$. A matching of $b$ disjoint edges is $F$-divisible and $F$-free, forcing $\dabsr{r}(F) \ge m$.
+
+\smallskip
+\noindent\textbf{Upper construction and exact attainment when $m > \frac{1}{r - 1}$.}
+Set $D := m$ if $m > \frac{1}{r - 1}$, and $D := m + \varepsilon$ ($\varepsilon > 0$) if $m = \frac{1}{r - 1}$. Choose an integer interior path length
+\[
+n \;:=\; k - 1 \;\ge\; \max\left\{2,\; \left\lceil \frac{D}{D(r - 1) - 1} \right\rceil\right\}.
+\]
+Let $Q$ be the $r$-graph obtained from $F - p$ by deleting the $r - 1$ isolated vertices $p \setminus \{w\}$ (retaining all other components of $F$, if $F$ is disconnected). Partition any nonempty $F$-divisible leave $L$ into groups of $b$ edges $\{f_1, \dots, f_b\}$. For each group independently:
+\begin{enumerate}[label=(\roman*),nosep]
+\item Introduce a fresh copy $F^*$ of $F$ with edges $g_1, \dots, g_b$.
+\item For each $j = 1, \dots, b$, pick one vertex $a_j \in f_j$ and one vertex $b_j \in g_j$, and build a loose path of $k + 1$ edges $e_0 = f_j, e_1, \dots, e_{k-1}, e_k = g_j$ where consecutive edges $e_i, e_{i+1}$ share a single distinct port vertex $w_i$ ($w_0 = a_j$, $w_{k-1} = b_j$) and all other vertices of $e_1, \dots, e_{k-1}$ are completely private. Because $n = k - 1 \ge 2$, every interior edge $e_1, \dots, e_{k-1}$ contains fresh vertices and at most one old endpoint ($a_j$ or $b_j$), consecutive edges are distinct, and nonconsecutive edges are disjoint within each path.
+\item At each port $w_i$ ($0 \le i \le k - 1$), attach a private copy $Q_i$ of $Q$ identifying $w \in V(Q)$ with $w_i$ (so $Q_i \cap e_i = Q_i \cap e_{i+1} = \{w_i\}$).
+\end{enumerate}
+Let $A$ be the union of all $F^*$, all interior path edges $e_1, \dots, e_{k-1}$, and all $Q_i$. Every edge of $A$ uses a fresh vertex outside $V(L)$, so $V(L)$ is independent in $A$, and both $Q_i \cup \{e_i\}$ and $Q_i \cup \{e_{i+1}\}$ are copies of $F$. With $L$, take $Q_i \cup \{e_i\}$ for all $0 \le i \le k - 1$ together with $F^*$; without $L$, take $Q_i \cup \{e_{i+1}\}$ for all $0 \le i \le k - 1$ (which consumes every edge of $F^*$). Thus $A$ is a valid $F$-absorber for $L$.
+
+To verify $m_r(A, V(L)) \le D$, order the layers as follows: first all terminal copies $F^*$ (one by one), then all interior paths $\{e_1, \dots, e_{k-1}\}$ (one by one), then all attached copies $Q_i$ (one by one), always rooting at $V(L)$ plus all earlier layers:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{Each terminal copy $F^*$:} disjoint from earlier layers, so it inherits the ordinary bound at $m \le D$. On any nonempty selection of $h \ge 1$ edges of $F^*$ spanning $v$ non-isolated vertices, $v \le rh$; for $h = 1$, $\frac{1}{r} < \frac{1}{r - 1} \le D$, and for $h \ge 2$, $\frac{h}{v} \le \frac{h - 1}{v - r} \le m \le D$.
+\item \emph{Each interior path of $n$ edges:} only its two endpoints $a_j, b_j$ are old. Any selection of $h \ge 1$ edges forming $c \ge 1$ contiguous runs spans $v = h(r - 1) + c$ vertices. If $h < n$, then $a_j$ and $b_j$ cannot belong to the same run, so at most $c$ vertices of the selection are old, leaving $u \ge h(r - 1)$ fresh vertices and $\frac{h}{u} \le \frac{1}{r - 1} \le D$. If $h = n$, then $c = 1$ and $u \ge n(r - 1) - 1$, so $n \le D(n(r - 1) - 1)$ by our choice of $n$. For the ordinary test, $v - r = (h - 1)(r - 1) + c - 1 \ge (h - 1)(r - 1)$, giving $h - 1 \le \frac{1}{r - 1}(v - r) \le D(v - r)$.
+\item \emph{Each attached copy $Q_i$:} meets the past solely at its port $w_i$. It inherits the ordinary bound at $m \le D$ as a subgraph of $F$. For any selection of $h \ge 1$ edges of $Q_i$ using $u$ vertices outside $\{w_i\}$, adding $w_i$ (if absent) and the pendant edge $p$ (with its $r - 1$ tips) produces a subgraph $H \subseteq F$ on $u + r$ vertices with $h + 1$ edges (even if the selection lies in another connected component of $F$); hence $\frac{h}{u} = \frac{e(H) - 1}{v(H) - r} \le m \le D$.
+\end{enumerate}
+By Remark~\ref{rem:concat}, $m_r(A, V(L)) \le D$. When $m > \frac{1}{r - 1}$ we took $D = m$ with zero slack, proving exact attainment; when $m = \frac{1}{r - 1}$, letting $\varepsilon \to 0$ gives $\dabsr{r}(F) = \frac{1}{r - 1}$.
+
+\smallskip
+\noindent\textbf{Non-attainment for linear $r$-uniform hypertrees.}
+Every nonempty subhypergraph of a linear $r$-uniform hypertree is a linear forest and hence satisfies $v \ge (r - 1)e + 1$, giving $m_r(F) = \frac{1}{r - 1}$. Let $L$ be a matching of $b = e(F) \ge 2$ disjoint edges. In any $F$-absorber $A$ for $L$, cancel identical copies from the two decompositions and take an active block-edge component meeting $L$; subtracting block counts shows its leave share $L'$ has $b \mid e(L')$, forcing $L' = L$ ($e(L') = b$). Since $F$ is connected, the bipartite vertex--edge incidence graph of $H \cup L$ (where $H \subseteq A$ is the component's absorber edge set and $U := V(H) \setminus V(L)$) is connected, with $|U| + rb + e(H) + b$ nodes and $r(e(H) + b)$ incidences; hence $|U| + rb + e(H) + b - 1 \le r(e(H) + b)$, i.e.\ $|U| \le (r - 1)e(H) - b + 1 < (r - 1)e(H)$, so $\frac{e(H)}{|U|} > \frac{1}{r - 1}$.
+\end{proof}
+
+\subsection{Graph Cycles \texorpdfstring{$C_\ell$}{C\_l} and Loose Hypergraph Cycles \texorpdfstring{$C_\ell^{(r),\mathrm{loose}}$}{C\_l\^{}(r),loose}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-cycles}(1)]
+Set $D := \frac{\ell}{\ell - 2}$.
+
+\smallskip
+\noindent\textbf{Lower bound and order obstruction (all $\ell \ge 3$).}
+Let $L = C_m$ ($m \ge 2\ell$, $\ell \mid m$). Cancel common $\ell$-cycles from $\calB_1, \calB_2$ of any $C_\ell$-absorber $A$ for $L$, and take a cycle-edge adjacency component meeting $E(L)$. Its active leave edges have even degree at every vertex, so it carries all of $L$. Let $H \subseteq A$ be its absorber edges ($e := e(H)$) and $U := V(H) \setminus V(L)$ ($u := |U| > 0$). Over $\F_2$, the edge-by-cycle incidence matrix of the $(2e + m)/\ell$ active $\ell$-cycles on $H \cup L$ has trivial kernel (each edge of $L$ lies in one active cycle, pinning its coordinate to $0$, which propagates across the connected component). Because every column lies in the binary cycle space of the connected graph $H \cup L$ (dimension $(e + m) - (u + m) + 1 = e - u + 1$),
+\begin{equation}\label{eq:cycle-lower}
+\frac{2e + m}{\ell} \;\le\; e - u + 1,
+\qquad\text{hence}\qquad
+e \;\ge\; Du + \frac{m - \ell}{\ell - 2} \;>\; Du.
+\end{equation}
+Thus $\dabs(C_\ell) \ge D$, no finite absorber attains $D$ on $C_m$, and any absorber with $m_2(A, V(L)) \le D + \varepsilon$ ($0 < \varepsilon \le 1$) needs $u = \Omega_\ell(m/\varepsilon)$ (and $u = \Omega_\ell(m)$ by edge counting).
+
+\smallskip
+\noindent\textbf{Upper bound I: Subdivided-octahedron planar chain (all $\ell \ge 3$).}
+Construct a face-$2$-coloured planar graph of girth $\ell$ whose faces are all $\ell$-gons: for $\ell \neq 5$, subdivide the three equators of the octahedron into paths of lengths $l_1, l_2, l_3$ summing to $\ell$ with $\ell/4 \le l_i \le \ell/2$; for $\ell = 5$, assign length $1$ to the four edges dual to a cube perfect matching consisting of two parallel edges on the top face and two perpendicular edges on the bottom face, and length $2$ to the remaining $8$ edges. Every cycle corresponds to an edge cut of the weighted dual cube; both unbalanced cuts ($\ge \ell$) and balanced cuts (adjacent pair $2\ell - 2l_i$, antipodal pair $2\ell$, cube face $4l_i$ or $\ge 6$ at $\ell = 5$, $3$-edge path $\ge \ell$) have weight at least $\ell$, so the girth is $\ell$. At $\ell = 3$ adjacent faces share a single edge; for $\ell \ge 4$, glue two copies along a shared $\ell$-face rotated so two opposite faces share exactly one edge and no other vertex (preserving girth $\ell$). Every subgraph on $v \ge 3$ vertices satisfies $e \le D(v - 2)$ (or is a forest), giving both ordinary and face-rooted bounds at $D$. Starting from a finite initial $C_\ell$-absorber (e.g.\ via~\cite[Lemma~8.8]{BKLO2016}), replacing each edge by an anti-edge path of length $\ell - 1$ (density $(\ell - 1)/(\ell - 2) < D$), and flipping each initial edge via a length-$m$ chain of these planar unit gadgets ($\delta = 1$) gives $m_2(A, V(L)) \le D + \frac{1}{m - 1}$ and $\dabs(C_\ell) \le D$ for all $\ell \ge 3$.
+
+\smallskip
+\noindent\textbf{Upper bound II: Linear-order Euler-tour transformer ($\ell \ge 4$).}
+Work with circular lists $X = (x_i)_{i \in \Z/M}$ spelling Euler tours of simple graphs ($M \ge 2\ell$, $\ell \mid M$; adjacent entries differ and no unordered edge repeats). For vertex-disjoint tours $X, Y$ of length $M$, form a \emph{tour transformer} $T$ (omitting both tours' edges): at each $i \in \Z/M$ add fresh hubs $I_i, O_i$, join each hub to both $x_i, y_i$ by internally disjoint paths of lengths $a := \lfloor(\ell + 2)/4\rfloor$ (at $I_i$) and $f := \lceil \ell/4 \rceil$ (at $O_i$), join $I_i O_i$ by a path of length $b := \ell - a - f$, and join $O_i I_{i+1}$ by a path of length $c := b - 1$. All lengths are positive for $\ell \ge 4$. With $X$, combine each edge $x_i x_{i+1}$ with the $O_i x_i$-arm, $I_{i+1} x_{i+1}$-arm, and $c$-path $O_i I_{i+1}$, and combine the two $y_i$-arms with the $b$-path $I_i O_i$ (all simple $\ell$-cycles since $x_i \neq x_{i+1}$); swapping $X \leftrightarrow Y$ decomposes $T \cup E(Y)$.
+
+For any nonempty $C_\ell$-divisible $m$-edge leave $L$, add an auxiliary $C_\ell$-decomposable graph $Z$ consisting of two $\ell$-cycles per nonempty component (joining a component representative to a private junction and that junction to a single common fresh vertex, at distance $\lfloor \ell/2 \rfloor$ in each cycle). Then $L \cup Z$ has connected even support and an Euler tour $X_0$ of length $M$ divisible by $\ell$ with $2\ell \le M \le (1 + 2\ell)m$. Introduce fresh simple $M$-cycles $X_1, \dots, X_{t-1}$ ($t \ge 2$) and a fresh bouquet $X_t$ of $M/\ell$ $\ell$-cycles sharing one vertex, with private transformers $T_1, \dots, T_t$ between consecutive tours. Including $Z$, $E(X_1) \cup \dots \cup E(X_t)$, and $T_1 \cup \dots \cup T_t$ gives $O_\ell(tm)$ new vertices and independent roots $V(L)$.
+
+Using potential $\Phi(H) := \ell v(H) - (\ell - 2)e(H)$ (rooted requires $\Phi_{\mathrm{new}} \ge 0$, ordinary requires $\Phi \ge \ell + 2$ for $v \ge 2$), a path of length $j$ contributes $(\ell - 2)e - \ell v_{\mathrm{int}} \le 0$ unless complete, when it contributes $\ell - 2j$. On a directional layer $T \cup E(Y)$ ($X$ old, $Y$ fresh simple cycle), writing $A, F, B, C$ for $\ell - 2j$ on lengths $a, f, b, c$ and allocating $B, C$ half to each endpoint for $\ell \equiv 0, 2, 3 \pmod 4$ and all to $O_i$ for $\ell \equiv 1 \pmod 4$ gives every hub charge $\ell + 1$; transferring $1$ unit from each $Y$-arm to its $Y$-endpoint ($A, F \ge 1$) leaves every hub at $\le \ell$ and every $Y$-vertex at $\le 2 + (\ell - 2) = \ell$, proving $\Phi_{\mathrm{new}} \ge 0$ (and $T$ alone with both tours old loses at most $+1$ per selected hub).
+
+For the ordinary bound on $T \cup E(Y)$, any subset with $r \ge 2$ vertices in $X$ satisfies $\Phi \ge 2\ell \ge \ell + 2$ by the rooted bound. Otherwise $r \le 1$; take a minimal violating induced subgraph $H$. Deleting a leaf or isolate preserves both $r \le 1$ and violation, so $\delta(H) \ge 2$ and path interiors appear only on complete paths. Letting $s := |V(H) \cap V(Y)|$, unused charges supply at least $\ell + 2$ slack in every case:
+\begin{itemize}[nosep]
+\item $r = 1, 0 < s < M$: $\ell + (\ell - 2) \ge \ell + 2$.
+\item $r = 1, s = M$: since adjacent tour entries differ, the lone $x \in X$ occupies at most $M/2$ positions of $X$, leaving at least $M/2 \ge \ell$ positions without $X$, saving $\ge 2$ on top of $\ell$.
+\item $r = 0$: $s = M$ saves $2M \ge 4\ell$; $2 \le s < M$ saves $(\ell - 2) + 2s$; $s = 1$ forces both $Y$-arms present, saving $A + F \ge 4$ from absent $X$-arms plus $\ell - 2$.
+\item $r = s = 0$: leaves a hub ring of length $M(b + c) \ge \ell$, satisfying $\Phi \ge \ell + 2$.
+\item $r = 1, s = 0$: minimum degree requires $\ge 2$ hubs; each saves $A - 1$ or $F - 1$, and either a $c$-pair has both hubs selected (saving $A + F - 2 \ge 2$) or each hub also saves its $c$-share ($\ge 1$ per hub, since at $\ell \equiv 1 \pmod 4$ hub $I_i$ saves $2k \ge 2$).
+\end{itemize}
+For any test subset $W$, choosing the transformer $T_j$ minimizing selected hubs ($\le |W \setminus V(L)|/t$) and building inward from both ends gives $m_2(A, V(L)) \le D + \frac{3}{(\ell - 2)t}$. Taking $t = \lceil \frac{3}{(\ell - 2)\varepsilon} \rceil + 1$ completes Theorem~\ref{thm:main-cycles}(1).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-cycles}(2)]
+Fix $\ell \ge 3$ and $r \ge 3$, and set $\kappa := \frac{\ell}{\ell(r - 1) - 2}$. Because each edge of $C_\ell^{(r),\mathrm{loose}}$ has $r - 2 \ge 1$ vertices of degree~$1$, we have $g_i(C_\ell^{(r),\mathrm{loose}}) = 1$ for all $1 \le i < r$, so an $r$-graph $L$ is $C_\ell^{(r),\mathrm{loose}}$-divisible if and only if $\ell \mid e(L)$.
+
+\smallskip
+\noindent\textbf{Lower bound and non-attainment.}
+Let $L$ be a matching of $\ell$ disjoint $r$-edges ($C_\ell^{(r),\mathrm{loose}}$-divisible and $C_\ell^{(r),\mathrm{loose}}$-free). Cancel common blocks from the two decompositions of any absorber $A$ for $L$, and take an active block-edge component meeting $L$. Subtracting block counts shows $\ell \mid e(L')$, forcing $L' = L$ ($e(L') = \ell$). Let $H \subseteq A$ be its absorber edges ($h := e(H)$) and $U := V(H) \setminus V(L)$ ($u := |U| > 0$). In the connected bipartite vertex--edge incidence graph of $H \cup L$, there are $u + r\ell + h + \ell$ nodes and $r(h + \ell)$ incidences, so its binary cycle space has dimension
+\[
+r(h + \ell) - (u + r\ell + h + \ell) + 1 \;=\; (r - 1)h - \ell - u + 1.
+\]
+Each of the $(2h + \ell)/\ell$ active loose $\ell$-cycles determines a $2\ell$-cycle in the incidence graph passing through \emph{every} edge node of that block (using exactly $2$ incidences at each edge node). Over $\F_2$, these $(2h + \ell)/\ell$ cycles are linearly independent: any relation containing a block must contain the opposite block at every absorber edge of that block (even if the two blocks use different vertex pairs at that edge node, since the edge node itself must have even total degree in the relation), whereas each leave edge lies in only one block, forcing its coefficient to $0$ and propagating $0$ across the component. Thus
+\[
+\frac{2h + \ell}{\ell} \;\le\; (r - 1)h - \ell - u + 1,
+\qquad\text{hence}\qquad
+h \;\ge\; \kappa(u + \ell) \;>\; \kappa u,
+\]
+proving $\dabsr{r}(C_\ell^{(r),\mathrm{loose}}) \ge \kappa$ with endpoint inadmissible on the $\ell$-edge matching.
+
+\smallskip
+\noindent\textbf{Upper bound via edge expansion and parity-toggle chains.}
+Given any graph $G$, its \emph{$r$-expansion} $\mathrm{Exp}_r(G)$ adds $r - 2$ fresh private vertices to every edge of $G$. For any $j \ge 1$ selected edges of $\mathrm{Exp}_r(G)$ spanning $v_0$ base vertices (of which $u_0$ are free), expansion adds $(r - 2)j$ free vertices, and adds $(r - 2)(j - 1)$ to $v - r = (v_0 - 2) + (r - 2)(j - 1)$. Consequently, if $(G, R)$ satisfies both rooted and ordinary $2$-density bounds at $D > 0$, then $(\mathrm{Exp}_r(G), R)$ satisfies both rooted and ordinary $r$-density bounds at $D'$ where $1/D' = 1/D + (r - 2)$. At $D = \frac{\ell}{\ell - 2} + \delta$, $D' \to \kappa$ as $\delta \to 0$.
+
+Now let $L$ be any nonempty $C_\ell^{(r),\mathrm{loose}}$-divisible $r$-graph.
+\begin{enumerate}[label=(\arabic*),nosep]
+\item For each edge $f \in E(L)$, pick two distinct vertices $a_f, b_f \in f$ as its \emph{assigned pair}. Let $O$ be the set of vertices of odd degree in the multigraph of assigned pairs, and pair up the vertices of $O$.
+\item For each pair $\{u, w\}$ in the matching of $O$, attach a chain of $t := \lceil \ell/2 \rceil$ fresh loose $\ell$-cycles with consecutive port vertices $y_0 = u, y_1, \dots, y_t = w$ (identifying only consecutive ports $y_i$; all other vertices are fresh). In the $i$-th loose cycle, its first edge $e_i$ contains three distinct vertices $c_i, y_{i-1}, y_i$ (possible since $r \ge 3$), where $c_i$ is fresh and $\{c_i, y_{i-1}\}$ is its native cycle-connecting pair while $y_i$ is an otherwise private vertex of $e_i$ before gluing to cycle $i + 1$. Assign to $e_i$ the modified pair $\{c_i, y_i\}$, and assign native connecting pairs to all other edges of the cycle. This toggles the degree parity at $y_{i-1}$ and $y_i$ alone, so internal toggles cancel and the chain toggles parity at $u$ and $w$. Let $Z$ be the union of these parity chains across all pairs of $O$.
+\item For every edge $f \in E(L \cup Z)$, join its assigned pair $\{a_f, b_f\}$ by a private $r$-expanded $(\ell - 1)$-edge path $N_f$ (with fresh interior and expansion vertices). Because $\ell - 1 \ge 2$, the union $\bigcup_{f \in E(L \cup Z)} N_f$ is the $r$-expansion of a \emph{simple} even graph $G_0$ (even if distinct edges of $L \cup Z$ share the same assigned pair!) having $(\ell - 1)e(L \cup Z) \equiv 0 \pmod{\ell}$ edges.
+\item Apply Theorem~\ref{thm:main-cycles}(1) to $G_0$ at density $\frac{\ell}{\ell - 2} + \delta$, and append the $r$-expansion $\mathrm{Exp}_r(A_{\mathrm{gr}})$ with all expansion vertices fresh and disjoint from $V(L \cup Z) \cup \bigcup_f V(N_f)$.
+\end{enumerate}
+Set $A := Z \cup \bigl(\bigcup_{f \in E(L \cup Z)} N_f\bigr) \cup \mathrm{Exp}_r(A_{\mathrm{gr}})$. Clearly $V(L)$ is independent in $A$. With $L$, pair each $f \in E(L \cup Z)$ with $N_f$ to form a loose $\ell$-cycle and take the off-decomposition of $\mathrm{Exp}_r(A_{\mathrm{gr}})$; without $L$, decompose $Z$ natively into its loose $\ell$-cycles and take the on-decomposition of $\mathrm{Exp}_r(A_{\mathrm{gr}})$ absorbing $\bigcup_{f \in E(L \cup Z)} N_f$.
+
+For density, order $Z$ (chain by chain), then each $N_f$, then $\mathrm{Exp}_r(A_{\mathrm{gr}})$:
+\begin{itemize}[nosep]
+\item In a parity chain of $Z$, any connected selection of $j \ge 1$ edges containing $c$ full loose $\ell$-cycles has incidence-graph cycle rank $c$, hence spans $v = j(r - 1) + 1 - c$ vertices. If it meets at most one endpoint of $\{u, w\}$, then $u_{\mathrm{free}} \ge j(r - 1) - c$ and $c \le j/\ell$ give $j/u_{\mathrm{free}} \le \kappa$. If it meets both $u$ and $w$, then $u_{\mathrm{free}} = j(r - 1) - 1 - c$; when $c = 0$ we have $j \ge t \ge \ell/2$ so $1 \le 2j/\ell$, and when $c \ge 1$ we have $j \ge c\ell$ so $1 + c \le 2c \le 2j/\ell$, giving $j/u_{\mathrm{free}} \le \kappa$ again. For the ordinary test ($j \ge 2$), $v - r = (j - 1)(r - 1) - c$ and $c \le j/\ell \le 2(j - 1)/\ell$ give $(j - 1)/(v - r) \le \kappa$.
+\item Each $N_f$ has $\ell - 1$ edges with $2$ old endpoints; only selecting all $\ell - 1$ edges loses a free vertex relative to $j(r - 1)$, and $\frac{2(\ell - 1)}{\ell} \ge 1$ gives $\frac{\ell - 1}{(\ell - 1)(r - 1) - 1} \le \kappa$, while the ordinary bound is $\frac{1}{r - 1} < \kappa$.
+\item $\mathrm{Exp}_r(A_{\mathrm{gr}})$ passes both tests at $D'$ with $D' \to \kappa$ as $\delta \to 0$.
+\end{itemize}
+By Remark~\ref{rem:concat}, letting $\delta \to 0$ proves $\dabsr{r}(C_\ell^{(r),\mathrm{loose}}) \le \kappa$.
+\end{proof}
+
+\section{Complete Bipartite Graphs and the Diamond \texorpdfstring{$K_4^-$}{K4-}}\label{sec:bipartite-diamond}
+
+This section proves all four parts of Theorem~\ref{thm:main-bipartite}.
+
+\subsection{Exact Threshold \texorpdfstring{$\dabs(K_{2,t}) = 2$}{d\_abs(K\_\{2,t\}) = 2} and Upper Bound \texorpdfstring{$\dabs(K_{s,t}) \le s$}{d\_abs(K\_\{s,t\}) <= s}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-bipartite}(1)]
+\emph{Lower bound $\dabs(K_{2,t}) \ge 2$ (endpoint inadmissible) for all $t \ge 2$.}
+Take the cycle leave $L = C_m$ of length $m := 4t$ ($K_{2,t}$-divisible and $K_{2,t}$-free). Write $\calB^+$ for the $K_{2,t}$-decomposition of $A \cup L$ and $\calB^-$ for that of $A$. Split every block into its $t$ length-$2$ paths joining its unordered hub pair $h$ (at $t = 2$, choose one side of each $C_4$ as hubs).
+
+For each hub pair $h$, cancel identical length-$2$ paths across signs (deleting both edges; neither edge can lie in $L$), then pair off as many remaining opposite-sign paths on $h$ as possible into \emph{mixed groups} ($4$-cycles). The remaining paths on $h$ all have the same sign and number a multiple of $t$; group them arbitrarily into lots of $t$ called \emph{pure groups}. No hub pair appears in pure groups of opposite signs.
+
+Form an auxiliary graph on path occurrences joining paths across shared absorber edges (one $+$, one $-$) and joining the two paths of each mixed group; call a path \emph{pinned} if it contains an edge of $L$. Discard every auxiliary component containing neither a pinned path nor a pure path, then retain only the connected component of the underlying edge graph containing $L$ (retaining every group whole). Write $e, u, P, M'$ for surviving absorber edges, nonroots, pure groups, and mixed groups; counting edge occurrences gives $tP + 2M' = e + \frac{m}{2}$.
+
+For each group $G$ of $s \in \{2, t\}$ paths, let $V_G \subset \F_2^s$ be the $(s - 1)$-dimensional subspace of even-sum vectors, and define $\Phi : \bigoplus_G V_G \to \F_2^{E_{\mathrm{act}}}$ (domain dimension $(t - 1)P + M'$) by sending each path to its $2$-edge indicator. The image lies in the binary cycle space of the active connected graph (dimension $e - u + 1$). A vector lies in $\ker\Phi$ if and only if its coordinates are constant on each auxiliary component, vanish on pinned components, and satisfy the $P$ pure-group even-sum equations.
+
+Every unpinned surviving auxiliary component contains \emph{at least $4$ pure paths}: each edge in it appears once per sign, mixed groups add one of each sign, $0$-pure components were discarded, and $2$ pure paths (one $+$, one $-$) would force equal binary boundaries (same hub pair), impossible across signs.
+\begin{itemize}[nosep]
+\item At $t = 2$: taking original $C_4$ blocks as groups before cancellation gives $\dim\ker\Phi = 0$, so $\dim\operatorname{im}\Phi = P = \frac{e}{2} + \frac{m}{4}$.
+\item At $t \ge 4$: at most $tP/4$ unpinned components exist, so $\dim\ker\Phi \le \frac{t}{4}P \le \bigl(\frac{t}{2} - 1\bigr)P$.
+\item At $t = 3$: form the binary matrix of the $P$ pure-group equations (rows, each having $3$ path slots before mod-$2$ reduction) on the unpinned components (columns). Any column reducing to zero mod $2$ consumes $\ge 4$ slots in pairs on $\ge 2$ rows, and no $3$-slot row serves two zero columns. Let $z$ count zero columns and mark the $h \ge 2z$ rows they touch; each marked row has $\le 1$ remaining slot, forcing any other column touching a marked row to vanish in $\ker\Phi$. Deleting forced columns and setting aside the $z$ zero columns leaves $k$ nonzero columns, each using $\ge 4$ slots on the $P - h$ unmarked rows, so $4k \le 3(P - h)$. Because each row meets at most $3$ columns (mod-$2$ cancellation only lowers this), a row-space basis meets all $k$ nonzero columns, giving rank $\ge k/3$. Hence
+\[
+\dim\ker\Phi \;\le\; z + \frac{2}{3}k \;\le\; \frac{h}{2} + \frac{P - h}{2} \;=\; \frac{P}{2} \;=\; \Bigl(\frac{t}{2} - 1\Bigr)P.
+\]
+\end{itemize}
+In all cases $t \ge 2$, $\frac{e}{2} + \frac{m}{4} \le \dim\operatorname{im}\Phi \le e - u + 1$, yielding $e \ge 2u + \frac{m}{2} - 2 = 2u + 2t - 2 > 2u$ ($u > 0$ by root independence and $K_{2,t}$-freeness). Thus $\dabs(K_{2,t}) \ge 2$ and no finite absorber attains $2$ on $C_{4t}$. The matching upper bound $\dabs(K_{2,t}) \le 2$ is the $s = 2$ case of part~(2) proved next (and also admits an explicit Euler-tour transformer).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-bipartite}(2)]
+Fix integers $t \ge s \ge 2$ and $\varepsilon > 0$. The lower bound $m_2(K_{s,t}) = \frac{st - 1}{s + t - 2}$ holds by copy containment. For the upper bound $\dabs(K_{s,t}) \le s$, we build a Ryser-switching star-move tube.
+
+\smallskip
+\noindent\textbf{The star move.}
+Given a centre $x$ adjacent to an $s$-set $H$ of leaves, introduce $t - 1$ fresh private centres joined to $H$ and a new centre $x'$ joined to $H$. Both $\{x\} \cup \text{private}$ and $\{x'\} \cup \text{private}$ form $K_{s,t}$ with $H$, exchanging the star at $x$ for the star at $x'$ while every private centre has degree $s$.
+
+\smallskip
+\noindent\textbf{Independent rooted $s$-degenerate padding at both ends.}
+Let $L$ be any nonempty $K_{s,t}$-divisible graph (so $st \mid e(L)$ and $\gcd(s, t) \mid \deg_L(u)$ for every $u \in V(L)$). Fix a fresh vertex $w_0$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item \emph{Degree alignment mod $s$:} Take $K_{s, st}$ (decomposable into $s$ copies of $K_{s,t}$) and split one hub into $u$ (receiving the $t$ edges of one copy) and $w_0$ (receiving the remaining $(s - 1)t$ edges). Ordering $w_0$ and the other $s - 1$ hubs first, then the large side (each vertex seeing $s$ earlier vertices), this gadget is rooted $s$-degenerate, adds $t$ to $\deg(u)$, and leaves all other degrees $\equiv 0 \pmod s$. Since $\gcd(s, t) \mid \deg_L(u)$, repeating at each $u \in V(L)$ makes every degree divisible by $s$ (the degree sum forces $s \mid \deg(w_0)$ automatically). Orient all edges of the resulting graph arbitrarily.
+\item \emph{Out-degree alignment mod $s$:} Take a fresh $K_{s, st}$ placing $u$ and $w_0$ on the large side, and initially orient every edge from the large side toward the $s$ hubs. For a desired shift $k \in \{0, \dots, s - 1\}$, flip the edges from $u$ to $k$ hubs, from $w_0$ to the other $s - k$ hubs, and all $s$ edges at $s - 1$ further large-side vertices (available since $st \ge s + 1$). Now every hub has out-degree $s$, every other large-side vertex has out-degree $0$ or $s$, and only $u$ ($-k$) and $w_0$ ($+k$) change out-degree mod $s$. Ordering the $s$ hubs first (each with $2$ edges to $\{u, w_0\}$) and then the remaining large-side vertices gives rooted $s$-degeneracy. Repeating at every vertex aligns all in-degrees and out-degrees to multiples of $s$ (the edge-count sum forces $w_0$ automatically).
+\end{enumerate}
+Every padding gadget uses $s$ copies of $K_{s,t}$ ($s^2t$ edges). Call the padded input $L \cup Z$. \emph{Independently} start from $e(L)/(st)$ disjoint copies of $K_{s,t}$ and perform the same padding procedure to obtain a $K_{s,t}$-decomposable oriented graph $Y$ whose in-degrees and out-degrees are all multiples of $s$. Because $e(L \cup Z) \equiv e(Y) \equiv e(L) \pmod{s^2t}$, add disjoint oriented copies of $K_{s, st}$ (all edges oriented from the large side to the hubs) to the smaller side until $e(L \cup Z) = e(Y)$. Finally, add one extra oriented $K_{s, st}$ to \emph{both} sides, splitting its hub incidences according to the same groups of $s$ large-side vertices; this supplies $t$ isolated $K_{s,s}$ pattern components, one reserved as a \emph{spare component}. Every preliminary layer satisfies both rooted and ordinary $2$-density bounds at $s$ (in the stated vertex orders, the first two selected vertices span at most one edge and every subsequent vertex adds at most $s$ edges).
+
+\smallskip
+\noindent\textbf{Ryser switching via $3$-switch detours.}
+Splitting each vertex of $L \cup Z$ (resp.\ $Y$) into pure out-stars and pure in-stars of size $s$ expresses $L \cup Z$ (resp.\ $Y$) as an edge-bijective image of a simple $s$-regular bipartite pattern graph $B_0$ (resp.\ $B_1$) on equal-sized parts. Excluding the spare $K_{s,s}$, $B_0$ and $B_1$ have identical $s$-regular degree sequences, so by Ryser's switching theorem~\cite[Theorem~3.1]{Ryser1957} one transforms $B_0$ to $B_1$ via a finite sequence of elementary switches $(xa, yb) \to (xb, ya)$ ($a \in N(x) \setminus N(y)$, $b \in N(y) \setminus N(x)$). To ensure every switch merges two rows with \emph{disjoint} neighbourhoods, if $N(x) \cap N(y) \neq \emptyset$ route the switch through a spare row $z$ (with neighbour $c$ in the spare component) via three disjoint switches:
+\[
+(xa, zc) \to (xc, za),
+\qquad
+(za, yb) \to (zb, ya),
+\qquad
+(zb, xc) \to (zc, xb).
+\]
+In the first step $N(x) \cap N(z) = \emptyset$; in the second the only imported neighbour of $z$ is $a \notin N(y)$; in the third the only possible collisions are $b \notin N(x)$ and $c \notin N(z)$, and the spare component is restored at the end.
+
+Execute the sequence on alternating fresh layers $V_1, V_2, \dots$: moving one side off $L \cup Z$ first (each star has $s$ distinct leaves by simplicity of $L \cup Z$), then the other side, alternating plain star moves with widely spaced switch steps (where two disjoint-neighbourhood rows move onto a single merged fresh centre of degree $2s$, the column layer moves once so no column sees that centre twice, and the $2s$ distinct edges re-split into the two switched rows on separate fresh centres), and finishing by moving onto $Y$ in reverse order (adjusting parity with plain layers). With $L$, take the old star of every move and decompose $Y$; without $L$, take the new stars and decompose $Z$.
+
+\smallskip
+\noindent\textbf{Fractional charge allocation and ordinary test with $\gamma := \varepsilon/2$.}
+Place $Z$ and $Y$ first, then the core tube (omitting private move centres), and finally all private centres last (each of degree $s$). In the core tube, orient every edge toward its later fresh class (orienting edges to $Y$ into the last fresh class). Every ordinary vertex receives in-degree $s$, while merged vertices and vertices of the last fresh class receive in-degree $2s$. Choose the spacing $K$ of plain layers between any two exceptional classes (and from $L \cup Z$) to satisfy
+\[
+K \;>\; \max\Bigl\{\Bigl\lceil \frac{s}{\gamma} \Bigr\rceil + 1,\; 2 + \frac{2(s + \gamma)}{\gamma}\Bigr\},
+\qquad
+\gamma \;:=\; \frac{\varepsilon}{2}.
+\]
+To certify rooted rate $s + \gamma$, pass the excess $s$ at each exceptional vertex backward equally over its actual preceding edges ($2s$ edges at a merged vertex, $s$ at a final-class vertex, so at most $1$ unit per edge). At each plain layer moving left, a vertex receives at most $s$ times the preceding edge transfer and absorbs $\gamma$ of allowed excess, reducing the maximum per-edge transfer by at least $\gamma/s$ per layer; after $\lceil s/\gamma \rceil + 1 < K$ plain layers the transfer reaches $0$, before hitting any root or other exceptional class. Thus the core tube satisfies $e(W) \le (s + \gamma)|W \setminus (V(L \cup Z) \cup V(Y))|$.
+
+For the ordinary test at $s + 2\gamma = s + \varepsilon$, it suffices to check connected subgraphs $H$ (each nontrivial component saves at least $2s - 1$ at rate $s$, or the corresponding slack at $s + \varepsilon$). If $H$ contains $\ge 2$ vertices of $V(L \cup Z) \cup V(Y)$, the rooted bound at $s + \gamma$ suffices immediately. If $v(H) \ge K > 2 + \frac{2(s + \gamma)}{\gamma}$, then $e(H) \le (s + \gamma)v(H)$ already implies $e(H) - 1 \le (s + 2\gamma)(v(H) - 2)$. Otherwise $v(H) < K$, so $H$ meets at most one exceptional class or end: start at that class if present (otherwise the first occupied class), which is independent, and order outward to both sides. Every later vertex sees at most $s$ earlier neighbours (and if the starting class has $1$ vertex, the second vertex sees at most $1$ earlier neighbour), giving $e(H) - 1 \le s(v(H) - 2)$. Remark~\ref{rem:concat} finishes $m_2(A, V(L)) \le s + \varepsilon$; letting $\varepsilon \to 0$ proves $\dabs(K_{s,t}) \le s$.
+\end{proof}
+
+\subsection{Refuting \texorpdfstring{$\dabs(K_{s,s}) = s$}{d\_abs(K\_\{s,s\}) = s} for All \texorpdfstring{$s \ge 3$}{s >= 3} and Bounding \texorpdfstring{$K_4^-$}{K4-}}
+
+\begin{remark}[Sparse $K_{s,t}$-Trades Undercutting Slope $s$]\label{rem:kss-trade-slope}
+Before proving $\dabs(K_{s,s}) < s$, note that closed $K_{s,t}$-trades already have slope strictly below $s$ for every $s \ge 3$: join two centres $y, y'$ to $sj$ leaves, take two partitions of the leaves into $s$-sets whose union is connected, attach $t - 1$ private vertices to each $s$-set $H$, and swap $y \leftrightarrow y'$ across the two partitions. This yields a simple edge-connected closed $K_{s,t}$-trade with $v = (s + 2t - 2)j + 2$ and $e = 2stj$ (slope $\to \frac{2st}{s + 2t - 2} < s$, e.g.\ $\frac{18}{7}$ for $K_{3,3}$). By itself, however, this trade does not beat density $s$ as a booster, because rooting at one block still leaves the new centre with rooted density $s$; the true absorber bound requires a genuinely sparser hereditary trade.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-bipartite}(3)]
+Fix $s \ge 3$.
+
+\smallskip
+\noindent\textbf{Upper bound $\dabs(K_{s,s}) < s$ and certified finite bounds.}
+Construct a simple closed $K_{s,s}$-trade $T$ with distinguished opposite port blocks $P \in \calT_1$ ($+$) and $P' \in \calT_2$ ($-$) sharing a single edge $t := u_0v_0$ ($u_0$ left, $v_0$ right), and otherwise vertex-disjoint. At depth~$1$, on every edge $f \neq t$ of $P$ (resp.\ $P'$) attach a fresh opposite-sign $K_{s,s}$ meeting $P$ (resp.\ $P'$) solely in $f$ ($2s - 2$ fresh vertices per attachment). At depth~$2$, repeat once more on every still-exposed frontier edge of the attached copies, reversing signs again. Pair the two trees by the canonical part-preserving bijection $\phi$ fixing $u_0, v_0$. Let $X = \{ab\}$ be the resulting frontier edges on $P$'s tree (carrying sign $\sigma$) and $X' = \{\phi(a)\phi(b)\}$ on $P'$'s tree (sign $-\sigma$), and define the mixed intermediate frontier $M := \{a\phi(b) : ab \in X\}$. Perform two star moves $X \to M \to X'$:
+\begin{enumerate}[label=(\roman*),nosep]
+\item Move every \emph{non-fixed} right vertex $b \neq v_0$ of $X$ to $\phi(b)$ (skipping the fixed centre $v_0$, where $a\phi(v_0) = av_0$ already lies in $X$). Specifically, the $s - 1$ newest right vertices of each last attachment share the same $s$ leaves and move simultaneously using \emph{one} shared private centre; each moving older right vertex has frontier degree $s(s - 1)$ at depth~$1$ (multiplied by $s - 1$ per further expansion) and partitions its frontier neighbours into groups of $s$, using $s - 1$ private centres per group.
+\item Symmetrically, move every \emph{non-fixed} left vertex $a \neq u_0$ of $M$ to $\phi(a)$ (skipping the fixed centre $u_0$, where $u_0\phi(b)$ already lies in $X'$).
+\end{enumerate}
+Every non-fixed mixed edge $a\phi(b)$ joins nonshared endpoints from different trees, is injectively indexed, and is absent from both trees; every move pair uses private centres distinct from all others. Thus $T = (\calT_1, \calT_2)$ is a simple closed $K_{s,s}$-trade with both port blocks $P, P'$ induced.
+
+We prove that at depth~$1$ the rooted density relative to $P$ (and symmetrically $P'$) is \emph{strictly less than $s$} on every nonempty free set $S \subseteq V(T) \setminus P$. For each non-$t$ edge $f = ab$ of $P$, write $x, w$ for its $s - 1$ new left/right vertices on $P$'s side, $x', w'$ on $P'$'s side, and $a' = \phi(a), b' = \phi(b)$. Delete $E(P)$ and allocate every remaining edge as follows:
+\begin{itemize}[nosep]
+\item Give every private edge entirely to its private centre (load $s$).
+\item Give $aw, xw$ to $w$ and $x'b', x'w'$ to $x'$ (load $s$ each).
+\item Give $xb, xb'$ to $x$, and $aw', a'w'$ to $w'$ (counting coincident pairs once when $b = v_0$ or $a = u_0$), and split each edge $xw'$ equally ($\frac{1}{2}$ each). Each $x$ and $w'$ gets total load at most $\frac{s + 3}{2} \le s$ (strictly less if $s > 3$, or if the corresponding endpoint is fixed).
+\item In $P' - t$, direct edges from $\{u_0, v_0\}$ into the other endpoint and split the remaining edges equally; each new vertex of $P' \setminus \{u_0, v_0\}$ receives $1 + \frac{s - 1}{2} = \frac{s + 1}{2} < s$.
+\end{itemize}
+This yields $e_{\mathrm{new}}(S) \le s|S|$. Equality on a nonempty $S$ would require every vertex of $S$ to have full load $s$ and to include every free source of positive charge to it. For $w, x'$ this forces some $x$ or $w'$ into $S$; every private vertex also has a free source among the newest vertices ($x$ or $w'$). For $s > 3$, $x$ and $w'$ have load $< s$, impossible; at $s = 3$, any $x$ or $w'$ either loses $1$ at a fixed endpoint or forces a nonshared $b'$ or $a' \in P' \setminus \{u_0, v_0\}$ of load $2 < 3$, again impossible! Exchanging the two trees \emph{and} left with right yields the identical strict bound $< s$ rooted at $P'$.
+
+For the ordinary test $e(H) - 1 < s(v(H) - 2)$ ($v(H) \ge 3$): if $H$ has $k \ge 2$ vertices in $P$ (or in $P'$), its edges inside that port satisfy $e_0 - 1 \le s(k - 2)$ (strict for $k \ge 3$, since $ij - 1 = (i - 1)j + (j - 1)$ on $i, j \ge 1$), and the strict rooted bound applies to any vertices outside that port (at $k = 2$, $v(H) \ge 3$ ensures outside vertices exist). Otherwise $H$ meets each of $P, P'$ in at most one vertex. Peel private vertices, then $w, x'$ (each of current degree $\le s$). Each remaining $x$ sees at most $s - 1$ vertices $w'$ plus the selected members of $\{b, b'\}$. If no attachment has both $b$ and $b'$ selected, peel all $x$ (degree $\le s$), leaving $w'$ at degree $\le 2$; if some attachment has both $b, b'$ selected, that exhausts the $1$-vertex allowance in both $P$ and $P'$, so no left endpoint $a, a'$ is selected, allowing us to peel all $w'$ (degree $\le s - 1$) and then all $x$ (degree $\le 2$). \emph{Stop peeling at $3$ vertices}, where simplicity gives $e - 1 \le 2 < s$; adding peeled vertices back preserves strictness throughout.
+
+Since $T$ is finite, its maximum rooted and ordinary density $D_s$ is strictly less than $s$. To build an absorber for any $K_{s,s}$-divisible $L$, start from a finite initial absorber $A_0$ via~\cite[Lemma~8.8]{BKLO2016} (which applies to every regular graph), replace every edge of $A_0 \cup L$ by a fresh $K_{s,s}$ anti-edge (which has rooted and ordinary density $\frac{s + 1}{2} < s$, since adding $i, j \in [0, s - 1]$ vertices adds $ij + i + j \le \frac{s + 1}{2}(i + j)$ edges), and for each indexed block of $\calB^+ \sqcup \calB^-$ build a local absorber for the union of its anti-edges by flipping each central edge via a length-$m$ chain of copies of $T$ sharing that edge. On a length-$m$ chain, rooted density is at most $D_s + \frac{\delta}{m - 1}$ ($\delta := \max(0, D_s(2s - 2) - (s^2 - 1))$), while for the ordinary test the chain edges form a subgraph of a \emph{linear union of full copies of $T$} adjoined along induced ports, so Remark~\ref{rem:concat} gives the ordinary bound $D_s$ directly! Letting $m \to \infty$ gives $\dabs(K_{s,s}) \le D_s < s$. Exact max-flow optimization on both ports and across all single-edge ordinary anchors (verified by our companion script) certifies $D_3 \le \frac{38}{13}$ at depth~$1$ ($v = 106, e = 297$), $D_3 \le \frac{318}{109}$ at depth~$2$ ($v = 874, e = 2529$), $D_4 \le \frac{53}{14}$ at depth~$1$ ($v = 278, e = 1024$), and $D_5 \le \frac{227}{49}$ at depth~$1$ ($v = 578, e = 2625$).
+
+\smallskip
+\noindent\textbf{Lower bound $\dabs(K_{s,s}) \ge \frac{2s^2}{3s - 1}$ for all $s \ge 3$.}
+Construct an $s$-regular graph of girth $> 2s$ self-containedly: on the finite ball of reduced words of length $\le 2s$ in $s$ involutory letters, let each letter swap adjacent words joined by that letter and fix unmatched boundary words; these $s$ involutions generate a finite permutation group in which no nonempty reduced word of length $\le 2s$ acts as the identity (checked on the empty word), so its Cayley graph is $s$-regular of girth $> 2s$. Take enough disjoint copies for $s^2 \mid e(L)$ to form a $K_{s,s}$-divisible, $K_{s,s}$-free leave $L$.
+
+Cancel common blocks from any $K_{s,s}$-absorber $A$ for $L$, and take a connected component $H \cup L'$ of the active block-edge graph with $e(L') > 0$. Every active nonroot $z \in U$ has the same incident absorber edges on both sides and degree $\deg(z)$ a positive multiple of $s$; call $z$ \emph{light} if $\deg(z) = s$. Assign each active block $B$ weight $w_B := \sum_{z \in B \cap U} \frac{s}{\deg(z)}$, so $\sum_B w_B = 2|U|$. Two light vertices cannot be adjacent (they would force the identical block $N(y) \times N(x)$ on both sides, already cancelled), so every block containing a light vertex has a unique opposite side $H_0$ of size $s$. Group all blocks with side $H_0$ and at least one opposite light into a \emph{cluster} with $m_1, m_2 \ge 1$ blocks on the two sides ($\mu := m_1 + m_2$), opposite unions $X_1, X_2$ ($|X_i| = sm_i$ by edge simplicity), and $\lambda$ distinct light vertices ($\lambda \le |X_1 \cap X_2|$). Every nonroot in $H_0$ has degree $D \ge |X_1 \cup X_2|$: if $m_1 = m_2 = m$, then $X_1 \neq X_2$ (else $H_0 \times X_1$ would be a closed component with no leave), forcing $\lambda \le sm - 1$ and (by $s \mid D$) $D \ge s(m + 1)$; if $m_1 \neq m_2$, then $\lambda \le s\min(m_1, m_2)$ and $D \ge s\max(m_1, m_2)$.
+
+Let $\rho := |H_0 \cap V(L)|$, let $\kappa$ count opposite root incidences across the cluster, and let $J$ count leave edges in the cluster (all in family~$1$). By girth $> 2s$, leave edges inside any block on $\le 2s$ vertices form a forest, giving at most $q + (\rho - 1)_+$ leave edges in a block with $q$ opposite roots, so $J \le \kappa + (\rho - 1)_+ m_1$. Set $w^* := \frac{3s - 1}{2}$ and $\eta := \frac{w^*}{s^2} \le \frac{1}{2}$. The cluster weight is at most $2\lambda + \frac{s\mu - \kappa - 2\lambda}{2} + \frac{(s - \rho)s\mu}{D}$; cancelling $(\frac{1}{2} - \eta)\kappa \ge 0$, the target bound $\le w^*\mu - \eta J$ reduces to
+\[
+\lambda + \frac{(s - \rho)s\mu}{D} + \eta(\rho - 1)_+ m_1 \;\le\; \Bigl(s - \frac{1}{2}\Bigr)\mu.
+\]
+We check all four regimes (right minus left):
+\begin{itemize}[nosep]
+\item $\rho = 0, m_1 = m_2 = m$: slack $\ge (m - 1)\bigl(\frac{sm}{m + 1} - 1\bigr) \ge 0$.
+\item $\rho = 0, \max(m_1, m_2) = m \ge 2 > \min$: linear and decreasing in the smaller count (slope $-\frac{1}{2} - \frac{s}{m}$), so minimized at $m - 1$, where slack $\ge \frac{s(m - 1)^2}{m} - \frac{2m - 1}{2} \ge \frac{(m - 2)(4m - 3)}{2m} \ge 0$.
+\item $\rho \ge 1, \mu \ge 4$: using $\lambda \le \frac{s\mu}{2}$, $D \ge \frac{s\mu}{2}$, and $m_1 \le \mu$ gives slack $\ge \frac{(s - 1)\mu}{2} - 2(s - \rho) - \eta(\rho - 1)\mu$, linear in $\rho$ and nonnegative at $\rho = 1$ ($\frac{s - 1}{2}(\mu - 4) \ge 0$) and $\rho = s$ ($(s - 1)\mu(\frac{1}{2} - \eta) \ge 0$).
+\item $\rho \ge 1, \mu \in \{2, 3\}$: direct check gives slack $\ge \rho - \eta(\rho - 1) > 0$ ($\mu = 2$) and $\ge \frac{s - 3}{2} + \frac{3\rho}{2} - 2\eta(\rho - 1) > 0$ ($\mu = 3$).
+\end{itemize}
+Every light-free block with $j \ge 1$ leave edges has at least $j + 1$ roots (by the forest bound), so its weight is at most $s - \frac{j + 1}{2} \le w^* - \eta j$ (and $\le s < w^*$ at $j = 0$). Summing over all $(2e(H) + e(L'))/s^2$ blocks charges each edge of $L'$ once and gives $2|U| \le w^*\frac{2e(H) + e(L')}{s^2} - \eta e(L') = 2\eta e(H)$, whence $\frac{e(H)}{|U|} \ge \frac{1}{\eta} = \frac{2s^2}{3s - 1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-bipartite}(4)]
+A $5$-edge matching forces a diamond $K_4^-$, giving $\dabs(K_4^-) \ge m_2(K_4^-) = 2$. For $\dabs(K_4^-) \le 3$, use the \emph{path-exchange move}: given a $2$-path $a\text{--}y\text{--}b$ and a fresh vertex $y'$ joined to $a, b$, adding the \emph{spine edge} $ab$ and one private tip joined to $a, b$ forms two diamonds sharing spine $ab$, switching $a\text{--}y\text{--}b$ to $a\text{--}y'\text{--}b$.
+
+Let $L$ be any nonempty $K_4^-$-divisible graph ($5 \mid e(L)$). Ignore isolated vertices of $L$, and connect its edge components by fresh diamonds sharing only their two nonadjacent tips with older vertices (placing each new spine vertex with $2$, then $3$ earlier neighbours: rooted rate~$3$). Set $X_0 := L \cup Z$, and let $Y_0$ be a fresh connected chain of $e(X_0)/5$ diamonds sharing single tips (also rate~$3$). Since $ab$ plus a fresh $4$-cycle $apbq$ is a diamond, perform two successive $4$-cycle replacements on $X_0$ (resp.\ $Y_0$) to obtain $X_1, X_2$ (resp.\ $Y_1, Y_2$), retaining all edges of earlier stages. Now $X_2$ and $Y_2$ are connected, even, bipartite between old vertices (degree $\ge 4$, incident edges partitioned into replacement pairs) and new vertices (degree~$2$, partitioned into two singletons), with $e(X_2) = e(Y_2) = 16e(X_0) \ge 80$.
+
+By Kotzig's compatible Euler tour theorem~\cite[Theorem~1, p.~78]{Kotzig1968} (every connected even graph with local edge partitions whose class sizes are at most half the vertex degree has an Euler tour avoiding consecutive edges from the same class), $X_2$ and $Y_2$ each admit a compatible Euler tour. Read each tour as an alternating cyclic list of old and new positions: every new vertex occurs once, and every old position has two distinct new neighbours from different replacement pairs. Moving all old positions of $X_2$ first creates a simple spine cycle of length $e(X_2)/2 \ge 40$ on the new vertices of $X_2$ (no spine repeats, since repeated endpoints would share both old neighbours and force the same replaced edge of $X_1$, forbidden by compatibility). Do the same on $Y_2$, connect the two spine cycles by a long alternating tube of fresh position classes (each move creating one spine cycle on the unchanged side, finishing in reverse order so the last move lands onto the old side of $Y_2$), and append all private tips last. With $L$, pair $X_0 + X_1$ into diamonds, take old paths across moves (consuming $X_2$), and pair $Y_2 + Y_1$ plus native $Y_0$; without $L$, take native $Z$, pair $X_1 + X_2$, take new paths (consuming $Y_2$), and pair $Y_0 + Y_1$.
+
+For density ($D = 3 + \varepsilon$): place $Z$ and $Y_0$ (rate~$3$), then $X_1$ and $Y_1$ (rooted rate~$2$), then $X_2$ (resp.\ $Y_2$) \emph{together with its end spine cycle} at rate~$3$ (each new vertex has $2$ edges to old vertices plus $1$ cyclically incoming spine edge; for its ordinary test, $\ge 2$ old vertices follow by rooting, $1$ old and $h \ge 2$ new give $\le 2h \le 3(h - 1) + 1$, and $0$ old give $e \le h$ on the cycle). Root the remaining interior tube at both end new classes (omitting their already counted spine cycles): each interior vertex has $2$ edges to the previous class plus $1$ cyclically incoming spine edge (cost~$3$), and only the last fresh class has $2$ extra edges to the old side of $Y_2$. Spreading this excess $+2$ backward over the $2$ preceding edges per vertex with decay $\gamma/2$ ($\gamma := \varepsilon/2$) certifies rooted rate $3 + \gamma$ for tube length $K > \max(\lceil 4/\gamma \rceil + 1,\; 2 + \frac{2(3 + \gamma)}{\gamma})$. For the ordinary test on a small connected core of $< K$ vertices, start at its first occupied class: if that class has $h \ge 2$ vertices, its cycle edges satisfy $e \le h \le 3(h - 2) + 1$ (including $h = 2$ by simplicity), and every later class adds $\le 3$ per vertex; if it is a singleton and the next class has $q$ vertices, the two classes together have $\le 2q \le 3(q - 1) + 1$ edges ($q \ge 2$, and $\le 1$ at $q = 1$). Placing private tips last (degree~$2$) and applying Remark~\ref{rem:concat} yields $m_2(A, V(L)) \le 3 + \varepsilon$, proving $\dabs(K_4^-) \le 3$.
+\end{proof}
+
+\section{Hypergraph Clique Density, Trade Volume, and Finite Bounds}\label{sec:hyper-asymp}
+
+This section proves Theorem~\ref{thm:main-hyper}. Throughout, ``asymptotically exact'' means leading order as $q \to \infty$ with $r \ge 3$ fixed.
+
+\subsection{Point-Count Bound and Strength-\texorpdfstring{$t$}{t} Trade Volume}
+
+\begin{lemma}[Graph Trade Point Count and Short Proof of Gray--Ramsay]\label{lem:graph-point-count}
+Let $k \ge 3$, $d := k - 1$, and let $(\calT_1, \calT_2)$ be any nonempty simple closed $K_k$-trade on $v$ vertices with volume $B := |\calT_1| = |\calT_2|$. Then $B \ge 2(k - 1)$ and $v \ge F(k) := k^2 - k - k^{5/3}$.
+\end{lemma}
+
+\begin{proof}
+Every used vertex has replication $t_x \ge 2$ per sign. On any positive block $A$, same-sign linearity gives $\sum_{x \in A}(t_x - 1) \le B - 1$, so $\sum_{x \in A} t_x \le k + B - 1$. Summing over $A \in \calT_1$ and applying Cauchy--Schwarz gives $v \ge \frac{Bk^2}{k + B - 1}$. Let $h \in \{2, \dots, k - 1\}$ be the maximum intersection between opposite blocks $A, A'$. If $h = 2$, every vertex has $t_x \ge d$, giving $B \ge 1 + k(d - 1) \ge 2(k - 1)$. If $h \ge 3$, each $y \in A \setminus A'$ needs $t_y \ge h$ opposite blocks, giving $B \ge 1 + (k - h)(h - 1) + h = 2k - 2 + (h - 3)(k - 1 - h) \ge 2(k - 1)$.
+
+For $v$: at every $x \in A$, $t_x \ge d/(h - 1)$, so $kd/(h - 1) \le k + B$ and $h \ge kd/(k + B)$. Also $(k - h)h \le k + B$, and any $y \in A \setminus A'$ has $t_y \ge h$ blocks disjoint outside $y$, so $v \ge 1 + dh$. If $k + B \ge k^{4/3}$, Cauchy--Schwarz gives $v \ge k^2 - k^3/(k + B) \ge k^2 - k^{5/3} > F(k)$. Otherwise $d(k - h) \le (k + B)^2/k < k^{5/3}$, so $v \ge 1 + dk - d(k - h) > F(k)$.
+\end{proof}
+
+\begin{proposition}[Volume and Density Lower Bounds in Uniformity $r \ge 3$]\label{prop:hyper-lower}
+Define $B_2(k) := 2(k - 1)$ and, for $t \ge 3$ and $k > t$,
+\begin{equation}\label{eq:Bt-rec}
+B_t(k) \;:=\; \max\left\{1 + \frac{k(B_{t-1}(k - 1) - 1)}{t - 1},\; \frac{F(k - t + 2)\, B_{t-1}(k - 1)}{k}\right\}.
+\end{equation}
+Then $\nu_t(k) \ge B_t(k) = (2 - o_t(1))k^{t-1}$. Consequently, for $q > r \ge 3$, every nonempty simple closed $K_q^{(r)}$-trade satisfies $e/v \ge D_-$, and every $K_q^{(r)}$-absorber for the complete $r$-partite leave $L$ with part size $\operatorname{lcm}_{0 \le i < r}\binom{q - i}{r - i}$ satisfies $m(A, V(L)) > D_-$, where
+\[
+D_- \;:=\; \frac{1}{r}\binom{q - 1}{r - 1} B_{r - 1}(q - 1) \;=\; \Bigl(\frac{2}{r!} - o_r(1)\Bigr) q^{2r - 3}.
+\]
+\end{proposition}
+
+\begin{proof}
+Every used $i$-set ($i < t$) of a simple closed strength-$t$ trade has a nonempty simple closed strength-$(t - i)$ trade of block size $k - i$ as its link. At $t = 2$, Lemma~\ref{lem:graph-point-count} gives $\nu_2(k) \ge B_2(k)$. For $t \ge 3$, counting positive blocks meeting a fixed block $A$ (each in $\le t - 1$ points) gives the first term of~\eqref{eq:Bt-rec}, and linking a used $(t - 2)$-set gives $v \ge F(k - t + 2)$ by Lemma~\ref{lem:graph-point-count}, whence $kB = \sum_x t_x \ge F(k - t + 2)B_{t - 1}(k - 1)$ gives the second term. Summing vertex-link sizes gives $re \ge v\binom{q - 1}{r - 1}B_{r - 1}(q - 1)$ for closed trades, and $re(A_{\mathrm{act}}) > |U|\binom{q - 1}{r - 1}B_{r - 1}(q - 1)$ on the $K_q^{(r)}$-free complete $r$-partite leave (strict because some active edge meets a root).
+\end{proof}
+
+\subsection{Polynomial Suspensions and Sharpened \texorpdfstring{$K_5^{(3)}$}{K5(3)} Bounds \texorpdfstring{$[\frac{66}{5}, \frac{230}{13}]$}{[66/5, 230/13]}}
+
+\begin{construction}[Two-Apex $\F_P$-Polynomial Suspension Trade]\label{con:poly-suspension}
+Fix $q > r \ge 3$, set $k := q - 1$, and let $P \ge k$ be a prime power. Choose $k$ distinct coordinates $x_1, \dots, x_k \in \F_P$, take $k$ disjoint parts $V_1, \dots, V_k$ of size $P$ indexed by $\F_P$, and add two fresh apices $a, b$. Let $\calP$ consist of the $P^{r - 1}$ transversal $k$-tuples given by graphs of polynomials $f \in \F_P[X]$ of degree $< r - 1$, and set $\calN := \{f + X^{r - 1} : f \in \calP\}$. Define
+\[
+\calT_1 \;:=\; \{a \cup W : W \in \calP\} \;\cup\; \{b \cup W : W \in \calN\},
+\qquad
+\calT_2 \;:=\; \{b \cup W : W \in \calP\} \;\cup\; \{a \cup W : W \in \calN\}.
+\]
+\end{construction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-hyper}]
+In Construction~\ref{con:poly-suspension}, Lagrange interpolation over $\F_P$ implies that each of $\calP, \calN$ covers every transversal $(r - 1)$-set once, while distinct words across $\calP \cup \calN$ agree on at most $r - 1$ coordinates; hence $(\calT_1, \calT_2)$ is a simple closed $K_q^{(r)}$-trade on $v = kP + 2$ vertices with volume $2P^{r - 1}$ and $e = 2P^{r - 1}C$ edges, where $C := \binom{k + 1}{r}$. For any block $S \in \calT_1$ and any apex-containing $r$-edge $f \subset S$, the unique opposite block $S' \in \calT_2$ covering $f$ differs by a monic degree-$(r - 1)$ polynomial vanishing on the $r - 1$ base points of $f$, hence satisfies $S \cap S' = f$.
+
+\smallskip
+\noindent\textbf{Exact hereditary density $D_{\mathrm{sus}}$ for $k \ge \max(4, r)$.}
+For any vertex subset $W$ meeting the $k$ base parts in $s$ total vertices and using $j \in \{0, 1, 2\}$ apices, balancing the $k$ part sizes in the elementary symmetric sum shows that the number of selected transversal $(r - 1)$-sets is at most $\binom{k}{r - 1}(s/k)^{r - 1}$. Each extends to at most $2(k - r + 1)$ base-only edges (counted $r$ times) and $j$ apex edges, giving at most
+\[
+E(s, j) \;:=\; \Bigl(\frac{2(k - r + 1)}{r} + j\Bigr)\binom{k}{r - 1}\Bigl(\frac{s}{k}\Bigr)^{r - 1} \;\le\; 2C\Bigl(\frac{s}{k}\Bigr)^{r - 1}
+\]
+edges in the full shadow, with equality at $(s, j) = (kP, 2)$. Set $D' := D_{\mathrm{sus}}(q, r, P) = \frac{(2P^{r - 1} - 1)C}{kP - k + 1}$. Direct substitution gives $D'/C \ge 2P^{r - 2}/k \ge 2$ and $E(kP, 2) - E(kP, 1) = \binom{k}{r - 1}P^{r - 1} \ge D'$ (since $r(kP - k + 1) \ge 2(k + 1)$).
+\begin{itemize}[nosep]
+\item \emph{Rooted bound relative to $S$ (deleting $\binom{S}{r}$):} We verify $E(s, j) \le C + D'(s + j - k - 1)$ for $k \le s \le kP$, $j \in \{1, 2\}$. By convexity of $E(s, j)$ in $s$, it suffices to check endpoints: $s = kP$ holds for $j = 1, 2$ by the two estimates above; $(s, j) = (k, 2)$ uses $2C \le C + D'$; $(s, j) = (k, 1)$ is just $S$ itself; and $(s, j) = (k + 1, 1)$ holds because $E(k + 1, 1)/C \le 2e < 8 \le D'/C$ for $r \ge 4$ and $E(k + 1, 1)/C = (2k - 1)(k + 1)/k^2 < 3 \le 1 + D'/C$ for $r = 3$.
+\item \emph{Ordinary bound on the full shadow:} We verify $E(s, j) \le 1 + D'(s + j - r)$ for $s + j \ge r + 1$. By convexity in $s$, check $s = kP$ (implied by the rooted endpoint since $D' \ge C$, $k + 1 - r \ge 1$, and each omitted apex saves $\ge D'$) and $s = r + 1 - j$ (where $E \le 2eC \le D'$ for $r \ge 4$, and $E \le 2C \le D'$ for $r = 3, k \ge 4$).
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Orthogonalization and booster-to-absorber transfer.}
+Start with the booster $B_0 = E_T \setminus \binom{S}{r}$ rooted at $S$ (off-state $\calT_1 \setminus \{S\}$, on-state $\calT_2$). While some on-block $Q \in \calT_2$ covers two or more $r$-edges of $S$, choose $r + 1$ vertices of $Q \cap S$, pick an $r$-edge $f_0$ inside them, and attach a fresh copy of $B_0$ rooted at $Q$ with its distinguished edge mapped to $f_0$. Because new vertices are fresh, every new on-block $Q'$ satisfies $Q' \cap S \subseteq Q \cap S$, while the unique new on-block through $f_0$ meets $Q$ in exactly $f_0$, strictly increasing the count of on-blocks covering $S$-edges (up to $\binom{q}{r}$). Remark~\ref{rem:concat} preserves $m_r \le D'$, yielding an \emph{orthogonal booster} where every on-block covering $e \in \binom{S}{r}$ intersects $S$ in precisely $e$.
+
+Given any $K_q^{(r)}$-divisible leave $L$ on at most $k_0$ vertices, take a finite initial $K_q^{(r)}$-absorber $A_0$ with independent roots $V(L)$ from~\cite[Theorem~1.2]{DKP2024b} (cf.~\cite{GKLO2023,Keevash2026}), with decompositions $\calB^+$ (of $A_0 \cup L$) and $\calB^-$ (of $A_0$). Attach a private orthogonal booster to every indexed block of $\calB^+ \sqcup \calB^-$ (omitting all initial edges), and for each initial absorber edge $f \in E(A_0)$ join the two opposite on-blocks covering $f$ (which meet exactly in $f$) by a private length-$m$ hinge chain $H(f)$ from Lemma~\ref{lem:hinge-chain}(1)--(2). Switching boosters on/off accordingly produces a $K_q^{(r)}$-absorber $A$ with independent roots $V(L)$ and $m_r(A, V(L)) \le D' + \frac{2(r + 1)D'(q - r)}{m}$. Sending $m \to \infty$ gives $\dabsr{r}(K_q^{(r)}) \le D_{\mathrm{sus}}(q, r, P)$.
+
+Choosing $P$ to be the least prime $\ge k = q - 1$ ($P/q \to 1$) and combining with Proposition~\ref{prop:hyper-lower} proves (1) and (2). The general blockwise $3$-graph lower bound $\binom{k + 1}{3}\bigl(\frac{k}{2k - 2} + \frac{1}{(k - 1)^2}\bigr)^{-1}$ follows by charging each negative block $S$ by $\sum_{x \in S \setminus V(L)} \frac{1}{B_x}$ (for $k \ge 4$, $B_x \ge 2k - 2$, and whenever $S$ meets a positive block in $k$ vertices omitting $y$, $\lk(y)$ has no positive triple inside $S \setminus \{y\}$, forcing $B_y \ge (k - 1)^2$; otherwise $B_x \ge 9, 9, 11$ at $k = 4, 5, 6$ and $B_x \ge 2k$ at $k \ge 7$).
+
+\smallskip
+\noindent\textbf{Sharpened $K_5^{(3)}$ upper bound $\frac{230}{13}$.}
+Set $V := \F_2^2$ and form the $16$-point base $V \times V$. Let $\calP$ consist of the $12$ lines of constant first coordinate, constant second coordinate, or constant coordinate sum ($4$ lines of each type), and let $\calN$ consist of the $12$ cosets of $\{0, a\} \times \{0, a\}$ as $a$ ranges over the three nonzero elements of $V$. Two distinct base points are covered precisely when their difference is $(a, 0)$, $(0, a)$, or $(a, a)$ ($a \neq 0$), once each in $\calP$ and $\calN$, while every line and coset share at most $2$ points (and every covered pair determines a unique line and coset meeting in exactly that pair, with all $24$ base blocks pairwise triple-disjoint). Suspend with two fresh apices $u, v$:
+\[
+\calT_1 \;:=\; \{u \cup W : W \in \calP\} \;\cup\; \{v \cup W : W \in \calN\},
+\qquad
+\calT_2 \;:=\; \{u \cup W : W \in \calN\} \;\cup\; \{v \cup W : W \in \calP\}.
+\]
+This gives a ridge-connected simple closed $K_5^{(3)}$-trade on $v = 18$ vertices with $24$ blocks per side and $e = 240$ triples, in which $144$ opposite block pairs intersect in exactly $3$ points (an apex plus a covered pair). Exact subset zeta transformation over all $2^{18}$ vertex subsets (verified in Section~\ref{sec:verification}) certifies that the full shadow has ordinary maximum $\frac{239}{15} < \frac{230}{13}$ and that at \emph{every} one of the $48$ blocks $S$, deleting $\binom{S}{3}$ leaves rooted maximum exactly $\frac{240 - 10}{18 - 5} = \frac{230}{13}$ (attained on the full $18$-vertex set). Running the identical orthogonal-booster and hinge-chain transfer above proves $\dabsr{3}(K_5^{(3)}) \le \frac{230}{13}$.
+
+\smallskip
+\noindent\textbf{Sharpened $K_5^{(3)}$ lower bound $\frac{66}{5}$ and inadmissibility.}
+Take the complete tripartite $K_5^{(3)}$-divisible leave $L$ of Proposition~\ref{prop:hyper-lower}, cancel common blocks, and charge each negative block $S$ by $\sum_{x \in S \setminus V(L)} \frac{1}{B_x}$, where $B_x$ is the volume (per sign) of the simple closed $K_4$-trade $\lk(x)$. In any simple closed $K_4$-trade: every point has replication $\ge 2$; a negative $4$-block $Q$ with no opposite $3$-intersection forces replication $\ge 3$ at all $4$ points and hence volume $\ge 1 + 4(3 - 1) = 9$; otherwise its minimum volume is $6$, and at volume~$6$ every negative block has exactly one point of replication~$3$ (the point omitted by its matching positive triple) and three points of replication~$2$.
+
+Now fix a negative $5$-block $S$. If no positive block meets $S$ in $4$ points, every nonroot $x \in S$ has $B_x \ge 9$, giving charge $\le \frac{5}{9} < \frac{25}{33}$. Otherwise write $S = Q \cup \{y\}$ where $Q$ lies in a positive block. If $y \in V(L)$, charge is $\le \frac{4}{6} < \frac{25}{33}$. Otherwise $y$ is a nonroot with $B_y \ge 9$ (no positive block in $\lk(y)$ contains a triple of $Q$); unless all $4$ vertices of $Q$ are nonroots with $B_x = 6$, the charge is at most $\frac{3}{6} + \frac{1}{7} + \frac{1}{9} = \frac{95}{126} < \frac{25}{33}$. In the remaining case, we claim $B_y \ge 11$. For every $x \in Q$, $B_x = 6$ forces $y$ to have replication~$3$ in $\lk(x)$, so in \emph{every} negative block through $xy$ the remaining three points complete with $x$ to a positive $4$-set omitting $y$; hence in $\lk(y)$, every negative block meeting $Q$ has no $3$-point intersection with any positive block, so every vertex in any such block has replication $\ge 3$ in $\lk(y)$. Suppose for contradiction that $B_y \le 10$. The $4$ vertices of $Q$ each have replication~$3$ in $\lk(y)$, forcing $8$ other negative blocks meeting $Q$ once and at most $1$ negative block disjoint from $Q$, while the $6$ pairs of $Q$ use $6$ distinct positive blocks meeting $Q$ twice (exhausting all $12$ positive incidences with $Q$). Each exterior vertex $z \notin Q$ of $\lk(y)$ has an even number $a_z \in \{2, 4\}$ of neighbours in $Q$ (equal to its incidences in the $8$ negative blocks meeting $Q$). Every $z$ with $a_z = 2$ has replication $\ge 3$ and must therefore lie in the single optional negative block disjoint from $Q$, so at most $4$ exterior points have $a_z = 2$. Since $\sum a_z = 24$, there are at most $8$ exterior points ($12$ points total in $\lk(y)$) and at least one has $a_z = 4$ (replication $\ge 4$ in $\lk(y)$), requiring $4 \cdot 3 = 12$ distinct neighbours among at most $11$ other vertices, a contradiction! Thus $B_y \ge 11$, and every negative block has charge at most $\frac{4}{6} + \frac{1}{11} = \frac{25}{33}$.
+
+Moreover, the inequality is strict on every finite absorber for $L$: take any positive block $P$ covering a leave edge $f \in E(L)$; since $L$ is $K_5^{(3)}$-free, $P$ contains a nonroot $x$, and for two vertices $f_1, f_2 \in f$ the triple $xf_1f_2$ is an active absorber edge lying in a negative block with at least $2$ roots, whose charge is at most $\frac{3}{6} < \frac{25}{33}$. Because total charge equals $|U| > 0$ and each negative block contributes $10$ active absorber edges, $\frac{e(H)}{|U|} > \frac{10}{25/33} = \frac{66}{5}$, proving $\dabsr{3}(K_5^{(3)}) \ge \frac{66}{5}$ with endpoint inadmissible.
+\end{proof}
+
+\section{Rooted Degeneracy of Hypergraph Absorbers}\label{sec:degeneracy}
+
+This section proves Theorem~\ref{thm:main-deg}, establishing $\Ddeg(K_q^{(r)}) = \bigl(\frac{2}{(r - 1)!} + o_r(1)\bigr)q^{2r - 3}$ as $q \to \infty$ (answering~\cite[Section~1.4]{HendersonPostle2025}) and the exact unrestricted simplex value $\Ddeg(K_{r + 1}^{(r)}) = r \cdot 2^{r - 1}$ for every $r \ge 2$. (Note that this does not alter the hypergraph Nash--Williams threshold, where Henderson and Postle~\cite{HendersonPostle2025} bypass the degeneracy bottleneck by another method.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-deg}]
+\textbf{(1) General lower bound.} Take the complete $r$-partite $K_q^{(r)}$-divisible leave $L$ with part size $M := \operatorname{lcm}_{0 \le i < r}\binom{q - i}{r - i}$, which is $K_q^{(r)}$-free ($q > r$). Cancel identical opposite blocks from any $K_q^{(r)}$-absorber $A$ for $L$; by root independence and $K_q^{(r)}$-freeness, active nonroots exist. In any rooted degeneracy ordering of $V(A) \setminus V(L)$, let $x$ be the \emph{last active nonroot}. Every surviving absorber $r$-edge at $x$ closes at $x$ (even if inactive vertices follow $x$), and deleting $x$ from its incident active blocks produces a nonempty simple closed strength-$(r - 1)$ trade of block size $q - 1$ (including strength~$1$ at $r = 2$, where $\nu_1(q - 1) = 2$). Because each block on one side of $\lk(x)$ covers $\binom{q - 1}{r - 1}$ distinct $(r - 1)$-sets, $x$ closes at least $\binom{q - 1}{r - 1}\nu_{r - 1}(q - 1)$ edges.
+
+\smallskip
+\noindent\textbf{(2) Prime-power upper bound for $r \ge 3$.} Set $k := q - 1$, $C_0 := \binom{k}{r - 1}$, and $D := 2p^{r - 2}C_0$, where $p \ge k$ is a prime power. Work over $\F_p$ in Construction~\ref{con:poly-suspension}, using the orthogonal-booster and hinge-chain assembly of Section~\ref{sec:hyper-asymp} ($m \ge 2$). Order vertices so every newly added edge contains a vertex of the newly introduced layer:
+\begin{enumerate}[label=(\roman*),nosep]
+\item Place $V(L)$ first, followed by all remaining vertices of the finite initial absorber $A_0$~\cite[Theorem~1.2]{DKP2024b}, \emph{retaining no initial edges}. Give each indexed block of $\calB^+ \sqcup \calB^-$ its own private orthogonal booster.
+\item Within each orthogonal booster, concatenate the vertex orders of its \emph{elementary} copies of Construction~\ref{con:poly-suspension} in attachment order. Each newly attached elementary copy meets the past solely at its root block $Q$ and deletes $\binom{Q}{r}$. Inside that copy, order the free apex first (closing at most $C_0 \le D$ edges), followed by the new base vertices in any order: each base vertex occurs in $p^{r - 2}$ words of $\calP$ and $p^{r - 2}$ words of $\calN$, so its total degree \emph{inside that elementary copy} is $2p^{r - 2}\bigl(\binom{k - 1}{r - 2} + \binom{k - 1}{r - 1}\bigr) = 2p^{r - 2}C_0 = D$. Later attachments introduce only fresh vertices and add no edges among earlier vertices.
+\item Append the private length-$m$ hinges $H(f)$ ($f \in E(A_0)$) one at a time. Inside a hinge $H(f)$, order all intermediate connecting-block vertices $\bigcup_{i = 1}^{m - 1} (S_i \setminus f)$ \emph{first}, then all $m$ free apices, then the remaining private base vertices of each step. Before the final phase, the available vertices in any single step belong to $k + 1$ parts of size at most $2$ (including the apex part), and every ridge is transversal; thus any vertex closes at most $2^{r - 1}C_0$ backward ridges \emph{per incident step}. A connecting vertex belongs to at most two steps (closing at most $2^r C_0$ ridges, including the restored intermediate block edges which already belong to the full step shadows), a free apex belongs to one step (closing at most $2^{r - 1}C_0$ ridges), and every remaining private base vertex belongs to one step (degree at most $D$ in its step). Whenever $p \ge 4$ and $r \ge 3$, $2^{r - 1} \le 4^{r - 2} \le p^{r - 2}$, so $2^r C_0 \le D$. When $r = p = 3$ ($q = 4$, $D = 18$), each internal block $S_i$ has a single connecting vertex outside $f$, and in each step the two changing vertices lie in the same base part, so a connecting vertex closes only the $3$ restored edges of $\binom{S_i}{3} \setminus \{f\}$, while each free apex sees available base part sizes $(1, 1, 2)$ and closes exactly $1 + 2 + 2 = 5 < 18$ edges.
+\end{enumerate}
+Hence every nonroot closes at most $D = 2p^{r - 2}\binom{q - 1}{r - 1}$ backward edges, proving (2).
+
+\smallskip
+\noindent\textbf{(3) Asymptotic leading constant.} Combining (1), (2), Theorem~\ref{thm:main-hyper}(2) (with the strength-$2$ base case Lemma~\ref{lem:graph-point-count} at $r = 3$), and the least prime $p \ge q - 1$ ($p \sim q$) yields $\Ddeg(K_q^{(r)}) = \bigl(\frac{2}{(r - 1)!} + o_r(1)\bigr)q^{2r - 3}$.
+
+\smallskip
+\noindent\textbf{(4) Exact unrestricted simplex value.} For $q = r + 1$ ($r \ge 2$), Hwang's bound $\nu_{r - 1}(r) \ge 2^{r - 1}$~\cite{Hwang1986} and (1) give $\Ddeg(K_{r + 1}^{(r)}) \ge r \cdot 2^{r - 1}$. Conversely, using the cross-polytope parity trade $K_{2,\dots,2}^{(r)}$ at every stage of the assembly (including $r = 2$, where $K_{2,2,2}$ is the octahedron): opposite blocks already share a single ridge (automatic orthogonality), every vertex of $K_{2,\dots,2}^{(r)}$ has total degree $r \cdot 2^{r - 1}$, and in a length-$m$ parity hinge ordering the $m - 1$ connecting port vertices first closes only the $r$ restored edges of each intermediate block, followed by the remaining private vertices (each closing at most $r \cdot 2^{r - 1}$ edges). No consistent colouring between gadgets is required, proving $\Ddeg(K_{r + 1}^{(r)}) = r \cdot 2^{r - 1}$.
+\end{proof}
+
+\section{Simplex Density: Balanced Partite Equality and Asymptotically Exact Unrestricted Threshold}\label{sec:simplex}
+
+This section proves Theorem~\ref{thm:main-simplex}.
+
+\subsection{Universal Upper Bound \texorpdfstring{$\dabsr{r}(K_{r + 1}^{(r)}) \le 2^r - 1$}{d\_abs(K\_\{r+1\}\^{(r)}) <= 2\^{}r - 1}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-simplex}(1)]
+Take the cross-polytope parity trade $T = K_{2,\dots,2}^{(r)}$ on $r + 1$ classes of size~$2$, splitting its $2^{r+1}$ transversal $(r + 1)$-sets by parity into $\calT_1, \calT_2$ ($v = 2(r + 1)$, $e = (r + 1)2^r$). Rooting at one block $P \in \calT_1$ and adding $j$ opposite vertices ($0 \le j \le r + 1$), the induced transversal $r$-edge count is $N(j) := 2^{j - 1}(2r + 2 - j)$ ($j \ge 1$) with $N(0) = r + 1$. Its forward differences $N(j + 1) - N(j) = 2^{j - 1}(2r - j)$ are nondecreasing on $0 \le j \le r$, so $N(j)$ is convex; since $N(r + 1) - N(0) = (r + 1)(2^r - 1)$, we get $N(j) - N(0) \le (2^r - 1)j$ for all $0 \le j \le r + 1$. For the ordinary bound on any $W$ at $D := 2^r - 1$: if all $r + 1$ classes are nonempty with $j$ doubled classes, $N(j) - 1 \le r + Dj \le D(j + 1) = D(|W| - r)$; if exactly one class is empty and $j$ classes are doubled, $e(W) - 1 = 2^j - 1 \le Dj$; fewer nonempty classes span no edges.
+
+Given any $K_{r+1}^{(r)}$-divisible leave $L$, start from a finite initial absorber $A_0$ with independent roots~\cite[Theorem~1.2]{DKP2024b} and cancel common blocks $\calW \cap \calB$. At every edge $f \in E(A_0)$, its two opposite blocks meet automatically in $f$. Flip every $f \in E(A_0)$ in turn via a length-$m$ cross-polytope chain (Lemma~\ref{lem:hinge-chain}(1,3), $m \ge 2$); each flip replaces the outside vertex of affected surviving ridges by a fresh vertex, keeping opposite blocks at later ridges distinct and intersecting in that ridge. By Remark~\ref{rem:concat} and Lemma~\ref{lem:hinge-chain}(3), $m_r(A, V(L)) \le (2^r - 1) + \frac{2^r - r - 1}{m - 1}$ (indeed an isolated chain has exact rooted maximum $(2^r - 1) + \frac{2^r - r - 1}{(r + 1)m - 1}$). Letting $m \to \infty$ proves $\dabsr{r}(K_{r+1}^{(r)}) \le 2^r - 1$.
+\end{proof}
+
+\subsection{Exact Balanced \texorpdfstring{$(r + 1)$}{(r+1)}-Partite Threshold \texorpdfstring{$\dabspart(K_{r + 1}^{(r)}) = 2^r - 1$}{d\_abs\^{}part(K\_\{r+1\}\^{(r)}) = 2\^{}r - 1}}
+
+\begin{definition}[Balanced $(r + 1)$-Partite Leaves; cf.\ Keevash~\cite{Keevash2018}, Definition~1.6]\label{def:balanced}
+Fix a partition $V_1, \dots, V_{r + 1}$ indexed by $I := [r + 1]$. A transversal $r$-graph $L$ is \emph{balanced} if for every subset $S \subsetneq I$ and every transversal $|S|$-tuple $x_S$ on parts $S$, the number of edges of $L$ containing $x_S$ of part-type $I \setminus \{j\}$ is independent of $j \in I \setminus S$ (including $S = \emptyset$, where all $r + 1$ edge types have equal size).
+\end{definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-simplex}(2)]
+\emph{Necessity of balance.} Every partite $K_{r+1}^{(r)}$-decomposition is automatically balanced, so subtracting decompositions of $A \cup L$ and $A$ forces $L$ to be balanced. Without balance, ordinary divisibility plus $(r + 1)$-partiteness admits leaves with no compatible partite absorber: at $r = 2$, $K_{2,6}$ is triangle-divisible and $3$-partite (putting one side in part~$1$ and splitting the other across parts~$2, 3$), yet has no edges between parts~$2$ and~$3$. For every $r \ge 2$, taking the complete $r$-partite $r$-graph with $\operatorname{lcm}(2, \dots, r + 1)$ vertices per class and splitting one class across two parts is $K_{r+1}^{(r)}$-divisible and $(r + 1)$-partite, yet under any proper $(r + 1)$-colouring some $r$-part edge type is empty.
+
+\smallskip
+\noindent\emph{Upper bound via elementary anchor lifting (no partite design theorem required).} Let $L$ be any finite balanced $(r + 1)$-partite $r$-graph. For each $S \subsetneq I$, let $f_S$ denote its common integer marginal array on parts $S$. Add one fresh anchor $a_i$ in each part $i \in I$, write $E_S f_S$ for placing $f_S$ on transversal $(r + 1)$-tuples with coordinates outside $S$ fixed at $\{a_i : i \in I \setminus S\}$, and define the signed block vector
+\[
+W \;:=\; \sum_{S \subsetneq I} (-1)^{r - |S|} E_S f_S.
+\]
+Summing $W$ over any coordinate $j \in I$ pairs every $S \subsetneq I \setminus \{j\}$ with $S \cup \{j\}$, which carry opposite signs and equal marginals by balance, leaving only $S = I \setminus \{j\}$, i.e.\ $f_{I \setminus \{j\}}$ (the exact indicator of $L$ on type $I \setminus \{j\}$). Thus $W$ is an exact signed partite decomposition of $L$ of $\ell^1$-norm at most $(2^{r + 1} - 1)|E(L)|$. Feeding this indexed signed list directly into the orthogonal-booster and hinge-chain assembly using the cross-polytope parity trade preserves the prescribed $(r + 1)$-colouring throughout and gives $\dabspart(K_{r + 1}^{(r)}) \le 2^r - 1$ (avoiding any appeal to Keevash's partite design theorem~\cite[Theorem~1.7]{Keevash2018}, which would otherwise also supply a finite initial balanced absorber).
+
+\smallskip
+\noindent\emph{Lower bound via vertex splitting and the balanced lower bound theorem.} Let $G = (\calT_1, \calT_2)$ be any ridge-connected $(r + 1)$-partite simple closed $K_{r + 1}^{(r)}$-trade. Split each vertex $w$ into one copy per component of the dual subgraph $D_w$ on blocks containing $w$; this preserves the dual graph, simplicity, $(r + 1)$-colouring, and $e$, weakly increases $v$, and makes every vertex link ridge-connected. Letting $P$ count distinct unordered pairs in the split $1$-skeleton, the complex is a balanced minimal mod-$2$ $r$-cycle, so Oba's balanced lower bound theorem~\cite[Corollary~4.4]{Oba2025} (proved via the $3$-colour rigidity step~\cite[Theorem~4.1]{Oba2025}, extending Klee--Novik~\cite{KleeNovik2016}) gives $2h_2 \ge (d - 1)h_1$ over $\Z_2$ with $d := r + 1$. Substituting $h_1 = v - (r + 1)$ and $h_2 = P - rv + \binom{r + 1}{2}$ converts this directly to
+\begin{equation}\label{eq:balanced-lbt}
+P \;\ge\; \frac{3r}{2}v - r(r + 1).
+\end{equation}
+We prove $e \ge (2^r - 1)v - (r + 1)(2^r - 2)$ by induction on $r \ge 2$: $r = 2$ is $e = P \ge 3v - 6$; for $r \ge 3$, summing the inductive bound over all $v$ split vertex links using $\sum_w v(\lk(w)) = 2P$ and $\sum_w e(\lk(w)) = re$ yields
+\begin{align*}
+re &\;\ge\; 2(2^{r - 1} - 1)P - r(2^{r - 1} - 2)v \\
+&\;\ge\; 2(2^{r - 1} - 1)\Bigl(\frac{3r}{2}v - r(r + 1)\Bigr) - r(2^{r - 1} - 2)v
+\;=\; r(2^r - 1)v - r(r + 1)(2^r - 2).
+\end{align*}
+Applying Theorem~\ref{thm:doubling} on the balanced $(r + 1)$-partite leave $\nabla K_{r + 1}^{(r)}$ (doubling preserves the $(r + 1)$-colouring and ridge-connectivity) yields~\eqref{eq:doubling-simplex} with $s = 2^r - 1$: the surplus numerator is $(r + 1)(2^r - r) > 0$, proving $\dabspart(K_{r + 1}^{(r)}) = 2^r - 1$ with endpoint inadmissible.
+\end{proof}
+
+\subsection{Asymptotically Exact Unrestricted Lower Bound via Pair Factors and Overlap Charging}
+
+We now prove Theorem~\ref{thm:main-simplex}(3). Work over nonzero integer \emph{null arrays} $Z : \binom{V}{k} \to \Z$ whose sum over blocks containing any $(k - 1)$-subset vanishes, writing $\|Z\|_1 := \sum_B |Z(B)|$ and counting only \emph{used} vertices $v(Z) := \bigl|\bigcup_{Z(B) \neq 0} B\bigr|$. A product on disjoint point sets denotes the array on unions with multiplied coefficients, and $(x - x')$ denotes an order-$1$ signed pair factor. Call $Z$ \emph{primitive} if it admits no conformal splitting $Z = Z_1 + Z_2$ into nonzero null arrays with $\|Z\|_1 = \|Z_1\|_1 + \|Z_2\|_1$. Every null array splits into primitive summands with additive $\ell^1$-norm by finite descent, and every ridge-connected simple closed $K_{r + 1}^{(r)}$-trade is primitive (by propagation across ridges) with $e = \frac{d}{2}\|Z\|_1$ ($d := r + 1$).
+
+\begin{lemma}[Pair-Factor Structure of Small-Norm Null Arrays]\label{lem:small-null-array}
+Let $Z$ be a nonzero order-$k$ integer null array ($k \ge 2$) of norm $\|Z\|_1 = \lambda 2^k < 2^{k + 1}$. Then every nonzero coefficient of $Z$ is $\pm 1$, $\lambda = \lambda_p := 2 - 2^{1 - p}$ for some integer $p \ge 1$, and setting $h := 2(p - 1)$:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item all but at most $2h$ members of every supported block of $Z$ belong to disjoint signed pair factors $(u - u')$ of $Z$ (simultaneously across all blocks);
+\item the number of used vertices satisfies $v(Z) \le 2k + 2(\lambda - 1)h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any supported block $Q$ with coefficient $a \neq 0$, summing ridge equations downward and applying inclusion--exclusion shows that blocks meeting $Q$ in $I \subseteq Q$ have signed total $(-1)^{k - |I|}a$, so $\|Z\|_1 \ge 2^k|a|$. Hence $\|Z\|_1 < 2^{k + 1}$ forces every nonzero coefficient to be $\pm 1$. Reducing mod~$2$, the support indicator of $Z$ is orthogonal to all monomials of degree $\le k - 1$, hence lies in the Reed--Muller code $\mathrm{RM}(n - k, n)$ by duality. By the Kasami--Tokura classification of Reed--Muller weights below twice the minimum distance~\cite{KasamiTokura1970} (see also~\cite[Section~5, Lemma~5]{Krotov2019}), $\|Z\|_1 = \lambda_p 2^k$ with $\lambda_p = 2 - 2^{1 - p}$ ($p \ge 1$), and there is a linear translation subspace $J \subseteq \F_2^n$ preserving the support of $Z$ with $\dim J \ge k - h$: indeed, minimum weight ($p = 1$) is an affine $k$-flat ($\dim J = k$), Type~A (symmetric difference of two $k$-flats intersecting in dimension $k - p$) has $\dim J = k - p \ge k - h$, and Type~B (a quadratic with $p$ disjoint binary product terms on a $(k + 2)$-flat) has $\dim J = k + 2 - 2p = k - h$.
+
+Group the $n$ coordinates by their coordinate functionals on $J$. For any supported binary vector $b$, the Hamming weight $\operatorname{wt}(b + z) = k$ is constant over $z \in J$; expanding via the characters $(-1)^{z_i}$ forces the sum of $(-1)^{b_i}$ over every nonzero functional class to vanish, so every nonzero class contributes exactly half its points to every block. Since the coordinate functionals separate points of $J$, they span $J^*$, giving at least $\dim J \ge k - h$ nonzero classes. Write their sizes as $2m_i$ ($m_i \ge 1$), and let $b_0 := k - \sum_i m_i$ be the number of block points in the zero class. Then $b_0 + \sum_i (m_i - 1) = k - \#\{\text{nonzero classes}\} \le h$, so $b_0 + \sum_{m_i > 1} m_i \le b_0 + 2\sum_i (m_i - 1) \le 2h$. Every class $\{u, u'\}$ of size~$2$ contributes one vertex to every block, and deleting $u$ from a block leaves only $u'$ as a possible completion, forcing opposite signs and hence a signed pair factor $(u - u')$ simultaneously for all size-$2$ classes; this proves~(1). Finally, the nonzero classes supply $2(k - b_0)$ used points, while each used point in the zero class has link norm $\ge 2^{k - 1}$, allowing at most $\|Z\|_1 b_0 / 2^{k - 1} = 2\lambda b_0$ used zero-class points; thus $v(Z) \le 2k + 2(\lambda - 1)b_0 \le 2k + 2(\lambda - 1)h$, proving~(2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-simplex}(3)]
+Assuming the $r = 3$ base case $s_3^* = \frac{1087}{164}$ proved in Section~\ref{sec:k43}, we verify both branches of $s_r = \max\bigl\{1 + \frac{r + 2}{r}s_{r - 1},\; \frac{d}{d + H_d}\,2^r\bigr\}$ ($d := r + 1 \ge 4$).
+
+\smallskip
+\noindent\textbf{Link recursion term $1 + \frac{r + 2}{r}s_{r - 1}$.}
+Split vertices by link dual components (weakly increasing $v$, keeping $e$). Every vertex link $\lk(w)$ is a ridge-connected simple closed $K_r^{(r - 1)}$-trade, so by induction $e(\lk(w)) \ge s_{r - 1}(v(\lk(w)) - r) + r$. Summing over all $v$ split vertices using $\sum_w v(\lk(w)) = 2P$ and $\sum_w e(\lk(w)) = re$, together with Fogelsanger's rigidity bound $P \ge (r + 1)v - \binom{r + 2}{2}$~\cite{Fogelsanger1988,CruickshankJacksonTanigawa2024}, gives $re \ge \bigl((r + 2)s_{r - 1} + r\bigr)v - (r + 1)(r + 2)s_{r - 1}$, and Lemma~\ref{lem:amplification} sharpens the constant to~\eqref{eq:amplified} with slope $1 + \frac{r + 2}{r}s_{r - 1}$ (at $r = 4$, $1 + \frac{3}{2}\cdot\frac{1087}{164} = \frac{3589}{328} \approx 10.94207$).
+
+\smallskip
+\noindent\textbf{Asymptotic simplex bound $\frac{d}{d + H_d}\,2^r$ via compatible stars and overlap charging.}
+Set $M := 2^{d - 1} = 2^r$, $w_p := \frac{1}{2^p - 1}$, $a := \frac{2M}{d + H_d}$, and $s := \frac{da}{2} = \frac{d}{d + H_d}2^r$. We prove by strong induction on $\|Z\|_1$ that every primitive order-$d$ integer null array $Z$ satisfies
+\begin{equation}\label{eq:prim-asym}
+F \;:=\; \|Z\|_1 \;\ge\; a(v(Z) - d) + 2.
+\end{equation}
+For each used vertex $x$, its link $Z_x$ is a nonzero order-$(d - 1)$ null array; call $x$ \emph{class~$p$} if $\|Z_x\|_1 = \lambda_p M < 2M$ (Lemma~\ref{lem:small-null-array}), and heavy if $\|Z_x\|_1 \ge 2M$. In any supported block $Q$, restrict to vertices of class $p \le 1 + \lfloor d/16 \rfloor$ and let each class-$p$ vertex mark the at most $2h = 4(p - 1)$ other vertices of $Q$ lying outside the pair factors of its link $Z_x$. Taking either direction, the conflict graph on every prefix of classes $\le p$ is $8(p - 1)$-degenerate (every induced subgraph has a vertex of max class $\le p$ marking $\le 4(p - 1)$ neighbours, so average degree $\le 8(p - 1)$).
+
+\begin{itemize}[nosep]
+\item \emph{Case~1: No supported block has an independent triple in any conflict prefix.} By greedy $(8(p - 1) + 1)$-colouring, every class-$\le p$ prefix of any block $Q$ has size at most $2(8(p - 1) + 1) = 16(p - 1) + 2$ (which also holds trivially beyond the cutoff $p > 1 + \lfloor d/16 \rfloor$, where it exceeds $d$). Counting vertices by reciprocal link-norm weight over block occurrences, in units of $\frac{1}{2M}$ a class-$p$ occurrence costs $\frac{2}{\lambda_p} = 1 + w_p$ (and heavy vertices cost $\le 1$). Since $w_p$ decreases with $p$, summation by parts maximizes the per-block weight when filling the first $2$ positions at $w_1 = 1$, the next $16$ at $w_2$, the next $16$ at $w_3$, and so on (capped at $d$), yielding total weight per block at most $\frac{d + H_d}{2M} = \frac{1}{a}$. Thus $v(Z) \le F/a$, giving $F \ge av(Z) \ge a(v(Z) - d) + 2$ (since $ad \ge 2$ for all $d \ge 4$).
+
+\item \emph{Case~2: Some block $Q$ contains three mutually unmarked vertices $x, y, z$ of class $\le 1 + \lfloor d/16 \rfloor$.} Because $x$ lies in a pair factor of $Z_y$ and $y$ in a pair factor of $Z_x$, $\|Z_x\|_1 = 2\|Z_{xy}\|_1 = \|Z_y\|_1$, so $x, y, z$ all share the same class $p$ ($h = 2(p - 1)$). For each $u \in \{x, y, z\}$, its opposite $u'$ is read from the unique completion of $Q \setminus \{u\}$ inside either of the other two links (both retain the other two vertices, so both readings agree); the three opposites $x', y', z'$ are pairwise distinct and distinct from $x, y, z$ (e.g.\ in $Z_z$, $\{x, x'\}$ and $\{y, y'\}$ are distinct pair classes). Putting $W := Z_{xyz}$, the product array
+\[
+C \;:=\; (x - x')(y - y')(z - z')W
+\]
+is defined on disjoint factors (each opposite avoids $V(W)$ via the link factorizations $Z_x = (y - y')(z - z')W$, etc.) and agrees identically with $Z$ (including signs) on all blocks containing at least one of $x, y, z$ ($\frac{7}{8}$ of $C$'s mass), with $\|C\|_1 = 2\lambda_p M$ and $v_C := v(C) \le 2d + 2(\lambda_p - 1)h$ (adding $x, x'$ to $Z_x$ via Lemma~\ref{lem:small-null-array}(2)). Set $R := Z - C$ and decompose $R = \sum_{i = 1}^N R_i$ conformally into $N \ge 0$ primitive summands ($v_i := v(R_i)$). Every $R_i$ must share at least one block with $\operatorname{supp}(C)$ (else $R_i$ is a proper conformal subarray of $Z$ missing $x, y, z$, contradicting primitivity), so $|V(R_i) \cap V(C)| \ge d$ and $v(Z) \le v_C + \sum_{i = 1}^N (v_i - d)$.
+
+\smallskip
+\emph{Subcase~2a ($p \ge 2$).} Agreement on $\frac{7}{8}$ of $C$ and the triangle inequality on the remaining $\frac{1}{8}$ give $F - \|R\|_1 \ge \frac{3}{2}\lambda_p M$. Because $p \le 1 + \lfloor d/16 \rfloor$, we have $d \ge 16(p - 1) = 8h$, and $\lambda_p \ge \frac{3}{2}$ yields
+\[
+\frac{3}{2}\lambda_p M \;\ge\; 2M\Bigl(1 + \frac{2(\lambda_p - 1)h}{d}\Bigr) \;\ge\; a(v_C - d).
+\]
+If $N \ge 1$, substituting the inductive bounds $\|R_i\|_1 \ge a(v_i - d) + 2$ gives $F \ge a(v(Z) - d) + 2N \ge a(v(Z) - d) + 2$; if $N = 0$ ($Z = C$), $\|C\|_1 = 2\lambda_p M$ exceeds $\frac{3}{2}\lambda_p M$ by $\frac{1}{2}\lambda_p M \ge 2$, closing this subcase.
+
+\smallskip
+\emph{Subcase~2b ($p = 1$, minimum class: $C$ is a cross-polytope).} Here $v_C = 2d$, $\|C\|_1 = 2M$, and every entry of $C$ is $\pm 1$. Since $R = Z - C$ vanishes on every block meeting $\{x, y, z\}$, by conformality every $R_i$ avoids $x, y, z$. For each $i$, set $q_i := |V(R_i) \cap V(C)| - d$; because $V(R_i) \cap V(C)$ contains a transversal of $C$ and avoids $x, y, z$, it doubles exactly $q_i \in [0, d - 3]$ of the remaining $d - 3$ pairs of $C$. For every block $B$ of $C$ where $R(B)$ opposes $C(B)$, $|C(B) + R(B)| = |R(B)| - 1$ (saving $2$ relative to $|R(B)| + 1$, even when $|R(B)| \ge 2$), while conformality of $R = \sum R_i$ prevents cancellation among summands; charging each opposed block of $C$ to one opposing unit of some $R_i$ yields $t_i \le 2^{q_i}$ charged blocks per $R_i$ ($\sum t_i \le 2^{d - 3}$), with
+\[
+F \;=\; 2M + \sum_{i = 1}^N (\|R_i\|_1 - 2t_i),
+\qquad
+v(Z) - d \;\le\; d + \sum_{i = 1}^N (v_i - d) - \sum_{i = 1}^N q_i.
+\]
+Put $a_* := \frac{2M - 2}{d} \ge a$ (as $H_d \ge 2$). The convex function $q \mapsto 2(2^q - 1)$ satisfies $2(2^q - 1) \le a_* q$ on $[0, d - 3]$ (exact at $q = 0$, and at $q = d - 3$ because $2d(2^{d - 3} - 1) \le (d - 3)(2^d - 2)$ for all $d \ge 4$). Substituting $\|R_i\|_1 \ge a(v_i - d) + 2$, it remains to verify $2M - 2 - 2\sum_i (t_i - 1) \ge a\bigl(d - \sum_i q_i\bigr)$: if $\sum q_i \le d$, then $2\sum(t_i - 1) \le \sum 2(2^{q_i} - 1) \le a_*\sum q_i$, leaving $\ge a_*(d - \sum q_i) \ge a(d - \sum q_i)$ (covering $N = 0$ as well); if $\sum q_i > d$, the right-hand side is negative while the left-hand side is at least $2M - 2 - 2 \cdot 2^{d - 3} \ge 0$.
+\end{itemize}
+This completes the induction for~\eqref{eq:prim-asym}. Since $H_d < 2 + 16\sum_{p \ge 2}\frac{1}{2^p - 1} = 11.7071224\dots < 11.71$ (checked rationally by summing through $p = 16$ and dominating the geometric tail by $\frac{1}{2^{16} - 1}$), converting $e = \frac{d}{2}F$, applying Lemma~\ref{lem:amplification}, and substituting into Theorem~\ref{thm:doubling} on $\nabla K_{r + 1}^{(r)}$ (where $s_r > r - 1$) proves Theorem~\ref{thm:main-simplex}(3), including all finite threshold comparisons ($4 \le d \le 18$, $r \ge 18$, $r \ge 79$, and $r \ge 175$).
+\end{proof}
+
+\section{Unrestricted \texorpdfstring{$K_4^{(3)}$}{K4(3)} Barrier \texorpdfstring{$\frac{1087}{164}$}{1087/164} and Nonadjacent-Singularity Barriers}\label{sec:k43}
+
+This section proves all three parts of Theorem~\ref{thm:main-k43}: the unrestricted $K_4^{(3)}$ trade barrier $e \ge 4 + \frac{1087}{164}(v - 4)$ via a three-sheeted local cover pivot lemma, the separated-singularity theorem under hypothesis~(H), and the Kalai--Nevo--Novik nonadjacent-singularity theorem.
+
+\subsection{Setup, Omitted-Position Multigraph \texorpdfstring{$\sigma$}{sigma}, and \texorpdfstring{$3$}{3}-Spoke Cone Lift}
+
+Let $G = (\calT_1, \calT_2)$ be a nonempty ridge-connected simple closed $K_4^{(3)}$-trade. Split each vertex into one copy per component of the dual subgraph on blocks containing it (preserving $e$ and dual connectivity, weakly increasing $v$, making every vertex link dual-connected). Write $P$ for the number of simple pairs in the split $1$-skeleton, and $\widetilde{P}$ for the total number of pair-link cycles over all pairs (each pair link is a simple $2$-regular bipartite graph, hence a union of even cycles). Within each split vertex's triangle link $\lk(w)$, separate each pinch point into one local vertex per pair-link cycle (leaving the global $1$-skeleton unchanged) to obtain a connected closed triangulated surface $S_w$ on $s_w := |V(S_w)|$ vertices with Euler characteristic $\chi_w \le 2$, $3(s_w - \chi_w)$ edges, and $2(s_w - \chi_w)$ triangles; distinct edges of $S_w$ still project to distinct original pairs of neighbours of $w$. Define
+\[
+\beta_w := 2 - \chi_w \ge 0,
+\qquad
+B := \sum_w \beta_w,
+\qquad
+g := \widetilde{P} - 4v + 10,
+\qquad
+f := e - 6v + 24.
+\]
+Summing $\chi_w = s_w - \frac{1}{3}a_w$ over $w$ (with $\sum_w s_w = 2\widetilde{P}$ and $\sum_w a_w = 3e$) gives the normalized Euler identity
+\begin{equation}\label{eq:k43-euler}
+e \;=\; 2\widetilde{P} - 2v + B \;=\; 6v - 20 + B + 2g,
+\qquad
+f \;=\; B + 2g + 4.
+\end{equation}
+By Fogelsanger's theorem~\cite{Fogelsanger1988,CruickshankJacksonTanigawa2024}, the simple $1$-skeleton is generically $4$-rigid, so its generic $4$-stress space has dimension $P - 4v + 10 \le g$ (in particular $g \ge 0$).
+
+Transport the four positions of a block across each shared triple by fixing the three shared vertices and matching the entering and leaving vertices. Along dual loops retaining $w$, this induces a local holonomy group $\Pi_w \le S_3$ on the three other positions; since every pair-link cycle has even length, transport around each dual face boundary is trivial, so $\Pi_w$ factors through $\pi_1(S_w)$. Let $o_w \in \{1, 2, 3\}$ be the number of orbits of $\Pi_w$ on the $3$ positions. Call $w$ \emph{singular} if $\beta_w > 0$, call two-orbit vertices ($o_w = 2$) \emph{type~$A$}, call one-orbit vertices ($o_w = 1$) \emph{type~$T$}, and set $L := \sum_w (3 - o_w)$. Spheres have $o_w = 3$ ($\beta_w = 0$), and projective planes have $|\Pi_w| \mid 2$ (hence $o_w = 2$ by nonorientability); thus $B \ge L$.
+
+Form the \emph{omitted-position multigraph} $\calM_{\mathrm{omit}}$, \emph{retaining both edge slots per pair-link cycle} (including parallel edges): its vertices are equivalence classes of triples $(b, u, i)$ ($u \in b$, $i$ one of the $3$ positions other than $u$) under transport along steps retaining $u$, giving $3v - L$ vertices; each block contributes its four triangles labelled by omitted position, and each pair-link cycle contributes two edge slots (alternating omissions around the even cycle). For each omitted actual vertex $w$, its triangles form a \emph{piece} obtained from $S_w$ by possibly identifying copies of the same neighbour (distinct edges and triangles stay distinct, every edge lies in two triangles, and the dual is connected); hence each piece is generically $3$-rigid by Fogelsanger's theorem, and pieces glue along full triangles across at most $4$ initial motions, giving $3$-dimensional multigraph stress dimension $\sigma$ satisfying
+\begin{equation}\label{eq:omitted-multigraph}
+\sigma \;\le\; 2\widetilde{P} - 3(3v - L) + 24,
+\qquad\text{hence}\qquad
+v \;\le\; 2g + 3L - \sigma + 4.
+\end{equation}
+Notice that $\sigma$ lives in the $3$-dimensional multigraph space of $\calM_{\mathrm{omit}}$, while $g$ bounds the $4$-dimensional stress dimension of the simple pair graph; the two spaces are never combined in a direct sum.
+
+\begin{lemma}[Evaluation Lemma and $3$-Spoke Singular Cone Lift]\label{lem:three-spokes}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{(Evaluation Lemma.)} Let $\calM$ be an $m$-dimensional real vector space of symmetric matrices, and set $k := \max_{x \in \R^n} \dim\{Mx : M \in \calM\}$. Then $m \le \frac{k(k + 1)}{2}$ (for $m = 1, \dots, 6$, $k \ge 1, 2, 2, 3, 3, 3$, so $k \ge \frac{33}{56} + \frac{2}{5}m$).
+\item \emph{($3$-spoke cone lift.)} Let $w$ be any singular vertex ($\beta_w > 0$) of $G$. Then in a generic placement of the simple $1$-skeleton of $G$ in $\R^4$, there exist $3$ equilibrium $4$-stresses supported on the cone over $\lk(w)$ whose restrictions to the spokes incident to $w$ are linearly independent.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $m = 0$, trivial. Otherwise pick a generic maximizing $x$, set $W := \{Mx : M \in \calM\}$ ($\dim W = k$), and let $M_1 x, \dots, M_k x$ be a basis of $W$. For any $M \in \calM$ with $Mx = 0$ and any $y \in \R^n$, for small $t \neq 0$ the vectors $M_1(x + ty), \dots, M_k(x + ty)$ remain independent and hence span the image at $x + ty$, which contains $M(x + ty)/t = My$; letting $t \to 0$ gives $\operatorname{im} M \subseteq W$. By symmetry, $\ker M \supseteq W^\perp$, so $M$ acts on $W$ and kills $\operatorname{pr}_W(x)$. Because $\calM \neq \{0\}$ and $x$ is generic, some $M_0 \in \calM$ has $x^{\mathsf T} M_0 x \neq 0$ (with $M_0 x \in W$), so $\operatorname{pr}_W(x) \neq 0$. The space of symmetric forms on $W$ killing a fixed nonzero vector has dimension $\frac{k(k - 1)}{2}$. Adding $\dim W = k$ gives $m \le \frac{k(k + 1)}{2}$. Checking $m = 1, \dots, 6$ gives $k \ge 1, 2, 2, 3, 3, 3$ and hence $k \ge \frac{33}{56} + \frac{2}{5}m$.
+
+(2) Let $n$ be the number of distinct neighbours of $w$. The unsplit link graph $G_w$ on those $n$ neighbours has $3(s_w - \chi_w)$ edges and is generically $3$-rigid by minimality, so its generic $3$-stress space $\calM_w$ (symmetric matrices $M$ with off-diagonal entries $-\sigma_{ij}$, $M\mathbf{1} = 0$, and $Mq = 0$ at generic $q_i \in \R^3$) has dimension $m = 3(s_w - n + \beta_w) \ge 3$. If $m \ge 6$, part~(1) gives $k \ge 3$. The sole remaining case $m = 3$ forces $s_w = n$ and $\beta_w = 1$: an unpinched projective plane $\R P^2$. We claim $G_w$ contains \emph{no $K_6$}: because $\lk(w)$ is $2$-face-coloured, all degrees are even and the spherical double cover $\widetilde{S}_w$ is simple and $3$-colourable. The deck involution fixes at least one colour class (independent downstairs, as an edge inside it would lift to a monochromatic edge). If all three colours are fixed, $G_w$ is $3$-partite ($K_4$-free). Otherwise a $K_6$ in $G_w$ uses at most one vertex of the fixed colour, leaving a $K_5$ on the other two colours whose lift to $\widetilde{S}_w$ is a simple bipartite planar graph on $10$ vertices with $20$ edges, contradicting Euler's bound $2 \cdot 10 - 4 = 16$.
+
+If $k = 2$ at $m = 3$, then for every generic $h \in \R^n$ the kernel $\{M \in \calM_w : Mh = 0\}$ is $1$-dimensional and supported on the $1$-dimensional space $W \cap h^\perp$, hence spanned by a rank-$1$ matrix $\pm z z^{\mathsf T}$. Every nonzero $z_i z_j$ is an edge of $G_w$, so $\operatorname{supp}(z)$ is a clique of $G_w$, while $M\mathbf{1} = 0$ and $Mq = 0$ force $|\operatorname{supp}(z)| \ge 5$; since $G_w$ is $K_6$-free, $|\operatorname{supp}(z)| = 5$, giving at most $\binom{n}{5}$ affine-dependence directions $z$, whereas generic $h$ avoids all finitely many hyperplanes $z^\perp$, a contradiction. Thus $k \ge 3$ for every singular $w$.
+
+Finally, place $w$ at $0 \in \R^4$ and its neighbours at $p_i := (q_i, 1)/h_i$ with generic $q_i \in \R^3$ and generic $h_i \in \R^\times$. Given $M = (-\sigma_{ij}) \in \calM_w$, weights $h_i h_j \sigma_{ij}$ on link edges $ij$ and $h_i(Mh)_i$ on spokes $iw$ are in equilibrium at every neighbour $i$ and at $w$ (since $M\mathbf{1} = 0$ and $Mq = 0$). Extending by zero gives $k \ge 3$ global $4$-stresses with independent spoke restrictions at $w$, simultaneously for all finitely many singular centres (and all projected residual subgraphs below) at one generic placement.
+\end{proof}
+
+\subsection{Local Three-Sheeted Cover Pivoting and Proof of \texorpdfstring{$e \ge 4 + \frac{1087}{164}(v - 4)$}{e >= 4 + (1087/164)(v - 4)}}
+
+\begin{lemma}[Local Three-Sheeted Cover Pivot Lemma]\label{lem:local-pivot}
+At a common generic placement of $\calM_{\mathrm{omit}}$ in $\R^3$, assign to each omitter $w$ a subspace of $3$-stresses of $S_w$ of dimension $3\min(\beta_w, 2)$ satisfying equilibrium \emph{separately at each normalized vertex of $S_w$} (placing each normalized vertex at the point of its graph label in $\calM_{\mathrm{omit}}$). After restricting these piece subspaces to any subspaces, call an edge slot of $\calM_{\mathrm{omit}}$ \emph{active} for piece $w$ if some stress in $w$'s current subspace is nonzero at that slot. If any active slot meets an original vertex $x$ with $\chi_x > 0$ (sphere or $\R P^2$), then some active slot at $x$ is active for at most $3$ pieces.
+\end{lemma}
+
+\begin{proof}
+First note that the initial dimension $3\min(\beta_w, 2)$ always exists: pulling back the $6$ rigid motions of $\R^3$ gives rank at most $3s_w - 6$ on $S_w$'s $3(s_w - \chi_w)$ edges (no genericity needed for this upper bound on rank), leaving at least $3\beta_w$ stresses; summing equilibrium over identified copies produces genuine sheet stresses of $\calM_{\mathrm{omit}}$.
+
+Now fix $x$ with $\chi_x > 0$ incident to at least one active slot. Form the $3$-sheeted cover of $S_x$ obtained by choosing one distinguished position among the $3$ positions in each triangle of $S_x$ and transporting across edges; because every vertex of $S_x$ has even degree (even pair-link cycles), the cover is unbranched, so every connected component is a sphere or projective plane ($\chi > 0$). Over each normalized vertex of $S_x$, one lift distinguishes that vertex (\emph{left}) and two distinguish other positions (\emph{right}, corresponding precisely to the two edge slots of that pair-link cycle at $x$). For each triple $xwy$, the edge $wy$ of $S_x$ has a unique lift distinguishing $w$, joining the left lift at $w$ to the right lift at $y$ representing the slot of pair cycle $xy$ omitting $w$; retain this lifted edge precisely when that slot is active for piece $w$ (in both directions along every edge of $S_x$).
+
+This yields a simple bipartite graph embedded in the covering surface (parallel edges would correspond to the same triple $xwy$ twice), whose right degrees count the number of active pieces at each slot. Suppose a left vertex (representing a normalized vertex over $x$ in $S_w$) is nonisolated, so some single stress $\eta$ in $w$'s current subspace is nonzero on an incident slot there. Because equilibrium was imposed \emph{before} identifying copies in $S_w$, and the edges of $S_w$ at that normalized vertex correspond to distinct triples $wxy$ whose other ends $y$ have distinct original names (hence independent generic placements in $\R^3$), equilibrium of that single stress $\eta$ forces at least $4$ incident edges of $S_w$ to carry nonzero entries of $\eta$; thus every nonisolated left vertex has degree $\ge 4$ in the bipartite graph. Discarding isolated vertices and taking any nonempty connected component on $V$ vertices and $E$ edges embedded in a surface of $\chi > 0$, every face walk has length $\ge 4$, so $E \le 2V - 2\chi < 2V$. Hence average degree is $< 4$, forcing a right vertex of degree $1, 2,$ or $3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-k43}(1)]
+Initialize each piece $w$ with a normalized stress space of dimension $3\min(\beta_w, 2)$ as in Lemma~\ref{lem:local-pivot}. Repeatedly pick an active slot meeting some vertex $x$ with $\chi_x > 0$ that is active for at most $3$ pieces (guaranteed by Lemma~\ref{lem:local-pivot}), save one stress nonzero at that slot, and impose vanishing at that slot on all pieces (losing at most $3$ total piece dimensions per saved stress). By triangularity, the saved stresses are linearly independent, and remain independent modulo any stresses vanishing on all pivoted slots.
+
+\smallskip
+\noindent\textbf{Residual support on $\chi \le 0$.}
+When pivoting terminates, let $X$ be the set of original endpoints of all still-active slots; every $x \in X$ satisfies $\chi_x \le 0$ ($\beta_x \ge 2$). Partition vertices by location relative to $X$ and orbit type: let $a, j$ count type-$A$, type-$T$ vertices outside $X$, and let $b, t, h$ count type-$A$, type-$T$, and $3$-orbit vertices inside $X$. Then
+\[
+L \;=\; a + b + 2j + 2t,
+\qquad
+B \;\ge\; L + b + 2h
+\]
+(since $\beta_x \ge 2$ on all $b + h$ vertices of $X$ outside type~$T$). Let $r_w \in \{0, \dots, 6\}$ be the residual dimension of piece $w$, and write $R, U, Z$ for the sums of $r_w$ over $w \notin X$, over $w \in X$ of type~$T$, and over $w \in X$ outside type~$T$, respectively. Let $d, p, q$ count \emph{simple pairs within $X$} of types $TT$, $T$--non-$T$, and non-$T$--non-$T$, set $A_0 := 2d + p$, $C_0 := 2q + p$, let $D$ count all simple $TT$ pairs in $G$, and let $\ell$ be the generic $3$-stress dimension of the full induced sheet multigraph over $X$.
+
+Because the initial sum of piece dimensions is at least $3(L + b + 2h)$ (type~$A$ in $X$ and $3$-orbit in $X$ both have $\beta_w \ge 2$, contributing $6 = 3 \cdot 2$), every pivoted slot meets a vertex with $\chi > 0$ (so induced stresses on $X$ and the $D - d$ parallel difference stresses on $TT$ pairs outside $X$ vanish on all pivoted slots and have disjoint supports), and $X$ has at least $2$ slots per simple pair and at most $3(t + 2b + 3h)$ velocity columns, we have
+\begin{equation}\label{eq:sheet-bounds}
+\ell \;\ge\; d,
+\qquad
+\ell \;\ge\; A_0 + C_0 - 3t - 6b - 9h,
+\qquad
+\sigma \;\ge\; L + b + 2h - \frac{R + U + Z}{3} + \ell + D - d.
+\end{equation}
+For degrees inside $X$: every $x \in X$ has $\ge 4$ distinct neighbours in $X$ (by equilibrium at an active occurrence). Moreover, for any omitter $w$, project the supporting edges of its residual $r_w$-dimensional subspace to original neighbour names in $X$; because no two edges of a piece $S_w$ share the same pair of original neighbour names (each pair $xy$ determines the triple $wxy$), every edge survives distinctly, and merging coincident copies of an original name only adds columns of the rigidity matrix, which cannot raise its rank. Hence the projected simple graph on $n_w$ neighbours of $w$ in $X$ has generic $3$-stress dimension $\ge r_w$. Since a simple graph on $n \ge 4$ vertices has $3$-stress dimension at most $\binom{n - 3}{2}$, ranks $r_w = 1$, $2$--$3$, and $4$--$6$ require $n_w \ge 5, 6, 7$ respectively (so $n_w \ge 4 + r_w/2$ and $r_w \le \frac{6}{7}n_w$ throughout). Summing over $T$-vertices and non-$T$ vertices in $X$ yields
+\begin{equation}\label{eq:degree-bounds}
+A_0 \;\ge\; 4t + \frac{U}{2},
+\qquad
+C_0 \;\ge\; 4(b + h) + \frac{Z}{2},
+\qquad
+U \;\le\; \frac{6}{7}A_0,
+\qquad
+Z \;\le\; \frac{6}{7}C_0.
+\end{equation}
+
+\smallskip
+\noindent\textbf{Cone stresses outside $X$.}
+Deleting one endpoint per $TT$ pair gives an independent set of $\ge t + j - D$ vertices of type~$T$, each contributing $3$ independent spoke directions by Lemma~\ref{lem:three-spokes}(2), so $g \ge 3(t + j) - 3D$. Next, for every outside centre $w \notin X$ with $r_w > 0$, cone \emph{only} its projected residual graph (whose edges all lie inside $X$): these cones have pairwise disjoint spoke sets (spokes $wy$ with $y \in X$) and by Lemma~\ref{lem:three-spokes}(1) contribute $k_w \ge \frac{33}{56} + \frac{2}{5}r_w$ independent spoke directions each. Among the remaining $a'$ type-$A$ and $j'$ type-$T$ vertices outside $X$ (all having $r_w = 0$), take a random-order independent set (keeping each vertex preceding all its neighbours in this induced subgraph) and add their $3$ full-cone spoke directions each; their spokes occur in none of the earlier restricted cones, so contributions add! If this remaining subgraph spans $m'$ simple pairs, its induced sheet multigraph is edge-disjoint from that over $X$, giving $2m' \le 3(2a' + j') + (\sigma - \ell)$. Since $\frac{1}{i + 1} \ge \frac{14 - i}{56}$ for all integers $i \ge 0$ (as $(i - 6)(i - 7) \ge 0$), the expected new contribution is at least $\frac{3}{56}\sum (14 - d_i) = \frac{3}{56}(14a' + 14j' - 2m') \ge \frac{3}{56}(8a' + 11j' - \sigma + \ell)$. Restoring each removed outside centre with $r_w > 0$ adds at most $\frac{3 \cdot 11}{56} = \frac{33}{56}$, already paid by $k_w \ge \frac{33}{56} + \frac{2}{5}r_w$. Thus
+\begin{equation}\label{eq:cone-bounds}
+g \;\ge\; 3(t + j) - 3D,
+\qquad
+g \;\ge\; \frac{3}{56}(8a + 11j - \sigma + \ell) + \frac{2}{5}R.
+\end{equation}
+
+\smallskip
+\noindent\textbf{Exact elimination and amplification.}
+In $164(B + 2g) - 103(2g + 3L - \sigma)$, apply $B \ge L + b + 2h$, $112$ times the second bound of~\eqref{eq:cone-bounds}, $10$ times the first bound of~\eqref{eq:cone-bounds}, $97$ times the sheet bound of~\eqref{eq:sheet-bounds}, and $67(D - d) \ge 0$, leaving $\frac{187}{15}R$ plus
+\[
+103\ell - 30d + 213b + 522h - 66t - \frac{97}{3}(U + Z).
+\]
+Subtracting $54(\ell - d) + 49(\ell - A_0 - C_0 + 3t + 6b + 9h) \ge 0$ from~\eqref{eq:sheet-bounds} and $\frac{213}{4}(A_0 - 4t - \frac{U}{2}) + \frac{81}{4}(C_0 - 4b - 4h - \frac{Z}{2}) + 6(\frac{6}{7}A_0 - U) + \frac{89}{4}(\frac{6}{7}C_0 - Z) \ge 0$ from~\eqref{eq:degree-bounds} leaves the strictly nonnegative exact remainder
+\[
+162h + \frac{73}{14}d + \frac{2}{7}p + \frac{271}{14}q + \frac{7}{24}U + \frac{1}{24}Z + \frac{187}{15}R \;\ge\; 0.
+\]
+Hence $164f = 164(B + 2g + 4) \ge 103(2g + 3L - \sigma + 4) \ge 103v$ by~\eqref{eq:k43-euler} and~\eqref{eq:omitted-multigraph}, i.e.\ $e \ge \frac{1087}{164}v - 24$. Facet-sum amplification (Lemma~\ref{lem:amplification}) gives $e \ge 4 + \frac{1087}{164}(v - 4)$, and Theorem~\ref{thm:doubling} on $\nabla K_4^{(3)}$ yields $\dabsr{3}(K_4^{(3)}) \ge \frac{1087}{164} = 6 + \frac{103}{164} \approx 6.628049$ with endpoint inadmissible.
+\end{proof}
+
+\subsection{Separated Singularities under Hypothesis~(H)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-k43}(2)]
+Assume every vertex link is a connected closed surface (so each pair link is a single cycle, $\widetilde{P} = P$), and let $Y$ be a set of singular vertices with pairwise disjoint closed neighbourhoods whose neighbours $N(Y)$ all have sphere links, satisfying hypothesis~(H): \emph{every adjacent pair inside $N(Y)$ is an edge of some $S_w$ ($w \in Y$)}. Set $a := |Y|$, $n := \sum_{w \in Y} s_w$, $X := \sum_{w \in Y} \chi_w$, and $b := \sum_{w \in Y}(1 + o_w)$.
+
+Delete all blocks meeting $Y$, keeping the outside blocks. For each $x \in N(w)$ ($w \in Y$), its outside link $D_x$ is the triangulated disk obtained by deleting the open star of $w$ from its sphere link, with boundary cycle $\partial D_x$ equal to the pair link of $xw$. The outside dual graph is connected (any dual walk through the star of $w$ can be rerouted along an edge-adjacent path in $S_w$, stepping between outside tetrahedra across disks $D_x$).
+
+Take two copies of the outside omitted-position graph (retaining original local labels at each surviving vertex), each having $3(v - a) - L_0$ vertices and $2(P - n)$ edge slots. First observe that if a minimal counterexample (minimizing the positive integer $e - 3v$) to the stated inequality contains a missing tetrahedron $wxyz$ ($w \in Y$) with all four faces present, cutting across the $4$-triangle sphere seam and capping both sides by $wxyz$ splits the trade into one or two smaller trades (decreasing $e - 3v$ by at least $5$, preserving all surface links, disjointness of neighbourhoods, and hypothesis~(H) since all cap pairs are already old pairs of $S_w$, while $\varphi$ drops or stays additive with nondecreasing credits), contradicting minimality. Hence no missing tetrahedron $wxyz$ occurs; combined with~(H), every disk $D_x$ ($x \in N(w)$) has \emph{no interior vertex in $N(Y)$} (any $y \in V(D_x) \cap N(Y)$ has $xy$ an edge of $S_w$ by~(H), putting $y \in \partial D_x$) and \emph{no chord} between boundary vertices (a chord $yz$ would make $yz$ an edge of $S_w$ by~(H), giving all four faces of the excluded missing tetrahedron $wxyz$).
+
+Place matched vertices in $N(Y)$ at the same generic points in $\R^3$ across the two copies, and place all remaining vertices at independent generic points in $\R^3$. For each $w \in Y$, introduce $1 + o_w$ independent infinitesimal Euclidean motions $J_{w, [i]}$ (one for omitting $w$ and one per local orbit on $S_w$), and at every boundary vertex of $N(Y)$ with position label $i$ impose the $3$ scalar equations $u^+ - u^- = J_{w, [i]}(p)$ ($9n$ equations total). Before bar equations, the dimension is at least $18(v - a) - 6L_0 + 6b - 9n$. On each of the $3(n - X)$ boundary edges of $\bigcup_{w \in Y} S_w$, both omission choices share a common jump motion at their endpoints, so $6(n - X)$ bar equations are duplicated across the two copies; thus at most $4(P - n) - 6(n - X)$ independent bar equations are imposed.
+
+We claim the kernel has dimension at most $48$. Group retained triangles by their omitted vertex $x$. If $x \notin N(Y)$, its full surface graph is generically $3$-rigid in each copy. If $x \in N(w)$ ($w \in Y$), adding the constant infinitesimal motion $J_{w, [x]}$ to the minus copy of $D_x$ makes velocities agree across both copies on $\partial D_x$. Because $D_x$ has no interior vertices in $N(Y)$ and no chords, gluing $D_x^+$ and $D_x^-$ along $\partial D_x$ yields a simple triangulated sphere whose vertices all occupy \emph{distinct} generic points in $\R^3$ (or a single rigid triangle if $D_x$ is a triangle); by Fogelsanger's theorem~\cite{Fogelsanger1988} it is generically $3$-rigid, forcing a single common infinitesimal motion across both copies of $D_x$ after adjustment. Propagating across dual steps (which preserve full triangles when changing the omitted vertex) and noting that each jump $J_{w, [i]}$ is uniquely determined by three noncollinear matched points on a boundary triangle or pair circle (length $\ge 4$), the four initial motions per half ($48$ parameters) determine the entire kernel. Hence
+\[
+18(v - a) - 6L_0 + 6b - 9n - \bigl(4(P - n) - 6(n - X)\bigr) \;\le\; 48.
+\]
+Using $e = 2P - 2v + B$ and $B = 2a - X + B_0$ rearranges to
+\[
+2\varphi \;=\; 2(e - 7v + 24) \;\ge\; 2B_0 - 6L_0 + \sum_{w \in Y}\bigl(s_w - 14 - 8\chi_w + 6(1 + o_w)\bigr).
+\]
+Every singular $2$-face-colourable surface has $s_w \ge 7$ (for $\chi_w = 1$, $s_w = 6$ would require odd degree $5$; for $\chi_w \le 0$, $3(s_w - \chi_w) \le \binom{s_w}{2}$ forces $s_w \ge 7$). Since $o_w = 2$ for $\chi_w = 1$ (giving $s_w - 4 \ge 3$) and $o_w \ge 1$ for $\chi_w \le 0$ (giving $s_w - 2 \ge 5$), dividing by $2$ proves Theorem~\ref{thm:main-k43}(2).
+\end{proof}
+
+\begin{remark}[Status without Hypothesis~(H)]\label{rem:without-H}
+Whether Theorem~\ref{thm:main-k43}(2) holds for arbitrary separated singularities without hypothesis~(H) remains an open conjecture. Without~(H), an interior vertex $y$ of $D_x$ can lie in $N(Y)$ (so its two copies $y^+, y^-$ coincide at the same point in the doubled sphere $D_x^+ \cup D_x^-$), violating generic placement and creating extra flexes; indeed, an explicit $140$-vertex, $1{,}116$-edge ridge-connected trade with two projective-plane links and $h = 5$ chords exhibits a doubled-disk kernel of dimension $72 > 48 + h = 53$ (while still satisfying $\varphi = 160 \gg 3$).
+\end{remark}
+
+\subsection{Nonadjacent Singularities via Bipartite Rigidity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-k43}(3)]
+Assume every vertex link is a connected closed surface (no pinches) and all singular vertices ($\beta_w > 0$) are pairwise nonadjacent. Take the \emph{full} piece $3$-stress space of dimension $3\beta_w$ for each singular omitter $w$ (by generic $3$-rigidity of $S_w$); every vertex of a singular piece projects to a spherical vertex. Choose two independent generic scalar weights $(c_w, d_w) \in \R^2$ for each singular omitter $w$ (independent of the vertex placements in $\R^3$). Extending each piece stress $\eta_w$ by zero in $\calM_{\mathrm{omit}}$, we claim that the linear map
+\[
+(\eta_w)_w \;\longmapsto\; \Bigl(\sum_w c_w \eta_w,\;\; \sum_w d_w \eta_w\Bigr)
+\]
+is injective.
+
+Suppose both weighted sums vanish. Fix any spherical vertex $x$, and form the $3$-sheeted bipartite incidence graph on the cover of $S_x$ as in Lemma~\ref{lem:local-pivot}, retaining the lifted edges carrying nonzero stress entries. Because $S_x$ is a sphere, its $3$-sheeted unbranched cover consists of three disjoint spheres, so each sheet's retained bipartite graph is planar. In any fixed sheet, the distinguished omitted position has a fixed colour in the propagated $3$-colouring, so the lift of $x$ in $\calM_{\mathrm{omit}}$ is a single common point $p(x) \in \R^3$ across all equations in that sheet; moreover, because $S_x$ is unpinched, each neighbour of $x$ appears at most once on the left and once on the right in that sheet. At each right vertex (an edge slot at $x$), the vanishing of both weighted sums says that the incident stress coefficients annihilate the generic $2$-vector labels $(c_w, d_w)$ on the left; at each left vertex (an omitter $w$), piece equilibrium at the common lift of $x$ says that the incident coefficients annihilate the $3$-vector directions $p(y) - p(x)$ to its right neighbours $y$, and in particular their first two coordinates (independent generic $2$-vectors on the right, conditional on $p(x)$). These are precisely the $(2, 2)$-bipartite equilibrium equations of Kalai, Nevo, and Novik~\cite[Theorem~4.1]{KalaiNevoNovik2016}, which asserts that every planar bipartite graph is generically $(2, 2)$-stress free (a property inherited by all subgraphs). Hence every stress entry at every spherical vertex $x$ vanishes; since singular vertices are nonadjacent, every edge of every singular piece has spherical endpoints, proving injectivity!
+
+In particular, $\sigma \ge \frac{3}{2}B$. Better yet, project the sum of the full singular piece spaces onto the coordinates unique to a single singular piece: because those coordinates are disjoint across pieces, the image has rank $3B - \rho$. The kernel of this projection contains the span of the shared-only piece stresses (of total dimension $\rho$), which has dimension at least $\rho/2$ by the exact same two-weighted-sum injectivity. Thus $\sigma \ge 3B - \rho/2$. Combining with~\eqref{eq:k43-euler} and~\eqref{eq:omitted-multigraph} gives
+\[
+\varphi \;=\; e - 7v + 24 \;=\; f - v \;=\; (B + 2g + 4) - v \;\ge\; B + \sigma - 3L \;\ge\; 4B - 3L - \frac{\rho}{2} \;\ge\; B - \frac{\rho}{2}.
+\]
+When $\rho \le 2B$ (in particular when each shared-slot subgraph is $3$-degenerate, where peeling vertices of degree $\le 3$ forces zero stress by generic equilibrium, e.g.\ whenever each singular vertex shares at most $4$ neighbours with all other singularities combined), we obtain $\varphi \ge 0$, i.e.\ $e \ge 7v - 24$.
+
+Finally, let $N$ be the number of singular vertices. Because singular vertices are pairwise nonadjacent, Lemma~\ref{lem:three-spokes}(2) gives $g \ge 3N$ simultaneously across all $N$ cones. Using $\sigma \ge \frac{3}{2}B$, $f = B + 2g + 4$, and $v \le 2g + 3L - \sigma + 4$, we obtain
+\[
+9f - 8v \;\ge\; 2g + 21B - 24L + 4 \;\ge\; \sum_{\beta_w > 0}\bigl(6 + 21\beta_w - 24(3 - o_w)\bigr) + 4 \;\ge\; 4 \;>\; 0
+\]
+(checking $6 + 21\beta_w - 24(3 - o_w) \ge 0$ at every singularity, with equality at $\beta_w = 2, o_w = 1$), giving $e \ge \frac{62}{9}v - 24$. When all singular links are projective planes ($\beta_w = 1, o_w = 2$, so $B = L = N$), $15f - 14v \ge 2g + 36B - 42L + 4 = 2(g - 3N) + 4 \ge 4 > 0$, giving $e \ge \frac{104}{15}v - 24$.
+\end{proof}
+
+\section{Exact All-\texorpdfstring{$q$}{q} Mixed-Trade Stability Gap for Graph Cliques}\label{sec:mixed-gap}
+
+Complementing our companion resolution $\dabs(K_q) = q$~\cite{Kurz2026} (which established $e(G) \ge q(v(G) - 2)$ for all $q \ge 3$ and the mixed-trade bounds $e \ge 6v - 3$ at $q = 6$, $e \ge 7v$ at $q = 7$, and $2e \ge 2qv + q$ at $q = 8$, plus the trail inequality~\eqref{eq:L-Bstar-recall} below), we now prove Theorem~\ref{thm:main-mixed} for \emph{every} $q \ge 4$.
+
+\subsection{Tight Multiset Purity at \texorpdfstring{$q = 4$ and $q = 5$}{q = 4 and q = 5}}
+
+Recall from~\cite{Kurz2026} that for $q \in \{4, 5\}$ ($d := q - 1$), a signed $q$-multiset family $F$ has boundary $\partial F = \sum_{B \in F} \epsilon_B E(B)$ (counting loops $xx$ with weight $\binom{m_B(x)}{2}$), weight $w(F) = \frac{d}{2}|F|$, and exact degree balance $\sum_{y \neq x}(\partial F)_{xy} + 2(\partial F)_{xx} = d\sum_{B \in F}\epsilon_B m_B(x)$. Every minimal closed family $F$ with $|F| > 2$ satisfies $w(F) \ge 2|V(F)| - 4$~\cite[Theorem~2]{Kurz2026}. Call $F$ \emph{tight} if $w(F) = 2|V(F)| - 4$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-mixed} for $q \in \{4, 5\}$]
+We prove that every block of a tight minimal closed $q$-multiset family $F$ ($|F| > 2$) is a simple set and has an opposite twin in $F$.
+
+\smallskip
+\noindent\textbf{Step 1 (Equality in the twin merge).} Every tight $F$ contains a twin pair: with no twins, the no-twin charging of~\cite[Section~3]{Kurz2026} yields $w(F) \ge 2|V(F)|$ at $q = 4$, and at $q = 5$ either $w(F) \ge 2|V(F)|$, or the closed dense component gives $w(F) = 24 > 22 \ge 2|V(F)| - 4$, or a strict replacement decreases $w - 2v$ by $2$ or $4$. Pick \emph{any} twin pair with apices $a, b$, merge $a, b \to z$, and partition $F'$ into minimal closed parts $F'_1, \dots, F'_r$ starting with the $2$-block projected twin pair. Writing $s_i, o_i$ for shared and private external symbols in part $F_i$, each $2$-block part has $o_i = 0$ and $w(F_i) = d \ge s_i$, while each larger part ($|F_i| > 2$) has $w(F_i) \ge 2o_i + 2$ if $s_i \le 1$ and $w(F_i) \ge 2o_i + 2s_i - 2$ if $s_i \ge 2$. Summing gives $w(F) \ge \sum (2o_i + s_i) \ge 2|V(F)| - 4$. Equality forces:
+\begin{enumerate}[label=(\roman*),nosep]
+\item every shared external symbol belongs to \emph{exactly two} parts;
+\item every $2$-block part has $d$ distinct shared external symbols (using $z$ once, no repeated symbols);
+\item every larger projected part $F'_i$ is tight and has \emph{exactly two} shared symbols ($s_i = 2$: indeed $s_i \le 1$ is strictly excluded because $2o_i + 2 > 2o_i + s_i$, and $s_i \ge 3$ because $2o_i + 2s_i - 2 > 2o_i + s_i$).
+\end{enumerate}
+Inducting on $|F|$ for absence of repeated symbols shows every block of $F$ is a simple set, and \emph{no block contains both apices of any twin pair}.
+
+\smallskip
+\noindent\textbf{Step 2 (Separation).} No larger part $J$ can share \emph{both} of its shared symbols $x, y$ with the same $2$-block part $D$. Otherwise the unmerged preimage $U$ of $J$ has $\partial U$ supported on $\{a, b\} \times \{x, y\}$, and because $D$ is the sole other part using $x, y$ (with $a$ on one sign and $b$ on the other across $d$ distinct body symbols), the coefficients of $\partial U$ at $ax, ay$ have equal sign $\pm 1$, giving signed degree $\pm 2$ at $a$, contradicting divisibility by $d \ge 3$.
+
+\smallskip
+\noindent\textbf{Step 3 (Inductive twin lifting).} Induct on $|F|$. Merge any twin pair $a, b \to z$ as in Step~1. Blocks in $2$-block parts lift to twins. In a larger projected tight part $G$, pick any block; by induction it has an opposite twin in $G$. If $z$ is absent from its body or lifts identically, the twin survives. Otherwise the pair in $G$ is $+PzC, -QzC$ ($|C| = d - 1$), lifting to $+PaC, -QbC$, while $\partial U_G$ is supported on $\{a, b\} \times \{x, y\}$. Some $c \in C$ must recur with $z$ in another block of $G$ (else $ac$ has coefficient $+1$ for all $c \in C$, violating support $\le 2$ at $d = 4$ or degree mod $3$ at $d = 3$). Merging $P, Q$ inside $G$ starting with $D_0 := (+PzC, -QzC)$, Step~1 puts $z, c$ in one other part $J_1$ of $G$, which by Step~2 must be a $2$-block part $+QzD', -PzD'$ ($|D'| = d - 1$, $P, Q \notin C \cup D'$). All $a$-coefficients of $\partial U_G$ arise from $D_0$ and $J_1$; Table~\ref{tab:z-body-lifts} exhausts all four lifts of $J_1$.
+\begin{table}[ht]
+\centering
+\caption{Exhaustive lift outcomes for $J_1 = (+QzD', -PzD')$ in Step~3.}
+\label{tab:z-body-lifts}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lift of $(+QzD', -PzD')$ & $a$-coefficients of $\partial U_G$ & Outcome \\
+\midrule
+$(a, a)$ & $+1$ on $C$ and $Q$ ($P, D'$ cancel) & $\ge d \ge 3$ nonzero pairs; contradiction \\
+$(b, b)$ & $+1$ on $C$ and $P$ & $\ge d \ge 3$ nonzero pairs; contradiction \\
+$(a, b)$ & positive on $P, Q$, and $C \cup D'$ & $\ge d + 1 \ge 4$ nonzero pairs; contradiction \\
+$(b, a)$ & supported on $C - D'$ & support $\le 2$, $|C \cap D'| = d - 2$; twin found \\
+\bottomrule
+\end{tabular}
+\end{table}
+Hence $J_1$ lifts to $+QbD', -PaD'$ with $|C \cap D'| = d - 2$ ($C \neq D'$ by minimality of $G$), so $+PaC$ and $-PaD'$ share $d$ vertices (and symmetrically $+QbD', -QbC$).
+
+For any simple edge-connected mixed closed $K_q$-trade ($q \in \{4, 5\}, b > 0$), tightness $w(F) = 2v - 4$ is thus impossible, so $2(e - qv)/q = d|\calT_1| - 2v$ is at least $-3$ at $q = 4$ (giving $2e - 8v \ge -12$) and, by parity, at least $-2$ at $q = 5$ (giving $2e - 10v \ge -10$).
+\end{proof}
+
+\subsection{Reciprocal Credits for All \texorpdfstring{$q \ge 9$}{q >= 9} and Parametric Sharpness Witnesses}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-mixed} for $q \ge 9$ and Sharpness for All $q \ge 4$]
+For $q \in \{6, 7, 8\}$, Theorem~\ref{thm:main-mixed} is established in~\cite[Theorem~3]{Kurz2026} (which also gives $e \ge 9v + 9$ at $q = 9$ via parity). Now let $q \ge 9$ ($d := q - 1 \ge 8$) and $b > 0$. Recall from~\cite[Section~4]{Kurz2026} that, letting $X$ be the vertices of the $2b$ residual blocks, $P$ the number of unmatched residual edges per sign, $L$ the number of twin body slots, and $B_*$ the number of residual blocks containing at least two singletons,
+\begin{equation}\label{eq:L-Bstar-recall}
+\frac{2(e - qv)}{q} \;=\; L + db - 2v,
+\qquad
+L \;\ge\; 2|V \setminus X| + P + \frac{B_*}{2}.
+\end{equation}
+Thus it suffices to prove $db + P + \frac{B_*}{2} - 2|X| \ge q - 7$. When $b = 1$, the two opposite residual blocks meet in $j \le q - 2$ points, giving $P = \binom{q}{2} - \binom{j}{2}$, $|X| = 2q - j$, $B_* = 2$, and a concave quadratic in $j \in [0, q - 2]$ whose minimum at $j = q - 2$ equals $q - 7$ exactly.
+
+Now assume $b \ge 2$. Initial credits $c(x, A) := 1 - \frac{4}{s_x} + \frac{u(x, A)}{2}$ sum to $2qb - 4|X| + 2P$; omitting $B_*$, replace each nonsingleton credit by $g(x, A) := 1 - \frac{2}{\max(1, h)} + \frac{u(x, A)}{2}$ (keeping $g(x, A) = \frac{q - 7}{2} \ge 1$ at singletons), where $h = h(x, A)$ counts opposite residual blocks matching an edge of $A$ at $x$. At any nonsingleton $x$ with $i, j$ incidences per sign, total deductions satisfy $\frac{2i}{j} + \frac{2j}{i} \ge 4$ (or $2s_x \ge 4$ if one-signed), so total credit only decreases, and $g \ge 0$ always (as $h \le 1 \implies u \ge 2$). We show every residual block $A$ has total credit at least $1 + \frac{q - 7}{b}$:
+\begin{itemize}[nosep]
+\item If $A$'s maximum opposite intersection satisfies $r \le 3$, then $2h + u \ge q - 1 \ge 8$ gives $g \ge \frac{1}{3}$ for $h \ge 3$ and $g \ge 1$ for $h \le 2$ (including singletons). If $b \ge 3$, $q/3 \ge 1 + \frac{q - 7}{b}$; if $b = 2$, $h \le 2$ gives $\ge q > 1 + \frac{q - 7}{2}$.
+\item If $4 \le r \le q - 2$, fix an opposite block $B_0$ attaining $r$ and set $n := q - r \ge 2$. Every $y \in A \setminus B_0$ has $h \le b - 1$ and $h + u \ge r$, and satisfies $n \cdot g(y, A) \ge 1 + \frac{n + r - 7}{b}$: for singletons or $h = 0$, $n\frac{q - 7}{2} \ge q - 7 \ge 1 + \frac{q - 7}{2}$; for $h = 1$, $g \ge \frac{r - 3}{2} \ge \frac{1}{2}$ gives $2g \ge r - 3 \ge 1 + \frac{r - 5}{b}$ at $n = 2$ and slope $\ge \frac{1}{2} \ge \frac{1}{b}$; for $h \ge 2$, $b \ge h + 1$ and $u \ge (r - h)_+$ give slope $1 - \frac{2}{h} + \frac{(r - h)_+}{2} \ge \frac{1}{h + 1}$ and $n = 2$ margin minimized at $r = h$, where it equals $\frac{2h - 4}{h(h + 1)} \ge 0$.
+\end{itemize}
+Summing over all $2b$ residual blocks gives $db + P - 2|X| \ge q - 7$.
+
+\smallskip
+\noindent\emph{Sharpness for all $q \ge 4$.} Take residual blocks $+(C \cup \{a, b\})$ and $-(C \cup \{x, y\})$ ($|C| = q - 2$). For each triple $(u, v, Z) \in \{(a, x, C \cup \{b\}),\; (b, y, C \cup \{x\})\}$ ($|Z| = d$), attach a private $d \times (d - 1)$ cell array enlarging row~$i$ by the $i$-th element of $Z$, giving rows apex $v$ positively and $u$ negatively, and columns apex $u$ positively and $v$ negatively. Internal cell edges and spokes cancel, leaving $(v - u) \cdot Z$, which cancels the residual difference exactly (the intermediate edge $bx$ appears once per sign). This yields a simple edge-connected closed $K_q$-trade with $b = 1$, $v = q + 2 + 2d(d - 1)$, $e = (4q - 5)\binom{q}{2}$, and $2e - 2qv = q(q - 7)$ for every $q \ge 4$.
+\end{proof}
+
+\section{Computational Verification, Open Problems, and Disclosure}\label{sec:verification}
+
+\paragraph{Computational verification.}
+The proofs in Sections~\ref{sec:prelim}--\ref{sec:mixed-gap} are self-contained mathematical proofs for human readers (except for the four finite numerical maxima $\frac{318}{109}, \frac{53}{14}, \frac{227}{49}$ in Theorem~\ref{thm:main-bipartite}(3) and $\frac{230}{13}$ in Theorem~\ref{thm:main-hyper}(3), which are certified by exact integer max-flow and exact $2^{18}$ subset zeta transforms). As an independent check across all constructions and inequalities, \texttt{bash verify/verify\_all.sh} executes five deterministic standard-library Python suites under \texttt{python3 -B -W error} (zero warnings, exit code~$0$):
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \nolinkurl{verify_cycles_and_bipartite.py}: subdivided-octahedron planar cycle trades ($\ell = 3..40$), linear Euler-tour $C_\ell$ absorbers ($\ell = 4..11$, exact max-flow rooted and ordinary checks), $K_{2,t}$ Euler-tour transformers ($t = 2..6$), and unified $K_{2,3}$ binary-rank checks.
+\item \nolinkurl{verify_mixed_and_strips.py}: both parametric $b = 1$ mixed-trade sharpness families ($q = 4..14$), $335{,}160$ reciprocal credit profiles ($q = 9..40$), and $12$ linear strip star transformers.
+\item \nolinkurl{verify_hypergraph_and_simplex.py}: cross-polytope parity sums ($r = 3..5$), $\F_p$ suspensions and hinge chains, exact $\F_4$ $K_5^{(3)}$ subset zeta transform ($310/13$), simplex zeta-transform chains ($r = 2..6$), balanced partite anchor lifts, and $10$ holonomy cover stress tests.
+\item \nolinkurl{verify_degeneracy_and_129_20.py}: connector-first rooted degeneracy hinges for simplices ($r = 2..7$) and $\F_p/\F_4$ polynomials, $3$-spoke cone-stress rank certificates on $7$- and $13$-vertex $\R P^2$ and $7$-vertex torus links, exact rational discharging tables, Reed--Muller / Krotov volume gap checks, and hypothesis-(H) credit positivity.
+\item \nolinkurl{verify_pendant_bipartite_and_barriers.py}: exact $2^{18}$ subset zeta transform of the $18$-vertex $\F_2^2 \times \F_2^2$ $K_5^{(3)}$ suspension (certifying rooted maximum $\frac{230}{13}$ at all $48$ blocks and ordinary maximum $\frac{239}{15}$), exact rational elimination certificate for $e \ge 4 + \frac{1087}{164}(v - 4)$ and $s_4 = \frac{3589}{328}$, exact $H_d < 11.71$ and overlap-charging verification for $d = 4..512$ (confirming $\frac{7}{8}2^r$ at $r \ge 79$ and $\frac{15}{16}2^r$ at $r \ge 175$), Kalai--Nevo--Novik slope checks ($\frac{62}{9}, \frac{104}{15}$), pendant-edge exact-attainment absorbers (paw graph, $3$-uniform pendant hypergraphs, and linear hypertree non-attainment), loose $r$-cycle parity chains and exact densities, $K_{s,s}$ depth-$1$ ($s = 3, 4, 5$) and depth-$2$ ($s = 3$) trades with exact max-flow rooted/ordinary certificates ($\frac{38}{13}, \frac{318}{109}, \frac{53}{14}, \frac{227}{49}$), $K_{s,s}$ cluster-inequality exact fraction sweep ($3 \le s \le 30$), sparse $K_{3,3}$ slope-$\frac{18}{7}$ trades, and $K_4^-$ Kotzig compatible Euler-tour tube verification.
+\end{enumerate}
+The baseline graph-clique resolution $\dabs(K_q) = q$ ($q \ge 3$) is formalized unconditionally in Lean~4 in~\cite{Kurz2026}; the new results of this paper are proved on paper and checked in Python, not yet formalized in Lean~4.
+
+\paragraph{Open problems.}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{Exact unrestricted simplex density:} Close $\frac{1087}{164} \le \dabsr{3}(K_4^{(3)}) \le 7$, $\frac{3589}{328} \le \dabsr{4}(K_5^{(4)}) \le 15$, and $\frac{d}{d + H_d}\,2^r \le \dabsr{r}(K_{r + 1}^{(r)}) \le 2^r - 1$ ($r \ge 5$). Is $\dabsr{r}(K_{r + 1}^{(r)}) = 2^r - 1$ exactly without partiteness?
+\item \emph{Arbitrary nonadjacent singularities:} Prove (or refute) exact slope~$7$ for unpinched nonadjacent singularities without the restriction $\rho \le 2B$ (a suspension of a singular surface has $\rho = 3B$). Whether separated singularities have slope~$7$ without hypothesis~(H) is the conjecture in Remark~\ref{rem:without-H}.
+\item \emph{Finite-$q$ hypergraph cliques and Steiner trade volumes:} Close $\frac{66}{5} \le \dabsr{3}(K_5^{(3)}) \le \frac{230}{13}$ and $36 \le \Ddeg(K_5^{(3)}) \le 48$, and determine exact values of $\nu_t(k)$ for $t \ge 3$.
+\item \emph{Balanced bipartite graphs and the diamond:} Determine exact values of $\dabs(K_{3,3}) \in [\frac{9}{4}, \frac{318}{109}]$, $\dabs(K_{s,s}) \in [\frac{2s^2}{3s - 1}, s)$ ($s \ge 3$), and $\dabs(K_4^-) \in [2, 3]$, as well as tight hypergraph cycles $C_\ell^{(r),\mathrm{tight}}$.
+\end{enumerate}
+
+\paragraph{AI-assistance disclosure.}
+Frontier AI reasoning and coding systems (Anthropic Claude, Google Gemini, and OpenAI Codex) assisted under the author's direction with proof exploration, independent adversarial checking, and Python verification scripts. Every proof step, theorem statement, and verification check was reviewed and verified by the author, who takes sole responsibility for this manuscript. This manuscript has not yet undergone independent human expert peer review.
+
+\FloatBarrier
+
+{\small\raggedright
+\begin{thebibliography}{24}
+\setlength{\itemsep}{2pt plus 1pt}
+
+\bibitem{BKLO2016}
+B.~Barber, D.~K\"uhn, A.~Lo, and D.~Osthus,
+\emph{Edge-decompositions of graphs with high minimum degree},
+Adv.\ Math.\ \textbf{288} (2016), 337--385.
+
+\bibitem{CruickshankJacksonTanigawa2024}
+J.~Cruickshank, B.~Jackson, and S.~Tanigawa,
+\emph{Global rigidity of triangulated manifolds},
+Adv.\ Math.\ \textbf{458} (2024), 109953, \href{https://arxiv.org/abs/2204.02503}{\texttt{arXiv:2204.02503}}.
+
+\bibitem{DKP2024}
+M.~Delcourt, T.~Kelly, and L.~Postle,
+\emph{Clique Decompositions in Random Graphs via Refined Absorption},
+preprint, \href{https://arxiv.org/abs/2402.17857}{\texttt{arXiv:2402.17857}} (2024).
+
+\bibitem{DKP2024b}
+M.~Delcourt, T.~Kelly, and L.~Postle,
+\emph{A short proof of the existence of $K_q^r$-absorbers},
+preprint, \href{https://arxiv.org/abs/2412.09710}{\texttt{arXiv:2412.09710}} (2024).
+
+\bibitem{DelcourtPostle2024}
+M.~Delcourt and L.~Postle,
+\emph{Refined absorption: a new proof of the Existence Conjecture},
+preprint, \href{https://arxiv.org/abs/2402.17855}{\texttt{arXiv:2402.17855}} (2024).
+
+\bibitem{Fogelsanger1988}
+A.~Fogelsanger,
+\emph{The generic rigidity of minimal cycles},
+Ph.D.\ thesis, Cornell University (1988).
+
+\bibitem{FranklPach1983}
+P.~Frankl and J.~Pach,
+\emph{On the number of sets in a null $t$-design},
+European J.\ Combin.\ \textbf{4} (1983), 21--23.
+
+\bibitem{GKLO2023}
+S.~Glock, D.~K\"uhn, A.~Lo, and D.~Osthus,
+\emph{The existence of designs via iterative absorption: hypergraph $F$-designs for arbitrary $F$},
+Mem.\ Amer.\ Math.\ Soc.\ \textbf{284} (2023), no.~1406, \href{https://arxiv.org/abs/1611.06827}{\texttt{arXiv:1611.06827}}.
+
+\bibitem{GrayRamsay2000}
+B.~D.~Gray and C.~Ramsay,
+\emph{On the spectrum of Steiner $(v, k, t)$ trades~I},
+J.\ Combin.\ Math.\ Combin.\ Comput.\ \textbf{34} (2000), 133--158.
+
+\bibitem{HendersonPostle2025}
+C.~Henderson and L.~Postle,
+\emph{On the Hypergraph Nash--Williams' Conjecture},
+preprint, \href{https://arxiv.org/abs/2512.04071}{\texttt{arXiv:2512.04071}} (2025).
+
+\bibitem{HoorfarKhosrovshahi2005}
+A.~Hoorfar and G.~B.~Khosrovshahi,
+\emph{On the minimum volume of Steiner $(v, k, t)$ trades},
+Ars Combin.\ \textbf{75} (2005), 195--204.
+
+\bibitem{Hwang1986}
+H.~L.~Hwang,
+\emph{On the structure of $(v, k, t)$ trades},
+J.\ Statist.\ Plann.\ Inference \textbf{13} (1986), 179--191.
+
+\bibitem{JoosSmith2026}
+F.~Joos and Z.~Smith,
+\emph{Fractional clique decompositions in random hypergraphs},
+preprint, \href{https://arxiv.org/abs/2609.29943}{\texttt{arXiv:2609.29943}} (2026).
+
+\bibitem{KalaiNevoNovik2016}
+G.~Kalai, E.~Nevo, and I.~Novik,
+\emph{Bipartite rigidity},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), 5515--5545, \href{https://arxiv.org/abs/1312.0209}{\texttt{arXiv:1312.0209}}.
+
+\bibitem{KasamiTokura1970}
+T.~Kasami and N.~Tokura,
+\emph{On the weight structure of Reed--Muller codes},
+IEEE Trans.\ Inform.\ Theory \textbf{16} (1970), 752--759.
+
+\bibitem{Keevash2018}
+P.~Keevash,
+\emph{The existence of designs~II},
+preprint, \href{https://arxiv.org/abs/1802.05900}{\texttt{arXiv:1802.05900}} (2018).
+
+\bibitem{Keevash2026}
+P.~Keevash,
+\emph{The existence of designs},
+Ann.\ of Math.\ (to appear, accepted 2026), \href{https://arxiv.org/abs/1401.3665}{\texttt{arXiv:1401.3665}}.
+
+\bibitem{KleeNovik2016}
+S.~Klee and I.~Novik,
+\emph{Lower bound theorems and a generalized lower bound conjecture for balanced simplicial complexes},
+Mathematika \textbf{62} (2016), 441--477, \href{https://arxiv.org/abs/1409.5094}{\texttt{arXiv:1409.5094}}.
+
+\bibitem{Kotzig1968}
+A.~Kotzig,
+\emph{Moves without forbidden transitions in a graph},
+Mat.\ \v{C}asopis Sloven.\ Akad.\ Vied \textbf{18} (1968), 76--80.
+
+\bibitem{Krotov2019}
+D.~S.~Krotov,
+\emph{The minimum volume of subspace trades},
+Discrete Math.\ \textbf{342} (2019), 2962--2969, \href{https://arxiv.org/abs/1811.00015}{\texttt{arXiv:1811.00015}}.
+
+\bibitem{Kurz2026}
+J.~Kurz,
+\emph{Complete Resolution of Delcourt--Kelly--Postle Conjecture~11.3: Exact $K_q$-Absorber Density $d_{\mathrm{abs}}(K_q) = q$ for Every $q \ge 3$},
+Zenodo preprint, \href{https://doi.org/10.5281/zenodo.25657657}{\texttt{doi:10.5281/zenodo.25657657}} (2026).
+
+\bibitem{MahabadugeSimkin2025}
+G.~Mahabaduge and M.~Simkin,
+\emph{On fractional triangle decompositions of random graphs},
+preprint, \href{https://arxiv.org/abs/2511.15877}{\texttt{arXiv:2511.15877}} (2025).
+
+\bibitem{Oba2025}
+R.~Oba,
+\emph{Rigidity of Balanced Minimal Cycle Complexes},
+SIAM J.\ Discrete Math.\ \textbf{39} (2025), 681--697, \href{https://arxiv.org/abs/2310.05005}{\texttt{arXiv:2310.05005}}.
+
+\bibitem{Ryser1957}
+H.~J.~Ryser,
+\emph{Combinatorial properties of matrices of zeros and ones},
+Canad.\ J.\ Math.\ \textbf{9} (1957), 371--377.
+
+\bibitem{Tran2026}
+T.~Tran,
+\emph{The threshold for fractional clique decompositions of random hypergraphs, via matrix scaling},
+preprint, \href{https://arxiv.org/abs/2610.00924}{\texttt{arXiv:2610.00924}} (2026).
+
+\end{thebibliography}
+}
+
+\end{document}

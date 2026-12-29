@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "How Sparse Can an Absorber Be? Exact Thresholds, Rooted Degeneracy, and Hypergraph Barriers"
+message: "If you use this manuscript or verification suite, please cite this work. Verification scripts and code are licensed under MIT; the manuscript, README, and assets are licensed under CC BY 4.0 (see LICENSE)."
+type: software
+repository-code: "https://github.com/jameskurz-personal/absorber-density-barriers"
+authors:
+  - family-names: Kurz
+    given-names: James
+    email: james.kurz@gmail.com
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0005-1784-7675"
+date-released: "2026-12-29"
+license: MIT
+license-url: "https://github.com/jameskurz-personal/absorber-density-barriers/blob/main/LICENSE"
+keywords:
+  - absorbers
+  - extremal combinatorics
+  - graph decompositions
+  - hypergraph decompositions
+  - Steiner trades
+  - rooted degeneracy
+  - combinatorial designs
+preferred-citation:
+  type: article
+  title: "How Sparse Can an Absorber Be? Exact Thresholds, Rooted Degeneracy, and Hypergraph Barriers"
+  authors:
+    - family-names: Kurz
+      given-names: James
+      orcid: "https://orcid.org/0009-0005-1784-7675"
+  year: 2026
+  notes: "Preprint; MSC 2020: 05C70 (primary), 05C65, 05B07, 52C25"
