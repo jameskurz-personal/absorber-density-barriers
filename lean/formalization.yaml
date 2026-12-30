@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Absorber Densities of Graphs and Hypergraphs (v2.0): Lean 4.37.0 Partial Formalization"
+  description: >-
+    Lean 4.37.0 formalization library (DKPAbsorberBarrier, v2.0) accompanying
+    the v2.0 manuscript "Absorber Densities of Graphs and Hypergraphs". Across
+    30 library modules (64,710 lines) and 4 top-level files
+    (DKPAbsorberBarrier.lean, PalomarSolution.lean, Audit.lean, and
+    Mathlib-only PalomarChallenge.lean, totaling 1,939 lines, for 66,649 lines
+    across 34 Lean 4.37.0 files, every file carrying the `module` header), the
+    library compiles cleanly under `lake build --wfail` with zero `sorry` in
+    proofs, zero `admit`, zero `native_decide`, zero warnings, and strictly
+    standard axioms [propext, Classical.choice, Quot.sound] across all 266
+    audited declarations (217 core declarations across all 30 modules plus 49
+    Palomar solution twins).
+    Formalized v2.0 theorems include:
+    (1) Universal pendant-edge dichotomy for all r >= 2 (`dAbsF_eq_mr`,
+    `admissible_dAbsF`, `dAbsF_paw`, `paw_admissible_two` in
+    PendantEdgeDichotomy.lean);
+    (2) Exact graph cycle absorber density `d_abs(C_b) = b / (b - 2)` for all
+    b >= 3 with strict non-attainment (`dAbsCycle_eq_all_l`,
+    `admissibleCycle_gt_all_l`, `admissibleCycle_add_eps`,
+    `closed_cycle_trade_sharp_bound` in CycleDensityBarrier.lean);
+    (3) Exact complete bipartite absorber density `d_abs(K_{2,t}) = 2` for all
+    t >= 2 (both even and odd t) with strict non-attainment (`dAbsK2t_eq_two`,
+    `admissibleK2t_gt_two`, `admissibleK2t_add_eps` in EvenBipartiteBarrier.lean);
+    (4) Complete all-q graph clique resolution `d_abs(K_q) = q` (DAbsAllQ.lean),
+    universal exact mixed-trade gap `2e - 2qv >= q(q - 7)` for all q >= 4
+    (MixedExactGap.lean), and linear-size `O_q((m + 1) / eps)` dense
+    K_q-absorbers (LinearStripAbsorber.lean);
+    (5) Cross-polytope simplex booster density, chain averaging, and conditional
+    holonomy/simplex elimination inequalities (SimplexHypergraphBarrier.lean).
+    Paper-only hypergraph results (r-uniform overlap cycles C_b^(r,l) for
+    1 <= l < r/2 and boundary separation at l = r/2, K_{s,s} < s, asymptotic
+    hypergraph clique and simplex thresholds, and unrestricted K_4^(3) >= 1087/164)
+    are proved in paper/paper.tex and cross-checked by verify/verify_all.sh,
+    and are explicitly NOT claimed as formalized in Lean 4.
+  repository: "https://github.com/jameskurz-personal/absorber-density-barriers"
+  license: "MIT"
+  authors:
+    - name: "James Kurz"
+      email: "james.kurz@gmail.com"
+      orcid: "0009-0005-1784-7675"
+      affiliation: "Independent Researcher"
+
+sources:
+  - title: "Absorber Densities of Graphs and Hypergraphs"
+    authors:
+      - James Kurz
+    id: "absorber-density-barriers-v2"
+    type: paper
+    location: "https://github.com/jameskurz-personal/absorber-density-barriers"
+    relationship: partial_formalization
+    author_endorsement: participated
+
+toolchain:
+  lean: "leanprover/lean4:v4.37.0"
+  build_command: "cd lean && ./verify_all.sh"
+
+verification:
+  gates:
+    - "Toolchain and source hygiene (34 module-headed Lean 4.37.0 files, 66,649 lines, 0 sorry in proofs)"
+    - "Strict build: lake build --wfail (0 warnings, 0 errors)"
+    - "Kernel replay: leanchecker across all built modules"
+    - "Axiom audit and sweep: 266 audited declarations (217 core + 49 Palomar twins), strictly [propext, Classical.choice, Quot.sound]"
+    - "Statement comparator: 49/49 PalomarChallenge theorems matched against PalomarSolution with 0 mismatches"
+
+scope:
+  formalized_in_lean:
+    - module: "DKPAbsorberBarrier.PendantEdgeDichotomy"
+      theorems: ["dAbsF_eq_mr", "admissible_dAbsF", "admissible_iff", "dAbsF_paw", "paw_admissible_two"]
+      boundary: "Covers r-uniform hypergraphs F (r >= 2) with a pendant edge meeting the rest at one vertex. Does not cover overlap cycles."
+    - module: "DKPAbsorberBarrier.CycleDensityBarrier"
+      theorems: ["dAbsCycle_eq_all_l", "admissibleCycle_gt_all_l", "admissibleCycle_add_eps", "closed_cycle_trade_sharp_bound"]
+      boundary: "Covers simple graph cycles (r = 2, length b >= 3) only. Does not formalize r >= 3 overlap cycles or the general closed-walk lemma."
+    - module: "DKPAbsorberBarrier.EvenBipartiteBarrier"
+      theorems: ["dAbsK2t_eq_two", "admissibleK2t_gt_two", "admissibleK2t_add_eps", "dAbsK2t_even_eq_two"]
+      boundary: "Covers simple graph K_{2,t} for all t >= 2 (even and odd). Does not cover K_{s,t} for s >= 3."
+    - module: "DKPAbsorberBarrier.DAbsAllQ"
+      theorems: ["dAbs_eq_all_q", "admissible_gt_all_q", "admissible_q_add_eps"]
+      boundary: "Covers simple graph cliques K_q for all q >= 3."
+    - module: "DKPAbsorberBarrier.MixedExactGap"
+      theorems: ["closed_kq_trade_mixed_exact_all_q", "closed_kq_trade_pure_of_eq_sharp_all_q", "mixed_trade_exact_gap_sharp_all_q"]
+      boundary: "Covers nonempty disjoint edge-connected simple graph K_q-trades (q >= 4)."
+    - module: "DKPAbsorberBarrier.LinearStripAbsorber"
+      theorems: ["exists_linear_dense_kq_absorber"]
+      boundary: "Covers graph cliques K_q (q >= 3) with order O_q((m + 1) * k) at density q + 1/k. Does not cover hypergraph strips or random reserves."
+    - module: "DKPAbsorberBarrier.SimplexHypergraphBarrier"
+      theorems: ["crossBlocks_isKrPlus1Decomp", "crossEdges_booster_density", "cross_polytope_chain_averaging", "holonomy_elimination_56_9", "holonomy_elimination_19_3", "holonomy_defect_theorem", "holonomy_free_exact_seven", "simplex_r4_elimination_21_2", "partite_simplex_inductive_step", "simplex_doubling_strict_surplus", "flagship_simplex_doubling_surpluses"]
+      boundary: "Covers cross-polytope booster density, chain averaging assuming step inequalities and coverage, conditional arithmetic eliminations, and doubling surplus identities. Unconditional hypergraph simplex lower bounds and overlap-cycle thresholds are paper proofs only."
+  paper_only_not_formalized:
+    - "Exact r-uniform overlap-cycle thresholds C_b^(r,l) for 1 <= l < r/2 and boundary separation at l = r/2 (paper/paper.tex Section 4; verify/overlap_cycles/)."
+    - "Complete bipartite K_{s,t} <= s, refutation K_{s,s} < s (s >= 3), and diamond K_4^- in [2, 3] (paper/paper.tex Section 5)."
+    - "Hypergraph clique asymptotics d_abs^{[r]}(K_q^{(r)}) = (2/r! + o_r(1)) q^{2r-3}, K_5^{(3)} in [66/5, 230/13], and rooted degeneracy D_deg (paper/paper.tex Section 6)."
+    - "Unconditional asymptotic simplex lower bound (1 - O(1/r))(2^r - 1) and unrestricted K_4^{(3)} >= 1087/164 (paper/paper.tex Section 7)."
+
+disclosure:
+  notes: >-
+    AI systems assisted with proof discovery, Lean 4 formalization, and drafting;
+    the author has not manually verified every line of the proofs. Correctness of
+    the Lean-formalized theorems is independently guaranteed by the Lean 4.37.0
+    kernel, while paper-only hypergraph theorems have not yet undergone external
+    human peer review.

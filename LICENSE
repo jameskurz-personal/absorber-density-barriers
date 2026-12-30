@@ -1,7 +1,7 @@
 Dual-Licensed Repository
 ========================
 
-1. Code and verification scripts (`verify/`, `.github/`):
+1. Code, verification scripts, and Lean 4 formalization (`verify/`, `lean/`, `.github/`):
    Licensed under the MIT License (below).
 
 2. Manuscript and documentation (`paper/`, `README.md`, `assets/`):

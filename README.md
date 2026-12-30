@@ -1,53 +1,49 @@
-# How Sparse Can an Absorber Be? Exact Thresholds, Rooted Degeneracy, and Hypergraph Barriers
+# Absorber Densities of Graphs and Hypergraphs
 
-**Author:** James Kurz (`james.kurz@gmail.com`, [ORCID 0009-0005-1784-7675](https://orcid.org/0009-0005-1784-7675)), Independent Researcher
+**James Kurz** · Independent Researcher · [james.kurz@gmail.com](mailto:james.kurz@gmail.com) · [ORCID 0009-0005-1784-7675](https://orcid.org/0009-0005-1784-7675)
 
-![Social Preview](assets/social-preview.png)
+When four-cycles nearly cover a network, a small reserve of edges can help finish the job. The reserve must split into four-cycles both alone and with the leftover edges. The density needed for this flexibility can come arbitrarily close to two, but sometimes it must exceed two.
 
-## Why This Matters
+[Read the paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/paper.tex) · [Lean 4 formalization](lean/) · [Verification scripts](verify/)
 
-Try splitting a large network into identical small shapes, such as triangles, loops of five, or higher-order blocks joining three or more points at once. You can pack almost every link greedily, yet the last few leftover links rarely fit together on their own. Modern combinatorial design methods solve this by setting aside a small switching structure called an *absorber* in advance: it can be decomposed into copies of the target shape by itself, and it can also be decomposed together with any small leftover.
+## Main results
 
-In a sparse random network, there is a hard limit: an absorber that packs too many links into too few vertices simply will not appear. Earlier work by Delcourt, Kelly, and Postle (`arXiv:2402.17857`) introduced the absorber density threshold for graph cliques, and our companion work settled every graph clique at `d = q`, while leaving general graphs and higher-order hypergraphs open. Henderson and Postle (`arXiv:2512.04071`) also pointed out a full power-of-$q$ gap in the rooted degeneracy of hypergraph absorbers, where the sparsest known constructions grew like $q^{2r-2}$ against a suspected limit of $q^{2r-3}$.
+For a finite simple $r$-uniform hypergraph $F$ ($r \ge 2$), an absorber for an $F$-divisible remainder $L$ is an $r$-graph $A$ in which $V(L)$ is an independent set and both $A$ and $A \cup L$ decompose into edge-disjoint copies of $F$. The absorber density $d_{\mathrm{abs}}^{[r]}(F)$ is the infimum of densities $d$ that permit bounded-size absorbers for all divisible remainders on prescribed root sets.
 
-This paper uncovers a sharp structural split across all graphs and uniform hypergraphs. Whenever a target shape has a single dangling (pendant) edge attached to the rest of the shape, the absorber limit collapses all the way to the trivial copy-containment baseline and is even achieved exactly. Once every edge is locked inside higher-degree structure, hidden trades take over: we pin down exact thresholds for all graph cycles, loose hypergraph cycles, and $K_{2,t}$, refute the natural expectation $d_{\mathrm{abs}}(K_{s,s}) = s$ for every $s \ge 3$ (starting with $K_{3,3} \le 318/109 < 3$), close the hypergraph rooted-degeneracy scaling gap (with an exact unrestricted formula for every simplex), determine the leading hypergraph clique density in every uniformity, determine the unrestricted simplex density threshold asymptotically across all dimensions as $(1 - O(1/r))(2^r - 1)$, and establish sharp new barriers for tetrahedra and $K_5^{(3)}$.
+- **Graph cycles and hypergraph overlap cycles (Theorem 2).** For every graph cycle $C_b$ ($b \ge 3$), $d_{\mathrm{abs}}(C_b) = b/(b - 2)$, and this infimum is not attained on cycle remainders $C_{kb}$ ($k \ge 2$). For $r$-uniform cycles $C_b^{(r,\ell)}$ of length $b \ge 3$ with consecutive overlap $1 \le \ell < r/2$, the density is $b/[b(r - \ell) - 2\ell]$, unattained on $C_{2b}^{(r,\ell)}$. At half overlap ($r = 2\ell$, $\ell \ge 2$), the same formula holds for bundled divisible remainders, while for unrestricted legal remainders and $b > 6\ell$ the density exceeds it, with $d_{\mathrm{abs}}^{[2\ell]}(C_b^{(2\ell,\ell)}) \ge 1/(\ell - 1/3)$. Graph cycles are formalized in Lean 4.37.0; the $r$-uniform overlap-cycle theorems are proved on paper and cross-checked with exact integer max-flow scripts.
+- **Motifs with a pendant edge (Theorem 1 & Corollary 1.1).** Suppose $F$ has at least two edges, no isolated vertices, and a pendant edge meeting another edge of $F$. Then $d_{\mathrm{abs}}^{[r]}(F) = m_r(F)$, the copy-containment floor. This infimum is attained whenever $m_r(F) > 1/(r - 1)$ (for example, the paw graph attains $2$). Linear $r$-uniform hypertrees equal $1/(r - 1)$ and are unattained on an $e(F)$-edge matching. In particular, letting $K_q^+$ denote $K_q$ with one pendant edge ($q \ge 3$), $d_{\mathrm{abs}}(K_q^+) = (q + 1)/2$ (attained) whereas $d_{\mathrm{abs}}(K_q) = q$ (not attained): absorber density is not monotone under taking supergraphs, and adding one pendant edge nearly halves it. Formalized in Lean 4.37.0.
+- **Bipartite graphs, hypergraph cliques, and simplices (Theorem 3).** For every $t \ge 2$, $d_{\mathrm{abs}}(K_{2,t}) = 2$ (unattained on $C_{4t}$; formalized in Lean 4.37.0), while for every $s \ge 3$, $2s^2/(3s - 1) \le d_{\mathrm{abs}}(K_{s,s}) < s$ (refuting $d_{\mathrm{abs}}(K_{s,s}) = s$, with $9/4 \le d_{\mathrm{abs}}(K_{3,3}) \le 318/109$). For fixed $r \ge 3$ as $q \to \infty$, $d_{\mathrm{abs}}^{[r]}(K_q^{(r)}) = (2/r! + o_r(1))q^{2r - 3}$ and rooted degeneracy satisfies $D_{\mathrm{deg}}(K_q^{(r)}) = (2/(r - 1)! + o_r(1))q^{2r - 3}$, with $D_{\mathrm{deg}}(K_{r + 1}^{(r)}) = r \cdot 2^{r - 1}$ for all $r \ge 2$. For simplices, $d_{\mathrm{abs}}^{[r]}(K_{r + 1}^{(r)}) = (1 - O(1/r))(2^r - 1)$ (exact $2^r - 1$ in the balanced partite setting), and $1087/164 \le d_{\mathrm{abs}}^{[3]}(K_4^{(3)}) \le 7$. Except for $K_{2,t}$ and supporting simplex arithmetic lemmas, these results are proved on paper.
 
-## Main Results
+For the separate paper on graph cliques ($d_{\mathrm{abs}}(K_q) = q$ for all $q \ge 3$), see [`clique-absorber-density`](https://github.com/jameskurz-personal/clique-absorber-density).
 
-- **Universal pendant-edge dichotomy (Theorem 1):** For every graph or $r$-graph $F$ ($r \ge 2$, $e(F) \ge 2$, no isolates) containing a pendant edge meeting another edge, $d_{\mathrm{abs}}^{[r]}(F) = m_r(F)$, and the value is **attained** whenever $m_r(F) > 1/(r - 1)$ (for example, the paw graph attains $2$). Linear $r$-uniform hypertrees equal $1/(r - 1)$, unattained.
-- **Exact graph and loose hypergraph cycles (Theorem 2):** Determines $d_{\mathrm{abs}}(C_\ell) = \frac{\ell}{\ell - 2}$ for every $\ell \ge 3$ (unattained, with optimal linear absorber order $O_\ell(m(1 + 1/\varepsilon))$ for $\ell \ge 4$) and $d_{\mathrm{abs}}^{[r]}(C_\ell^{(r),\mathrm{loose}}) = \frac{\ell}{\ell(r - 1) - 2}$ for every $\ell \ge 3, r \ge 3$ (unattained).
-- **Complete bipartite classification, refutation of $d_{\mathrm{abs}}(K_{s,s}) = s$, and diamond $K_4^-$ (Theorem 3):** Proves exact $d_{\mathrm{abs}}(K_{2,t}) = 2$ for every $t \ge 2$ (even and odd, unattained), $d_{\mathrm{abs}}(K_{s,t}) \le s$ for all $t \ge s \ge 2$ (so $d_{\mathrm{abs}}(K_{s,t}) \to s$ as $t \to \infty$), and $\frac{2s^2}{3s - 1} \le d_{\mathrm{abs}}(K_{s,s}) < s$ for every $s \ge 3$, refuting $d_{\mathrm{abs}}(K_{s,s}) = s$, with certified bounds $\frac{9}{4} \le d_{\mathrm{abs}}(K_{3,3}) \le \frac{318}{109} < 3$, $d_{\mathrm{abs}}(K_{4,4}) \le \frac{53}{14}$, and $d_{\mathrm{abs}}(K_{5,5}) \le \frac{227}{49}$. Also tightens the diamond to $2 \le d_{\mathrm{abs}}(K_4^-) \le 3$.
-- **Hypergraph clique density, trade volume, and $K_5^{(3)}$ (Theorem 4):** For fixed $r \ge 3$ as $q \to \infty$, proves $d_{\mathrm{abs}}^{[r]}(K_q^{(r)}) = (2/r! + o_r(1))q^{2r-3}$ and minimum strength-$t$ Steiner trade volume $\nu_t(k) = (2 + o_t(1))k^{t-1}$ ($t \ge 3$), alongside the exact closed-form prime-power suspension bound $D_{\mathrm{sus}}$ and sharpened finite bounds $\frac{66}{5} \le d_{\mathrm{abs}}^{[3]}(K_5^{(3)}) \le \frac{230}{13}$ ($\frac{66}{5}$ inadmissible).
-- **Rooted degeneracy of hypergraph absorbers (Theorem 5):** Closes the scaling gap noted by Henderson and Postle (`arXiv:2512.04071`), proving $D_{\mathrm{deg}}(K_q^{(r)}) = (2/(r - 1)! + o_r(1))q^{2r-3}$ as $q \to \infty$ (fixed $r \ge 3$) and the exact unrestricted simplex value $D_{\mathrm{deg}}(K_{r+1}^{(r)}) = r \cdot 2^{r-1}$ for every $r \ge 2$.
-- **Asymptotically exact unrestricted simplex density and balanced partite equality (Theorem 6):** Proves $\frac{r + 1}{r + 12.71}\,2^r \le d_{\mathrm{abs}}^{[r]}(K_{r+1}^{(r)}) \le 2^r - 1$ for all $r \ge 3$ (lower endpoint inadmissible), establishing $d_{\mathrm{abs}}^{[r]}(K_{r+1}^{(r)}) = (1 - O(1/r))(2^r - 1)$ via Kasami--Tokura pair-factor structure and overlap charging (the finite formula beats the $\frac{3}{2}$ factor from $r \ge 18$ onward, exceeding $\frac{7}{8}2^r$ at $r \ge 79$ and $\frac{15}{16}2^r$ at $r \ge 175$), together with exact balanced $(r + 1)$-partite equality $d_{\mathrm{abs}}^{\mathrm{part}}(K_{r+1}^{(r)}) = 2^r - 1$ (unattained, via an elementary anchor lift).
-- **Unrestricted tetrahedron barrier $\frac{1087}{164}$ and nonadjacent-singularity theorems (Theorem 7):** Raises the unrestricted $K_4^{(3)}$ barrier to $e \ge 4 + \frac{1087}{164}(v - 4)$ ($d_{\mathrm{abs}}^{[3]}(K_4^{(3)}) \ge 6 + \frac{103}{164} \approx 6.62805$, lifting $K_5^{(4)}$ to $\frac{3589}{328} \approx 10.94207$) via a local three-sheeted cover pivot lemma, proves sharp slope $7$ under seam-edge hypothesis (H), and uses Kalai--Nevo--Novik $(2, 2)$-bipartite rigidity to prove $e \ge \frac{62}{9}v - 24$ ($e \ge \frac{104}{15}v - 24$ for $\mathbb{R}P^2$ links) and $\varphi \ge 4B - 3L - \rho/2 \ge B - \rho/2$ (exact slope $7$ whenever $\rho \le 2B$) for unpinched nonadjacent singularities.
-- **Exact all-$q$ mixed-trade stability for graph cliques (Theorem 8):** Complementing $d_{\mathrm{abs}}(K_q) = q$, proves $2e(G) - 2qv(G) \ge q(q - 7)$ for every mixed simple edge-connected closed $K_q$-trade ($q \ge 4$, $b > 0$), attained with equality for every $q \ge 4$.
-
-## Repository Layout
-
-- [paper/paper.tex](paper/paper.tex) and [paper/paper.pdf](paper/paper.pdf): Complete self-contained manuscript.
-- [verify/verify_all.sh](verify/verify_all.sh): Single-command runner executing all five deterministic standard-library Python suites under `python3 -B -W error`:
-  - `verify_cycles_and_bipartite.py`: Subdivided-octahedron cycle trades ($\ell = 3..40$), linear Euler-tour $C_\ell$ absorbers ($\ell = 4..11$), $K_{2,t}$ Euler-tour transformers ($t = 2..6$), and $K_{2,3}$ binary-rank checks.
-  - `verify_mixed_and_strips.py`: Both parametric $b = 1$ mixed-trade sharpness families ($q = 4..14$), $335{,}160$ reciprocal credit profiles ($q = 9..40$), and $12$ linear strip star transformers.
-  - `verify_hypergraph_and_simplex.py`: Cross-polytope parity sums ($r = 3..5$), $\mathbb{F}_p$ polynomial suspensions and hinge chains, exact $\mathbb{F}_4$ $K_5^{(3)}$ subset zeta transform, simplex zeta-transform chains ($r = 2..6$), balanced partite anchor lifts, and $10$ holonomy cover stress tests.
-  - `verify_degeneracy_and_129_20.py`: Connector-first rooted degeneracy hinges ($r = 2..7$ simplices and $\mathbb{F}_p/\mathbb{F}_4$ polynomials), $3$-spoke cone-stress rank certificates on $7$- and $13$-vertex $\mathbb{R}P^2$ and $7$-vertex torus links, exact rational discharging tables, Reed--Muller / Krotov volume gap checks, and hypothesis-(H) credit positivity.
-  - `verify_pendant_bipartite_and_barriers.py`: Exact $2^{18}$ subset zeta transform of the $18$-vertex $\mathbb{F}_2^2 \times \mathbb{F}_2^2$ $K_5^{(3)}$ suspension ($230/13$ rooted at all $48$ blocks, $239/15$ ordinary), exact rational elimination certificate for $K_4^{(3)} \ge 1087/164$ and $K_5^{(4)} \ge 3589/328$, exact $H_d < 11.71$ and overlap-charging checks ($d = 4..512$), Kalai--Nevo--Novik slope checks ($62/9, 104/15$), pendant-edge exact-attainment absorbers (paw graph, $3$-graph, and hypertree), loose $r$-cycle parity chains, $K_{s,s}$ exact max-flow cuts ($38/13, 318/109, 53/14, 227/49$), $K_{s,s}$ cluster-inequality exact fraction sweep ($49{,}000$ checks), sparse $K_{3,3}$ slope-$18/7$ trades, and $K_4^-$ tube checks.
-- [CITATION.cff](CITATION.cff), [LICENSE](LICENSE), and [.github/workflows/verify.yml](.github/workflows/verify.yml): Citation metadata, dual MIT / CC BY 4.0 license, and CI checks.
-
-## Reproducing Locally
+## Running the checks
 
 ```sh
-bash verify/verify_all.sh
+./verify_all.sh --python-only
 ```
 
-To rebuild the manuscript PDF:
+To run the Lean 4.37.0 build, kernel replay, axiom audit, and statement comparison (requires [elan](https://github.com/leanprover/elan)):
+
+```sh
+./verify_all.sh --lean-only
+```
+
+To rebuild the manuscript PDF with [tectonic](https://tectonic-typesetting.github.io):
 
 ```sh
 cd paper && tectonic -X compile paper.tex --keep-logs
 ```
 
-## About, Scope, and Disclosure
+## Layout
 
-The proofs in this manuscript are written for human readers and cross-checked on finite instances by [verify/verify_all.sh](verify/verify_all.sh) (with the four finite numerical maxima $318/109, 53/14, 227/49$, and $230/13$ certified by exact integer max-flow and exact $2^{18}$ subset zeta transforms). The related baseline theorem $d_{\mathrm{abs}}(K_q) = q$ ($q \ge 3$) from an earlier companion paper has an unconditional Lean 4 formalization; the new results of this paper are proved on paper and checked in Python, not formalized in Lean 4.
+- [`paper/`](paper/): Manuscript source (`paper.tex`) and compiled PDF (`paper.pdf`).
+- [`lean/`](lean/): Lean 4.37.0 formalization of the pendant-edge dichotomy, graph cycles, $K_{2,t}$, related graph-clique extensions, and simplex arithmetic lemmas, with its own [`lean/verify_all.sh`](lean/verify_all.sh). Section 9 of the paper documents exact module coverage.
+- [`verify/`](verify/): Ten deterministic Python and C++17 verification scripts invoked by [`verify_all.sh`](verify_all.sh).
 
-James Kurz set the research program and sequence of goals, designed the adversarial multi-model verification workflow, and made all decisions on mathematical scope and standards. AI systems across independent model families (Anthropic, OpenAI, Google, and xAI) produced most of the written proofs, exposition, and deterministic Python verification scripts, with separate model families acting as adversarial referees and literature auditors. The author has not checked every line of every written proof by hand, and the manuscript has not yet undergone external human peer review; corrections are welcome at `james.kurz@gmail.com`.
+## About
+
+**Scope.** The Lean 4.37.0 library proves the pendant-edge dichotomy (`PendantEdgeDichotomy.lean`), exact graph cycles $C_b$ (`CycleDensityBarrier.lean`), exact $K_{2,t}$ (`EvenBipartiteBarrier.lean`), related graph-clique extensions, and conditional simplex arithmetic lemmas (`SimplexHypergraphBarrier.lean`). The $r$-uniform overlap-cycle theorems, $r = 2\ell$ boundary separation, $K_{s,s} < s$, hypergraph clique and degeneracy asymptotics, unrestricted simplex density bounds, and $K_4^{(3)} \ge 1087/164$ are proved on paper and tested on finite instances by the scripts in `verify/`.
+
+**Authorship and AI disclosure.** I set the mathematical goals and directed the research. AI systems contributed substantially to proof discovery, exposition, verification scripts, and Lean code. I have not checked every line of the proofs by hand, and the paper-only theorems have not yet undergone external human peer review. I take responsibility for the claims and welcome corrections at [james.kurz@gmail.com](mailto:james.kurz@gmail.com).
+
+**License and citation.** Code and Lean files are released under the [MIT License](LICENSE). The manuscript, figures, and documentation are released under [CC BY 4.0](paper/LICENSE.md). Citation metadata is in [CITATION.cff](CITATION.cff). Earlier v1.0.0 deposits: [Zenodo 10.5281/zenodo.25770612](https://doi.org/10.5281/zenodo.25770612) and [Hexagon 2612.11585](https://hexagonmath.org/2612.11585).

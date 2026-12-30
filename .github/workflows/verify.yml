@@ -1,4 +1,4 @@
-name: Verify Manuscript and Deterministic Python Suite
+name: Verify Manuscript, Python Suite, and Lean 4
 
 on:
   push:
@@ -6,15 +6,15 @@ on:
   pull_request:
 
 jobs:
-  python-verifiers:
-    name: Deterministic Python Verification Suite
+  verifiers:
+    name: Deterministic Python & C++17 Verification Suite
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run verify_all.sh
+      - name: Run verify/verify_all.sh
         run: bash verify/verify_all.sh
 
   latex-build:
@@ -24,8 +24,32 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Tectonic
         uses: wtfjoke/setup-tectonic@v3
-      - name: Compile paper/paper.tex with strict zero-warning check
+      - name: Compile paper/paper.tex with strict warnings check
         run: |
           cd paper
           tectonic -X compile paper.tex --keep-logs
-          grep -E -i -e "LaTeX Warning" -e "Undefined" -e "Overfull \\\\hbox" -e "Underfull \\\\hbox" paper.log && exit 1 || test $? -eq 1
+          ! grep -iE "Undefined|Overfull \\\\hbox|Underfull \\\\hbox|LaTeX Warning" paper.log
+
+  lean-formalization:
+    name: Lean 4.37.0 5-Gate Kernel Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Cache Lean / Mathlib artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            lean/.lake/build
+            lean/.lake/packages
+            ~/.elan
+          key: lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+      - name: Run 5-gate Lean 4.37.0 verification
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          cd lean
+          ./verify_all.sh --jobs 2

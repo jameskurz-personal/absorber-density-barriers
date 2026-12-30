@@ -1,31 +1,48 @@
 cff-version: 1.2.0
-title: "How Sparse Can an Absorber Be? Exact Thresholds, Rooted Degeneracy, and Hypergraph Barriers"
-message: "If you use this manuscript or verification suite, please cite this work. Verification scripts and code are licensed under MIT; the manuscript, README, and assets are licensed under CC BY 4.0 (see LICENSE)."
 type: software
+message: "Please cite the paper and the version of the accompanying software you used."
+title: "Absorber Densities of Graphs and Hypergraphs"
+version: "2.0.0"
+date-released: "2026-12-30"
 repository-code: "https://github.com/jameskurz-personal/absorber-density-barriers"
+license: MIT
+license-url: "https://github.com/jameskurz-personal/absorber-density-barriers/blob/main/LICENSE"
 authors:
   - family-names: Kurz
     given-names: James
+    affiliation: Independent Researcher
     email: james.kurz@gmail.com
-    affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0005-1784-7675"
-date-released: "2026-12-29"
-license: MIT
-license-url: "https://github.com/jameskurz-personal/absorber-density-barriers/blob/main/LICENSE"
+abstract: >-
+  Determines absorber densities for graph cycles (b/(b - 2)), r-uniform overlap
+  cycles below half overlap (b/[b(r - l) - 2l]) with a boundary separation at
+  r = 2l, motifs with a pendant edge meeting another edge, and K_{2,t} = 2,
+  together with K_{s,s} < s for s >= 3, asymptotic hypergraph clique density
+  and rooted degeneracy, and unrestricted simplex bounds.
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25770612"
+    description: "Zenodo v1.0.0 record"
+  - type: url
+    value: "https://hexagonmath.org/2612.11585"
+    description: "Hexagon Math record (2612.11585)"
 keywords:
-  - absorbers
-  - extremal combinatorics
-  - graph decompositions
-  - hypergraph decompositions
-  - Steiner trades
-  - rooted degeneracy
-  - combinatorial designs
+  - graph-decomposition
+  - hypergraphs
+  - absorption-method
+  - extremal-combinatorics
+  - design-theory
+  - steiner-trades
+  - lean4
 preferred-citation:
   type: article
-  title: "How Sparse Can an Absorber Be? Exact Thresholds, Rooted Degeneracy, and Hypergraph Barriers"
+  title: "Absorber Densities of Graphs and Hypergraphs"
+  version: "2.0.0"
   authors:
     - family-names: Kurz
       given-names: James
+      affiliation: Independent Researcher
+      email: james.kurz@gmail.com
       orcid: "https://orcid.org/0009-0005-1784-7675"
   year: 2026
-  notes: "Preprint; MSC 2020: 05C70 (primary), 05C65, 05B07, 52C25"
+  notes: "Preprint v2.0; MSC 2020: 05C70 (primary), 05C65, 05B07, 52C25"
